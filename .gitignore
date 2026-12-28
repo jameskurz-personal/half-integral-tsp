@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+*.o
+*.dylib
+*.so
+/verifiers/interface/enum
+/verifiers/rounding/words
+/verifiers/polygons/b1_ring
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+/paper/*.fls
+/paper/*.fdb_latexmk

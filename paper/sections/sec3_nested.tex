@@ -1,0 +1,287 @@
+\section{Nested minimum cuts at four-thirds}\label{sec:conn}
+
+This section proves \cref{thm:M,cor:universal}. The minimum cuts of $G_x$ form a hierarchy whose pieces are doubled cycles and atoms. To glue tours along a $4$-edge cut we must know which edges of the cut are used, and in which combinations. Asking a piece to reproduce one fixed law on these combinations is too much, already for small atoms. Property $\PP$, defined in \cref{sec:interface}, asks for less: at every vertex the law only has to stay away from one of the three ways to pair up the four edges, and an adversary chooses which one. A separation argument shows that this weak demand on single atoms suffices for arbitrary nesting. \Cref{sec:layer1,sec:kappa,sec:line,sec:cayley,sec:finite} verify the property for the seven items of \cref{thm:M}, with the longer proofs in the appendices, \cref{sec:proofM} draws the conclusions, and \cref{sec:jkw} studies a second interface.
+
+\subsection{The interface at a four-edge cut}\label{sec:interface}
+
+Let $\delta$ be a set of four edges, the edges at a vertex or in a $4$-edge cut. A state is an even subset of $\delta$: empty, full ($F$), or one of six pairs. A \emph{pairing} is a partition of $\delta$ into two pairs, its \emph{blocks}. For a law $q$ on states and a pairing $p$ let $P_p(q)$ be the probability that the state is a block of $p$, and for $e\in\delta$ let $q(e)$ be the probability that $e$ is in the state. We use seven laws:
+\begin{itemize}
+\item the \emph{triangle law} $\TT_t$, for $t\in\delta$, is uniform on the three pairs that avoid $t$;
+\item the \emph{thirds law} $\ZZ_p$, for a pairing $p$, is uniform on $F$ and the two blocks of $p$.
+\end{itemize}
+If $b,c$ are the two pairings other than $p$, let $\side(p)=\{\xi\ZZ_b+(1-\xi)\ZZ_c:0\le\xi\le1\}$.
+
+A law \emph{avoids} a pairing $\mu$ if the empty state has probability $0$, $P_\beta+P_\gamma=\frac23$ for the other two pairings $\beta,\gamma$, and $P_\mu\le\min(P_\beta,P_\gamma)$. Let $\KK_\mu$ be the set of laws that avoid $\mu$ and have $q(e)\le\frac23$ for all $e$. We call $q$ \emph{universal} if it gives total probability $\frac13$ to the two blocks of each pairing. A law avoids all three pairings if and only if it is universal: if any two of the $P_p$ sum to $\frac23$, each is $\frac13$.
+
+\begin{lemma}\label{lem:Kmu}
+$\KK_\mu=\conv(\{\TT_t:t\in\delta\}\cup\{\ZZ_\beta,\ZZ_\gamma\})$.
+\end{lemma}
+\begin{proof}
+The six laws lie in the convex set $\KK_\mu$. Let $q\in\KK_\mu$, $\varepsilon=P_\mu(q)$ and $\sigma_e=\frac23-q(e)\ge0$. Then $q(F)=\frac13-\varepsilon$, so the expected size of the state is $2+2q(F)=\frac83-2\varepsilon$ and $\sum_e\sigma_e=2\varepsilon$. Put $q'=q-\frac32\sum_e\sigma_e\TT_e$. For a pairing $p=\pr{ab}{cd}$ the subtracted measure has mass $\frac12(\sigma_c+\sigma_d)$ on $ab$ and $\frac12(\sigma_a+\sigma_b)$ on $cd$, in total $\varepsilon$. Only the states $ab$ and $cd$ contribute to $q(a)+q(b)-q(c)-q(d)$, hence
+\[q(\{ab\})-q(\{cd\})=\tfrac12(\sigma_c+\sigma_d)-\tfrac12(\sigma_a+\sigma_b).\]
+So $q'$ has equal mass $\frac12(P_p(q)-\varepsilon)$ on both blocks of $p$. This is $0$ for $p=\mu$ and nonnegative for $p=\beta,\gamma$. Since $\frac12(P_\beta+P_\gamma)-\varepsilon=\frac13-\varepsilon=q'(F)$, we get $q'=\frac32(P_\beta-\varepsilon)\ZZ_\beta+\frac32(P_\gamma-\varepsilon)\ZZ_\gamma$.
+\end{proof}
+
+Let $H$ be a loopless $4$-regular multigraph with a root $r$, with ports and inner edges as before.
+
+\begin{definition}\label{def:nodelaw}
+A \emph{node law} on $(H,r)$ is a law on triples $(s,J,D)$, where $s$ is a state at $r$ and $J,D$ are disjoint sets of inner edges, such that always $J\cup s$ is an even set and $J\cup D$ is connected and spanning on $V(H)\setminus r$, and such that $\Pr[e\in J]+2\Pr[e\in D]\le\frac23$ for every inner edge. Its \emph{root law} is the law of $s$, and the \emph{state at} $v\ne r$ is the set of edges of $J\cup s$ at $v$. A \emph{marking} $\mu$ chooses a pairing $\mu(v)$ at every $v\ne r$; a node law avoids $\mu$ if the state at $v$ avoids $\mu(v)$ for all $v\neq r$.
+
+An atom $H$ has \emph{property $\PP$} if for every root $r$ and every marking $\mu$ there are node laws avoiding $\mu$ with root law $\TT_t$ for each port $t$, and with root law somewhere in $\side(p)$ for each pairing $p$ of the ports.
+\end{definition}
+The law in $\side(p)$ is not prescribed and may depend on $r$, $\mu$ and $p$. For the last three demands two thirds laws are enough: if $b,c$ are two different pairings and $\alpha$ is the third, then $\ZZ_b\in\side(\alpha)\cap\side(c)$ and $\ZZ_c\in\side(b)$. We record this as
+\begin{equation}\label{eq:six}
+\text{$\TT_t$ for all $t$, together with $\ZZ_b$ and $\ZZ_c$ for two pairings $b\ne c$, satisfy all seven demands.}
+\end{equation}
+
+\paragraph{The hierarchy.} Put $G=G_x$ and fix a vertex $r$ of $G$. As before, a set $S\subseteq V(G)\setminus r$ is \emph{tight} if $|\delta(S)|=4$, and we call it \emph{critical} if it is tight and no tight set crosses it (this is unrelated to the critical even sets of \cref{sec:colorings}). Two sets that avoid $r$ and do not cross are nested or disjoint, so the critical sets form a laminar family; it contains the singletons and $V(G)\setminus r$. For a critical $S$ with $|S|\ge2$ the maximal critical proper subsets partition $S$; contracting each of them, and $V(G)\setminus S$, gives the \emph{quotient} at $S$. Every quotient is a doubled cycle, that is, a cycle with every edge doubled, or an atom, see~\cite[Definitions~3--6 and Fact~4]{JKW} and~\cite[Lemma~2.5]{WuPengA}. We include the short argument.
+
+Let $Q$ be the quotient at $S$, a loopless $4$-regular $4$-edge-connected multigraph on at least three vertices. A nontrivial tight set of $Q$ that avoids the outside vertex is a union of at least two children and not all of $S$, so it is not critical. A tight set that crosses it can be chosen to avoid $r$. It crosses neither $S$ nor a child, so it is a union of children as well. Hence every nontrivial tight set of $Q$ is crossed by a tight set of $Q$. If there is no nontrivial tight set, $Q$ is a doubled triangle or an atom, since on at least four vertices the two ends of a pair of parallel edges would form a nontrivial tight set. Otherwise \cref{lem:splitorder}(a) gives a partition of $V(Q)$ into $k\ge4$ tight sets which, when contracted, form a doubled cycle. Take $k$ maximal and suppose that some part $A$ has at least two vertices. It is crossed by a tight set $T$. By \cref{lem:splitorder}(a) two edges join $A\cap T$ to $A\setminus T$, two join $A\cap T$ to $T\setminus A$, two join $A\setminus T$ to the complement of $A\cup T$, and only two join $T\setminus A$ to that complement. If $A\cap T$ sent one edge to each of the two parts next to $A$, then so would $A\setminus T$, and $T$ would divide both of these parts. A tight set divided into two nonempty sets has at least two edges between them, so at least four edges would join $T\setminus A$ to the complement of $A\cup T$, a contradiction. So $A\cap T$ is joined to one part next to $A$ and $A\setminus T$ to the other, and replacing $A$ by these two sets gives a longer doubled cycle, against the choice of $k$. Therefore all parts are single vertices and $Q$ is a doubled cycle.
+
+\begin{theorem}[Reduction to atoms]\label{thm:reduction}
+Let $x$ be half-integral. If for some root every atom among the quotients of $G_x$ has property $\PP$, then $x$ has gap at most $\frac43$.
+\end{theorem}
+The proof is an induction from the bottom of the hierarchy. The key step is \cref{lem:blocking}: if no single node law met the requirements of all children at once, a separating functional would tell us which pairing to mark at every child, and a node law avoiding these marks gives a contradiction.
+
+For a tight set $X\not\ni r$ let $\RR(X)$ be the set of laws $q$ of states of $\delta(X)$ that extend inside: there is a random triple $(s,J,D)$ with $s\sim q$, $J,D$ disjoint sets of edges inside $X$, every vertex of $X$ of even degree in $J\cup s$, $(X,J\cup D)$ connected, and all loads inside at most $\frac23$. This set is convex and compact, and contains all laws if $|X|=1$. The induction runs on the property
+\begin{equation}\label{eq:I}
+\text{$\RR(X)$ contains all four $\TT_t$ and meets $\side(p)$ for each of the three pairings $p$.}\tag{I}
+\end{equation}
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Let $X$ be tight and partitioned into tight sets $X_1,\dots,X_k$, $k\ge2$, and let $H$ arise by contracting each $X_i$ and $V(G)\setminus X$. If a node law on $H$ has root law $q$ and its state at $X_i$ has a law in $\RR(X_i)$ for every $i$, then $q\in\RR(X)$.
+\end{lemma}
+\begin{proof}
+Sample the node law, and then for each $i$ independently the inside of $X_i$ from its extension conditioned on the state that occurred. The inside of $X_i$ then has its unconditional law, so loads are as required. Parity and connectivity are clear.
+\end{proof}
+
+\begin{lemma}[Blocking]\label{lem:blocking}
+Let $\MM$ be a nonempty compact convex set of node laws on $(H,r)$ with all port marginals at most $\frac23$. For $v\ne r$ let $\RR_v$ be a compact convex set of laws at $v$ containing the four triangle laws and meeting $\side(p)$ for every pairing $p$. If for every marking $\mu$ some law in $\MM$ avoids $\mu$, then some law in $\MM$ has its state at $v$ in $\RR_v$ for all $v$ simultaneously.
+\end{lemma}
+\begin{proof}
+Let $Y_v(m)$ be the law of the state at $v$ under $m\in\MM$. If the compact convex sets $\{(Y_v(m))_v:m\in\MM\}$ and $\prod_v\RR_v$ were disjoint, there would be linear functionals $f_v$ with $\sum_vf_v(Y_v(m))>\sum_v\max_{\RR_v}f_v$ for all $m$. At each $v$ name the pairings so that $f_v(\ZZ_a)\le f_v(\ZZ_b)\le f_v(\ZZ_c)$ and mark $\mu(v)=c$. Let $m$ avoid $\mu$. All marginals at $v$ are at most $\frac23$, so $Y_v(m)\in\KK_c$, and by \cref{lem:Kmu}
+\[f_v(Y_v(m))\le\max\bigl\{\max_tf_v(\TT_t),\,f_v(\ZZ_b)\bigr\}\le\max_{\RR_v}f_v .\]
+The last step holds because $\RR_v$ contains the triangle laws and a point of $\side(a)$, the segment from $\ZZ_b$ to $\ZZ_c$. Summing over $v$ is a contradiction.
+\end{proof}
+
+\begin{lemma}[Doubled cycles]\label{lem:cycle}
+Let $A,B\not\ni r$ be disjoint tight sets joined by exactly two edges $m,n$. If $A$ and $B$ satisfy~\eqref{eq:I}, then so does $X=A\cup B$.
+\end{lemma}
+\begin{proof}
+Let $p_1,q_1$ be the other edges leaving $A$ and $p_2,q_2$ those leaving $B$. We give node laws on the doubled triangle with vertices $\mathrm{ext},A,B$ and apply \cref{lem:glue}.
+
+\emph{Thirds laws.} Let $p=\pr{p_1p_2}{q_1q_2}$; the case $\pr{p_1q_2}{q_1p_2}$ is symmetric. Choose each of $\{p_1,p_2\},\{q_1,q_2\},F$ with probability $\frac13$ and let $e\in\{m,n\}$ be an independent fair choice. For a pair put $J=\{e\}$, $D=\emptyset$; for $F$ put $J=\emptyset$, $D=\{e\}$. Loads are $\frac12\cdot\frac23+2\cdot\frac12\cdot\frac13=\frac23$, and the state at $A$ has law $\frac12(\TT_m+\TT_n)\in\RR(A)$, and similarly at $B$.
+
+\emph{Triangle laws.} By symmetry consider $\TT_{q_1}$. By~\eqref{eq:I} some law $\xi\ZZ_{\pr{p_2m}{q_2n}}+(1-\xi)\ZZ_{\pr{p_2n}{q_2m}}$ is in $\RR(B)$. Take $D=\emptyset$ and choose each of the following states with probability $\frac13$: for $\{p_1,p_2\}$ let $J=\{m\}$ with probability $\xi$ and $\{n\}$ otherwise; for $\{p_1,q_2\}$ let $J=\{n\}$ with probability $\xi$ and $\{m\}$ otherwise; for $\{p_2,q_2\}$ let $J=\{m,n\}$. The loads are $\frac23$. The state at $A$ is $\{p_1,m\},\{p_1,n\},\{m,n\}$ with probability $\frac13$ each, which is $\TT_{q_1}$, and at $B$ we get the chosen law.
+
+So $\RR(X)$ contains the four triangle laws and two thirds laws $\ZZ_b,\ZZ_c$. If $a$ is the third pairing, $\ZZ_b\in\side(a)\cap\side(c)$ and $\ZZ_c\in\side(b)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:reduction}]
+We show~\eqref{eq:I} for every critical set $X$ by induction on $|X|$. Let $|X|\ge2$, let $H$ be the quotient, and let $X_1,\dots,X_k$ be the children. If $H$ is a doubled cycle $\mathrm{ext},X_1,\dots,X_k$, apply \cref{lem:cycle} to $X_1\cup\dots\cup X_j$ and $X_{j+1}$ for $j=1,\dots,k-1$. If $H$ is an atom, let $Q$ be one of the sets $\{\TT_t\}$, $\side(p)$, and let $\MM$ be the polytope of node laws with root law in $Q$; their port marginals are $0$ or $\frac23$. By property $\PP$ and \cref{lem:blocking} with $\RR_v=\RR(v)$, some law in $\MM$ has all its states extendable, and \cref{lem:glue} puts its root law in $\RR(X)$.
+
+For $X=V(G)\setminus r$ take a triple $(s,J,D)$ with $s\sim\TT_t$. Using $J\cup s$ once and $D$ twice gives a connected even multigraph in which $r$ has degree $2$, and all loads are at most $\frac23$. Apply \cref{lem:tourlaw}.
+\end{proof}
+
+If all quotients are doubled cycles, only \cref{lem:glue,lem:cycle} are used, and this is a short proof of the integrality-gap part of the theorem of Jin, Klein and Williamson~\cite{JKW}.
+
+\subsection{Large cyclic connectivity}\label{sec:layer1}
+We construct node laws in two layers. The first layer fixes the parities: remove a sparse random matching $N$, split the remaining vertices according to the marking, and take the complement of a random perfect matching in the resulting cubic graph. The rate at which $N$ covers an edge is saved on the load of this edge. The second layer spends the savings on doubled edges that connect the components. High connectivity is used twice: a bridge in the cubic graph would need many edges of $N$ across one cut, and the components of the first layer have large boundary.
+
+Fix an atom $H$ with $n\ge6$ vertices, a root $r$, a marking $\mu$, and one of two demands:
+\begin{itemize}
+\item demand $\TT$: the root law should be $\TT_t$ for a port $t=ru$. Put $N_0=\{t\}$, and let $U$ be the set of edges with no end in $\{r,u\}$;
+\item demand $\side$: the root law should lie in $\side(\alpha)$. Put $N_0=\emptyset$, $\mu(r)=\alpha$, and let $U$ be the set of edges not at $r$.
+\end{itemize}
+
+\paragraph{Split graph.} Replace every vertex $v$ by $v',v''$, joined by a new edge called a \emph{spoke}, and attach the two edges of one block of $\mu(v)$ to $v'$ and the other two to $v''$ (for demand $\TT$ choose $\mu(r)$ arbitrarily). The result $\hat G$ is cubic. A matching $N=N_0\cup N^\circ$ of $H$ with $N^\circ\subseteq U$ is \emph{good} if $\hat G-N$ has no bridge.
+
+\begin{definition}
+For $0<a\le\frac14$, a \emph{rate-$a$ matching law} is a random good matching $N$ with $\Pr[e\in N]=a$ for every $e\in U$, together with a random perfect matching $M$ described next. Each vertex covered by $N$ has exactly one copy of degree $2$ in $\hat G-N$; suppressing these copies gives a bridgeless cubic graph $G_N$. By Edmonds' theorem~\cite{EdmondsPM} $G_N$ has a law on perfect matchings using every edge with probability $\frac13$, and $M$ is drawn from it, given $N$. Let $X$ be the set of edges of $H$ that are neither in $N$ nor on a path of $\hat G-N$ represented by an edge of $M$.
+\end{definition}
+
+\begin{lemma}\label{lem:states}
+In a rate-$a$ matching law $X$ is an even set without empty stars. The state at $v\neq r$ lies in $\KK_{\mu(v)}$, the state at $r$ has law $\TT_t$, respectively a law in $\side(\alpha)$, and $\Pr[e\in X]=\frac23(1-a)$ for $e\in U$. For demand $\TT$ the law at $u$ is also $\TT_t$. Inner edges outside $U$ are in $X$ with probability $\frac23$.
+\end{lemma}
+\begin{proof}
+If $N$ covers $v$ by the edge $e$, then $M$ uses exactly one of the other three edges, each with probability $\frac13$, so the state has law $\TT_e$. If $v$ is not covered, then with probability $\frac13$ the spoke is in $M$ and the state is $F$; otherwise $M$, and hence $X$, contains one edge from each block of $\mu(v)$. All four edges have marginal $\frac23$, so given $N$ the state law is in $\side(\mu(v))\subseteq\KK_{\mu(v)}$. Convexity gives the claim after averaging over $N$. For demand $\TT$ the edge $t\in N$ covers both $r$ and $u$, and for demand $\side$ the root is split along $\alpha$. An edge of $U$ is in $X$ if it is not in $N$ and not used~by~$M$.
+\end{proof}
+
+\paragraph{Connecting.} Let $J$ be $X$ without its ports, and for a partition $P$ of $V(H)\setminus r$ let $c_P(J)$ be the number of components of $J$ after contracting the parts of $P$. Let $\delta P$ be the set of inner edges between different parts.
+
+We say that a law on even sets $X$ without empty stars \emph{has the marginals of a rate-$a$ matching law} if it satisfies all conclusions of \cref{lem:states}, for the given root, marking and demand, including state law $\TT_t$ at $u$ for demand $\TT$.
+
+\begin{lemma}\label{lem:connector}
+If a law with the marginals of a rate-$a$ matching law satisfies
+\begin{equation}\label{eq:conn}
+\E[c_P(J)-1]\le\tfrac a3\,|U\cap\delta P|\qquad\text{for every partition }P\text{ of }V(H)\setminus r,
+\end{equation}
+then there is a node law avoiding $\mu$ with the demanded root law. So if this holds for all $r$, $\mu$ and demands, $H$ has property $\PP$.
+\end{lemma}
+\begin{proof}
+Let $w\ge0$ be prices on the inner edges. As in the proof of \cref{lem:rooted}, a cheapest $D$ with $J\cup D$ connected has expected price at most $\frac a3\,w(U)$. By separation there is one random $D$, disjoint from $J$, with $\Pr[e\in D]\le\frac a3$ on $U$ and $0$ on the other inner edges. The load on $U$ is at most $\frac23(1-a)+\frac{2a}3=\frac23$, and on the other inner edges it is $\frac23$. The states are as in \cref{lem:states}.
+\end{proof}
+
+\paragraph{What a bridge costs.} For $S\subseteq V(H)$ let
+\[\cyc(S)=e(S)-|S|+(\text{number of components of }H[S]).\]
+Since $|\delta(S)|=4|S|-2e(S)$,
+\begin{equation}\label{eq:rank}
+\cyc(S)\le1,\ S\ne\emptyset\ \Longrightarrow\ |\delta(S)|\ge2|S| .
+\end{equation}
+Call $S$ \emph{bicyclic} if $\cyc(S)\ge2$. So $\kappa(H)$ is the minimum of $|\delta(S)|$ over $S$ with $H[S]$ and $H-S$ connected and bicyclic.
+
+\begin{lemma}\label{lem:bridgecost}
+Let $N\supseteq N_0$ be a matching of an atom $H$, and let $Q$ be a vertex set of $\hat G$ such that exactly one edge of $\hat G-N$ lies in $\delta(Q)$. Then $|N\cap\delta(Q)|\ge\lambda(H)-2$ and $|N\cap\delta(Q)|\ge\kappa(H)-2$.
+\end{lemma}
+\begin{proof}
+Spokes are never in $N$, so $\delta(Q)$ contains at most one spoke. Since every bicyclic cut is cyclic, $\kappa\ge\lambda$, and it suffices to prove the bound with $\kappa$.
+
+\emph{No spoke in $\delta(Q)$.} Then $Q$ comes from a set $S\subseteq V(H)$ and $N$ contains all edges of $\delta(S)$ except one. Let $S_1$ be a component of $H[S]$ or of $H-S$. As $N$ is a matching, $|\delta(S_1)|\le|S_1|+1$. If $\cyc(S_1)\le1$ then~\eqref{eq:rank} gives $|S_1|=1$ and $4\le2$, a contradiction. So all these components are bicyclic. Let $S_1$ be a component of $H[S]$ and $T'$ a component of $H-S_1$. It contains a component of $H-S$, and $V(H)\setminus T'$ is connected and contains $S_1$, so both are bicyclic. Hence $|\delta(S)|\ge|\delta(S_1)|\ge|\delta(T')|\ge\kappa$ and $|N\cap\delta(Q)|\ge\kappa-1$.
+
+\emph{One spoke, at $v$, with $v'\in Q$.} All edges of $H$ in $\delta(Q)$ are in $N$. Let $S$ be the set of other vertices with copies in $Q$ and $S_2$ the set of the remaining ones.
+
+If no edge at $v$ is in $\delta(Q)$, then $v$ sends two edges to $S$ and two to $S_2$, and $N$ contains all edges between $S$ and $S_2$. Let $S_1$ be a component of $H[S]$ or $H[S_2]$ joined to $v$ by $i\le2$ edges, so $|\delta(S_1)|\le|S_1|+i$. If $\cyc(S_1)\le1$, then $|S_1|\le2$ by~\eqref{eq:rank}. For $|S_1|=1$ simplicity gives $i\le1$ and $4\le2$; for $|S_1|=2$ atomicity gives $6\le4$. So all such components are bicyclic. Take $S_1$ in $S$ and a component $T'$ of $H-S_1$. It is not $\{v\}$, since $v$ has edges to $S_2$, so it contains one of these components, and as before $|\delta(S)|\ge|\delta(T')|\ge\kappa$. Therefore $|N\cap\delta(Q)|=|\delta(S)|-2\ge\kappa-2$.
+
+If some edge at $v$ is in $\delta(Q)$, there is exactly one, as it lies in $N$; say $v'z$ with $z\in S_2$, the other case being symmetric. Then $N$ contains all of $\delta(S)$ except the other edge at $v'$, so the first case gives $|\delta(S)|\ge\kappa$, and $|N\cap\delta(Q)|=|\delta(S)|\ge\kappa$.
+\end{proof}
+
+\begin{theorem}[Layer one]\label{thm:layer1}
+Let $k=\kappa(H)$ and $\ell=k-3$ for demand $\TT$, $\ell=k-2$ for demand $\side$ (read $\frac2\ell=0$ if $k=\infty$). Then for every $0<a\le\frac14(1-\frac2\ell)$ there is a rate-$a$ matching law. More precisely, there is a law on pairs $(N',N)$ such that $N'=N_0\cup N'^\circ$ is a matching with $\Pr[e\in N'^\circ]=\frac14$ for every $e\in U$, $N$ is good, $N_0\subseteq N\subseteq N'$, and given $N'$ each edge of $N'^\circ$ is kept in $N$ with probability exactly $1-\frac2\ell$.
+\end{theorem}
+\begin{proof}
+\emph{A quarter of everything.} The vector $\frac14\ind_U$ is in the matching polytope of the graph with edge set $U$ on $V(H)$ minus $r$ (and minus $u$ for demand $\TT$): degree sums are at most $1$, and for odd $|S|\ge3$ we have $\frac14e(S)\le\frac18(4|S|-4)=\frac12(|S|-1)$. This gives $N'$.
+
+\emph{Repair.} Fix $N'$ and let $R\subseteq N'^\circ$ be a subset with prices $w\ge0$. Consider the network design problem on $\hat G-N_0-R$, whose edges are free, together with the edges of $R$ at price $w$: any two vertices in one component of $\hat G-N_0-R$ must be joined by two edge-disjoint paths. The point with value $1$ on free edges and $\frac1\ell$ on $R$ is feasible for the cut relaxation: a cut that separates a component contains a free edge, and if it contains exactly one, then by \cref{lem:bridgecost} it contains at least $\ell$ edges of $R$, since $|N_0|\le1$. By Jain's theorem~\cite{Jain} some feasible set $R_0\subseteq R$ has price at most $\frac2\ell w(R)$. Deleting from $R_0$ the bridges of the resulting graph creates no new bridge and does not affect pairs joined by two edge-disjoint paths, so afterwards there is no bridge at all. So $N_0\cup(R\setminus R_0)$ is good and keeps price at least $(1-\frac2\ell)w(R)$.
+
+\emph{Duality.} For any real prices on $N'^\circ$ apply this with $R$ the set of edges of positive price. By separation there is a random good $N\subseteq N'$ in which each edge of $N'^\circ$ is kept with probability at least $1-\frac2\ell$; the separating functional may have any signs, so we can achieve equality, and likewise any smaller rate.
+\end{proof}
+
+\paragraph{The second layer.}
+\begin{lemma}[Counting components]\label{lem:count}
+Let $n\ge6$ and $\lambda=\lambda(H)$, let $X$ be an even set without empty stars, with $t\notin X$ and exactly two edges of $X$ at $r$ for demand $\TT$, $P$ a partition of $V(H)\setminus r$, and let $C_1,\dots,C_c$, $c\ge2$, be the vertex sets of the components of $J$ after contracting the parts of $P$. The number of inner edges between different $C_i$ is at least $\frac12(c\lambda-4)$.
+\end{lemma}
+\begin{proof}
+No edge of $X$ joins two of the $C_i$. Let $\pi_i$ be the number of ports ending in $C_i$, $s_i$ the number of those in $X$, and $E_i$ the number of inner edges leaving $C_i$. Each $s_i$ is even and $\sum s_i=|X_r|\in\{2,4\}$. If $s_i=0$, all vertices of $C_i$ have $X$-degree at least $2$ inside $C_i$, so $H[C_i]$ contains a cycle; if $s_i\ge2$ the same holds for $H[C_i\cup r]$.
+
+If $s_i=0$, some other $C_j$ or $C_j\cup r$ contains a cycle, so $|\delta(C_i)|\ge\lambda$ and $E_i\ge\lambda-\pi_i$. If $s_i\ge2$ and some $s_j=0$, then $|\delta(C_i\cup r)|\ge\lambda$ and $E_i\ge\lambda-(4-\pi_i)$. If all $s_i\ge2$, then $c=2$, $s_1=s_2=2$ and $\pi_1=\pi_2=2$. If $H[C_2]$ has a cycle, then $|\delta(C_2)|\ge\lambda$. If it is a forest, then $|\delta(C_2)|\ge2|C_2|+2\ge2g$, where $g$ is the girth, because $C_2\cup r$ contains a cycle. A shortest cycle has boundary $2g$, and its complement has $n-g$ vertices and $2n-3g$ edges, so it contains a cycle as soon as $n\ge2g$, which holds for every simple $4$-regular graph with $n\ge6$. So $2g\ge\lambda$, and in both cases $E_1=E_2\ge\lambda-2$.
+
+Now add up. If exactly one $s_i\ge2$, the total loss is $(4-\pi_i)+\sum_{j\ne i}\pi_j=2(4-\pi_i)\le4$. If two are, the loss is $2+2$. So $\sum E_i\ge c\lambda-4$.
+\end{proof}
+
+\begin{theorem}\label{thm:obliv}
+Let $H$ be an atom on $n\ge6$ vertices and $0<a\le\frac14$. If $\lambda(H)\ge4+\frac2a$, then every law with the marginals of a rate-$a$ matching law satisfies~\eqref{eq:conn}. For $a=\frac14$ the condition is $\lambda\ge12$.
+\end{theorem}
+\begin{proof}
+Let $y$ be the number of edges of $U$ between different $C_i$ and $z$ the number of other inner edges between them. For demand $\side$ we have $z=0$; for demand $\TT$ two of the three inner edges at $u$ are in $X$, so $z\le1$. By \cref{lem:count}, for $c\ge2$,
+\[c-1\le\frac{2y+2z+4}\lambda-1\le\frac{2y+6}\lambda-1\le\frac{2y}\lambda .\]
+An edge of $U$ avoids $X$ with probability $\frac13(1+2a)$, so $\E[c-1]\le\frac{2(1+2a)}{3\lambda}|U\cap\delta P|\le\frac a3|U\cap\delta P|$.
+\end{proof}
+The exceptional atom $K_5$ is treated by enumeration.
+
+\begin{finitelemma}\label{fl:k5}
+$K_5$ has property $\PP$.
+\end{finitelemma}
+For $K_5$ there are $81$ markings of the four other vertices and seven demands at the root. The certificate lists a rational node law with at most six outcomes for each of the $567$ cases. An independently computed second certificate uses three equally likely outcomes in every case.
+
+\begin{theorem}\label{thm:lambda14}
+Every atom with $\lambda(H)\ge14$ has property $\PP$.
+\end{theorem}
+\begin{proof}
+The only atom with fewer than six vertices is $K_5$, which has no cyclic cut, so $\lambda=\infty$; it is covered by \cref{fl:k5}. Let $n\ge6$. Then $\lambda<\infty$ by the girth estimate in the proof of \cref{lem:count}, and $\kappa\ge\lambda\ge14$. Use \cref{thm:layer1} with $a=\frac{\lambda-5}{4(\lambda-3)}$ for $\TT$ and $a=\frac{\lambda-4}{4(\lambda-2)}$ for $\side$, which is allowed because $\kappa\ge\lambda$. Then $4+\frac2a\le\lambda$ is equivalent to $\lambda^2-17\lambda+44\ge0$ for $\TT$ and $\lambda^2-16\lambda+32\ge0$ for $\side$, and both hold for $\lambda\ge14$. Apply \cref{thm:obliv,lem:connector}.
+\end{proof}
+
+\subsection{Short cycles allowed}\label{sec:kappa}
+A triangle has boundary $6$, so \cref{thm:lambda14} says nothing about graphs with a triangle for $n\ge6$. But an isolated short cycle can be paid for by its own boundary. The danger comes only from clusters of short cycles, and those are controlled by the bicyclic connectivity $\kappa$.
+
+\begin{theorem}\label{thm:kappa20}
+Every atom $H$ with $n\ge22$ vertices and $\kappa(H)\ge20$ has property $\PP$.
+\end{theorem}
+The first layer is the same as before. In the second layer every isolated short cycle sends a charge to the edges that leave it, and the proof shows that no edge is overcharged. It is given in \cref{app:kappa}.
+
+\subsection{Line graphs}\label{sec:line}
+\begin{theorem}\label{thm:line}
+Let $H$ be an atom that is the line graph of a simple graph. Then $H$ is $K_5$ or $H=L(B)$ for a simple $3$-connected cubic graph $B$, and $H$ has property $\PP$.
+\end{theorem}
+There is no further restriction on $B$: it may have triangles and squares, and it need not be $3$-edge-colorable. In $L(B)$ the four edges at a vertex $e=bb'$ come in two pairs, one for each end of the edge $e$ of $B$. Take a random perfect matching $M$ of $B$ that uses every edge with probability $\frac13$. The $2$-factor $B-M$ gives cycles of $L(B)$ through all edges outside $M$, and an edge of $M$ joins such a cycle by a detour at one of its ends. Choosing the ends by fair coins gives the correct law at every vertex, and since a $3$-edge cut is never contained in $M$, half of each edge of $M$ suffices to connect the cycles. The root forces some detours. The resulting dependence is harmless unless $B$ has squares at the root, where it can propagate along a ladder and has to be compensated. The proof is in \cref{app:line}.
+
+\subsection{Cayley graphs of abelian groups}\label{sec:cayley}
+\begin{theorem}\label{thm:cayley}
+Every connected simple $4$-regular Cayley graph $H$ of a finite abelian group has property $\PP$, except $K_4\bx K_2$, which is not an atom.
+\end{theorem}
+This includes all connected $4$-regular circulant graphs, in particular $C_n(1,2)$ for $n\ge5$, and all products $C_p\bx C_q$ with $p,q\ge3$. Here node laws come from edge colorings with four colors, one of them \emph{spare}: the three outcomes are the three pairs of the other colors, and spare edges serve as connectors. Such colorings arise from Hamilton decompositions. Bermond, Favaron and Mah\'eo~\cite{BFM} proved that these graphs have Hamilton decompositions; we need explicit ones, because property $\PP$ requires control of the way in which the two cycles divide the edges at a second vertex. The definition of the certificates and the proof are in \cref{app:cayley}.
+
+\subsection{Finite classes}\label{sec:finite}
+\begin{theorem}[Census, computer-assisted]\label{thm:census}
+Every atom on at most $16$ vertices has property $\PP$.
+\end{theorem}
+There are $8{,}484{,}000$ such atoms. A \emph{case} is a triple of an atom (one representative of each isomorphism class), a root (any vertex of this representative) and one of the seven root laws $\TT_t$, $\ZZ_p$. It is \emph{closed} if a finite list of node laws with this root law is given such that every one of the $3^{n-1}$ markings is avoided by some law in the list. \Cref{tab:census} gives the numbers. All cases are closed, which is slightly more than property $\PP$ demands.
+
+\begin{table}[ht]
+\centering\small
+\caption{The census of atoms on at most $16$ vertices, with $7n$ cases for each atom.}\label{tab:census}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & connected quartic graphs & atoms & cases & by colorings & by rational laws\\
+\midrule
+$5$--$9$ & $26$ & $23$ & $1{,}337$ & $1{,}337$ & $0$\\
+$10$ & $59$ & $49$ & $3{,}430$ & $3{,}430$ & $0$\\
+$11$ & $265$ & $227$ & $17{,}479$ & $17{,}479$ & $0$\\
+$12$ & $1{,}544$ & $1{,}354$ & $113{,}736$ & $113{,}736$ & $0$\\
+$13$ & $10{,}778$ & $9{,}722$ & $884{,}702$ & $884{,}702$ & $0$\\
+$14$ & $88{,}168$ & $81{,}305$ & $7{,}967{,}890$ & $7{,}967{,}890$ & $0$\\
+$15$ & $805{,}491$ & $755{,}643$ & $79{,}342{,}515$ & $79{,}342{,}425$ & $90$\\
+$16$ & $8{,}037{,}418$ & $7{,}635{,}677$ & $855{,}195{,}824$ & $855{,}195{,}816$ & $8$\\
+\midrule
+total & & $8{,}484{,}000$ & $943{,}526{,}913$ & $943{,}526{,}815$ & $98$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}[How the finite check proves this]
+\emph{Graphs.} For $n\le9$ the graphs are generated by a short self-contained program. For $n\ge10$ we use \src{geng} from \src{nauty}~\cite{McKayPiperno} to list one representative of every connected simple $4$-regular graph, and select the atoms by testing all cuts. As a check, the numbers of labeled graphs $\sum n!/|\mathrm{Aut}|$ agree with an independent recursion.
+
+\emph{Colorings.} A certificate is an edge coloring as in \cref{def:cert}, with at most two vertices at which the law is not universal. The certificates are found by a randomized search that is not trusted. The verifier expands each of them into its three outcomes and tests the definition of a node law in integer arithmetic: parity, connectivity off the root, loads, and the states at all vertices. It then recomputes, for every case, whether each marking is avoided by a \emph{single} certificate of the list. A driver compares the graphs in the certificate stream with the list of atoms and keeps every case that the verifier does not name as covered.
+
+\emph{The remaining $98$ cases.} They belong to the line graph of the Petersen graph ($90$ cases) and to six graphs of order $16$ obtained from it by deleting two disjoint edges and joining a new vertex to their ends ($8$ cases). They are closed by $39$ explicit rational node laws, checked by a separate program.
+\end{proof}
+What was recomputed for this paper, and what relies on archived output, is stated in \cref{sec:verify}.
+
+\begin{finitelemma}\label{fl:named}
+Robertson's graph, the $(4,5)$-cage on $19$ vertices, and the incidence graph of points and lines of $\mathrm{PG}(2,3)$, on $26$ vertices with $\lambda=12$, are atoms with property $\PP$.
+\end{finitelemma}
+\begin{proof}[How the finite check proves this]
+The same verifier, and a second one that computes with the probabilities of the blocks, accept $209$ and $260$ certificates that close all $133$ and $182$ cases.
+\end{proof}
+
+\paragraph{Chains of six-sums.} An atom with a bicyclic $6$-edge cut has $\kappa=6$. Some of these atoms can be built from small pieces.
+
+A \emph{$6$-sum} deletes a vertex of degree $6$, a \emph{blob}, from each of two multigraphs and joins the six loose ends in pairs. Contracting disjoint triangles of an atom produces such multigraphs; we call them nodes. We use laws on a node with a fixed configuration, which is described at every blob by a finite code, and two laws with matching codes can be glued. The definitions, a certified list of $1{,}670$ nodes, and the proof of the following theorem are in \cref{app:chains}.
+
+\begin{theorem}[computer-assisted]\label{thm:chains}
+Let $H$ be a simple graph obtained by joining any number of nodes of \cref{fl:chains} in a chain, blob to blob with arbitrary bijections, with no blob left over. Then $H$ is an atom with property $\PP$.
+\end{theorem}
+The certificate for \cref{fl:chains} contains $2{,}400{,}913$ exact laws. The list has no node with three blobs, so \cref{thm:chains} concerns chains and neither branching trees nor arbitrary $6$-sums. We call the graphs $H$ of \cref{thm:chains} \emph{certified chains}.
+
+\subsection{Conclusions}\label{sec:proofM}
+\begin{proof}[Proof of \cref{thm:M}]
+By \cref{thm:reduction} it suffices that every atom in the hierarchy has property $\PP$. The seven items are \cref{thm:census,thm:line,thm:cayley,thm:lambda14,thm:kappa20,thm:chains,fl:named}. Property $\PP$ is a property of one atom at a time, so atoms of different classes may occur at different places of the same hierarchy.
+\end{proof}
+
+For the corollary we need one more fact about claw-free graphs. It is a variant of a theorem of Kang, Wang and Shan~\cite{KWS}, and we include a direct proof.
+
+\begin{lemma}\label{lem:clawfree}
+A claw-free atom on at least seven vertices is the line graph of a simple cubic graph or a graph $C_k(1,2)$.
+\end{lemma}
+\begin{proof}
+Let $H$ be such an atom and $u$ a vertex. The graph induced on the four neighbors of $u$ has no three independent vertices, since $H$ is claw-free. It has no triangle, since a $K_4$ in $H$ has only four leaving edges. It is not a $4$-cycle, since then $u$ and its neighbors would span at least eight edges and send out at most four. The remaining graphs on four vertices are $2K_2$ and the path $P_4$. In particular every edge of $H$ lies in one or two triangles.
+
+Let $D$ be the set of edges in two triangles. If the neighborhood of $u$ is $2K_2$, no edge at $u$ is in $D$. If it is a path, exactly the edges to its two middle vertices are in $D$, and these two vertices are adjacent. So $D$ is a union of disjoint cycles, and any two vertices at distance two on such a cycle are adjacent. A cycle of length $4$ would span a $K_4$. If there is a cycle of length $k\ge5$, its edges and these chords use all four edges at each of its vertices, so $H=C_k(1,2)$ by connectivity.
+
+Otherwise all components of $D$ are triangles. Call them \emph{central} and consider all other triangles of $H$. An edge of $D$ lies in one central and one other triangle, and an edge outside $D$ lies in one triangle, which is not central. So the non-central triangles partition $E(H)$, with exactly two of them at every vertex. Let $B$ be the graph whose vertices are these triangles and whose edges are the vertices of $H$, each joining its two triangles. $B$ is cubic. It is simple, since two triangles with two common vertices would share an edge. Two vertices of $H$ are adjacent if and only if they lie in a common non-central triangle, so $H=L(B)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:universal}]
+Fix a root. If every atom in the hierarchy satisfied one of the conditions in \cref{thm:M}, then $x$ would have gap at most $\frac43$. So some atom $H$ violates all of them. It has at least $17$ vertices and is neither an abelian Cayley graph nor a certified chain. Since all cuts of a $4$-regular graph are even, $\lambda(H)\le12$, and $\kappa(H)\le18$ if $|V(H)|\ge22$. It contains an induced claw, because otherwise \cref{lem:clawfree} would make it a line graph of a simple graph or some $C_k(1,2)$, which is a Cayley graph of $\mathbb Z_k$.
+\end{proof}
+The corollary uses no minimality of the counterexample, and it makes no assertion about the support of $x$ itself, only about a quotient. The bad atom may depend on the root.
+
+\input{sections/sec3b_interface}

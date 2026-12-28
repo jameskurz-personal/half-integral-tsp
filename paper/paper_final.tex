@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[a4paper,hmargin=0.97in,top=0.92in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\def\UrlBreaks{\do\/\do-\do_}
+
+% ---- Publication links (Zenodo DOI and public GitHub repository) -----------
+\newcommand{\PublicRepoURL}{\url{https://github.com/jameskurz-personal/half-integral-tsp}}
+\newcommand{\ZenodoDOI}{\url{https://doi.org/10.5281/zenodo.25729513}}
+% ----------------------------------------------------------------------------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{finitelemma}[theorem]{Finite Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{finitelemma}{Finite Lemma}{Finite Lemmas}
+\crefname{appendix}{Appendix}{Appendices}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\side}{\operatorname{side}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ZZ}{\mathsf Z}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\third}{\tfrac13}
+\newcommand{\twothirds}{\tfrac23}
+\newcommand{\pr}[2]{\{#1\mid #2\}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bx}{\mathbin{\square}}
+\newcommand{\src}[1]{\textsf{#1}}
+\newcommand{\clp}{\pi_{\mathrm{cl}}}
+\newcommand{\Gpl}{G_{\mathrm{plane}}}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\emergencystretch=2.5em
+\raggedbottom
+\allowdisplaybreaks
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=5000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape James Kurz}
+\fancyhead[R]{\small\itshape Rounding, nested minimum cuts, and the four-thirds conjecture}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+\title{\bfseries Half-Integral Points of the Subtour Polytope:\\
+ Rounding, Nested Minimum Cuts,\\ and the Four-Thirds Conjecture}
+\author{James Kurz\\[2pt]
+ {\normalsize Independent Researcher}\\
+ {\normalsize\texttt{james.kurz@gmail.com}\quad ORCID: \href{https://orcid.org/0009-0005-1784-7675}{0009-0005-1784-7675}}}
+\date{28 December 2026}
+\hypersetup{pdfauthor={James Kurz},
+ pdftitle={Half-Integral Points of the Subtour Polytope: Rounding, Nested Minimum Cuts, and the Four-Thirds Conjecture}}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\input{sections/abstract}
+\input{sections/sec1_intro}
+\input{sections/sec2_rounding}
+\input{sections/sec3_nested}
+\input{sections/sec4_polygons}
+\input{sections/sec5_limits}
+\input{sections/declarations}
+\appendix
+\crefalias{section}{appendix}
+{\small
+\input{sections/app_coloring}
+\input{sections/app_kappa}
+\input{sections/app_line}
+\input{sections/app_cayley}
+\input{sections/app_chains}
+\input{sections/app_pent}
+}
+\input{sections/references}
+\end{document}

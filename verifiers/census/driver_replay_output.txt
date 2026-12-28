@@ -1,0 +1,19 @@
+Output of run_census_full.sh in the mode `archived` with nauty 2.8.9, 27 December 2026.
+
+n = 14: 88168 quartic graphs, 81305 atoms, 7967890 cases, 7967890 after one lift, 0 more after two lifts, 0 residual
+residual: 0 cases
+labelled connected quartic graphs: 6551243302804200, as in the recursion
+all 3 SHA-256 values agree with the archive
+CENSUS n = 14 COMPLETE
+
+n = 15: 805491 quartic graphs, 755643 atoms, 79342515 cases, 79341706 after one lift, 719 more after two lifts, 90 residual
+residual: 90 cases, all closed by verified rational laws
+labelled connected quartic graphs: 945313572845842200, as in the recursion
+all 3 SHA-256 values agree with the archive
+CENSUS n = 15 COMPLETE
+
+n = 16: 8037418 quartic graphs, 7635677 atoms, 855195824 cases, 855195816 after one lift, 0 more after two lifts, 8 residual
+residual: 8 cases, all closed by verified rational laws
+labelled connected quartic graphs: 155243683741953807000, as in the recursion
+all 240 SHA-256 values agree with the archive
+CENSUS n = 16 COMPLETE

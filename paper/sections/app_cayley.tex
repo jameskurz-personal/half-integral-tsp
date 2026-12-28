@@ -1,0 +1,190 @@
+\section{Cayley graphs of abelian groups}\label{app:cayley}
+This appendix proves \cref{thm:cayley}. We first define the coloring certificates that are also used for the census, and derive them from Hamilton decompositions. Then we construct decompositions by local switches and control the pairings that they induce at two vertices.
+
+\subsection{Coloring certificates}
+Let $H$ be a simple $4$-regular graph with root $r$. We color $E(H)$ with the colors $1,2,3,4$; color $4$ is called \emph{spare}.
+
+\begin{definition}\label{def:cert}
+Let $L\subseteq V(H)-r$, let $p_v$ be a pairing at $v$ for each $v\in L$, and let $q$ be $\TT_t$ or $\ZZ_p$ for a port $t$ or a pairing $p$ of the ports. A \emph{certificate} for $(H,r,q)$ with \emph{lifted set} $L$ and \emph{lifts} $p_v$ consists of a map $E(H)\to\{1,2,3,4\}$ and disjoint sets $D_{12},D_{13},D_{23}$ of spare edges not at $r$ such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item every vertex outside $L\cup\{r\}$ sees four different colors;
+\item at every $v\in L$ each block of $p_v$ is monochromatic, and the two blocks have different colors, neither of them spare;
+\item if $q=\TT_t$, then $r$ sees four different colors and $t$ is spare; if $q=\ZZ_p$, then (b) holds at $r$ with $p$ in place of $p_v$;
+\item for each $ij\in\{12,13,23\}$, the edges of colors $i$ and $j$ not at $r$, together with $D_{ij}$, form a connected spanning graph on $V(H)-r$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:cert}
+A certificate gives a node law with root law $q$ that is universal at every $v\notin L\cup\{r\}$ and has the law $\ZZ_{p_v}$ at every $v\in L$. It avoids every marking $\mu$ with $\mu(v)\ne p_v$ for all $v\in L$.
+\end{lemma}
+\begin{proof}
+Choose $ij\in\{12,13,23\}$ uniformly, let $J\cup s$ be the set of edges of colors $i$ and $j$, and let $D=D_{ij}$. A vertex that sees four colors has degree $2$ in $J\cup s$, and its three states are the pairs of colors $12,13,23$. These are blocks of three different pairings, so the state is universal, and at the root it is $\TT_t$. A vertex colored along $p_v$ with the colors $k,l$ has the full state if $ij=kl$ and a block of $p_v$ in the other two cases, each block once. This is $\ZZ_{p_v}$. An edge of color $1$, $2$ or $3$ has load $\twothirds$. A spare edge lies in at most one of the sets $D_{ij}$, so its load is at most $\twothirds$. Condition (d) gives connectivity. Finally, universal laws avoid every pairing, and $\ZZ_{p_v}$ avoids the two pairings other than $p_v$.
+\end{proof}
+
+So a root law $q$ is available for \emph{every} marking once there is a certificate with $L=\emptyset$, or two certificates with the same $L=\{v_0\}$ and different lifts at $v_0$. The connectivity condition can often be checked for only two color pairs.
+
+\begin{lemma}\label{lem:twostructures}
+Let a coloring satisfy (a), (b) and (c). Suppose that the edges of colors $1,2$ not at $r$ form a connected spanning graph on $V(H)-r$, and that the same holds for colors $3,4$. Then there are $D_{12}=\emptyset$ and disjoint $D_{13},D_{23}$ that complete it to a certificate.
+\end{lemma}
+\begin{proof}
+Let $F_c^{\circ}$ be the set of edges of color $c$ not at $r$, and let $N=F_4^{\circ}$. For $i=1,2$ and $S\subseteq N$ let $c_i(S)$ be the number of components of $(V(H)-r,F_i^{\circ}\cup F_3^{\circ}\cup S)$. Since $F_3^{\circ}\cup N$ is connected and spanning, $c_i(N)=1$. The minimal sets $D\subseteq N$ with $c_i(D)=1$ are the bases of a graphic matroid on $N$ in which $S$ has rank $c_i(\emptyset)-c_i(S)$. For $i=1,2$ let $r_i$ be the rank function of this matroid. By the matroid union theorem~\cite{EF}, the largest union of an independent set of the first and one of the second matroid has $\min_{S\subseteq N}(|N\setminus S|+r_1(S)+r_2(S))$ elements. So disjoint bases $D_{13},D_{23}$ exist if and only if this minimum is $r_1(N)+r_2(N)$, that is,
+\[(c_1(S)-1)+(c_2(S)-1)\le|N\setminus S|\qquad\text{for all }S\subseteq N.\]
+Let $m$ be the number of components of $(V(H)-r,F_3^{\circ}\cup S)$, and let $\rho_i$ be the rank of $F_i^{\circ}$ in the graph obtained by contracting them. Then $c_i(S)=m-\rho_i$, and $\rho_1+\rho_2\ge m-1$ because $F_1^{\circ}\cup F_2^{\circ}$ is connected and spanning. So the left side is at most $2m-2-(m-1)=m-1$. And $m-1\le|N\setminus S|$, because adding $N\setminus S$ to $F_3^{\circ}\cup S$ connects everything.
+\end{proof}
+
+\subsection{Hamilton decompositions}
+Let $H$ be a simple $4$-regular graph on $n$ vertices whose edge set is the union of two Hamiltonian cycles $C,C'$. For a vertex $v$ let $k(v)$ be the pairing at $v$ whose blocks are the two $C$-edges and the two $C'$-edges.
+
+\begin{proposition}\label{prop:hamdec}
+Let $r$ be a root.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $n$ is even, every $\TT_t$ has a certificate with $L=\emptyset$.
+\item If $n$ is odd, $\ZZ_{k(r)}$ has a certificate with $L=\emptyset$.
+\item Let $n$ be odd, $t$ a port that lies in $C$, and $v_0\ne r$ a vertex such that $t$ is an even-numbered edge when $C$ is numbered $1,\dots,n$ starting from $v_0$. Then $\TT_t$ has a certificate with $L=\{v_0\}$ and lift $k(v_0)$.
+\item Let $n$ be even and $v_0\neq r$ at odd distance from $r$ along $C$. Then $\ZZ_{k(r)}$ has a certificate with $L=\{v_0\}$ and lift $k(v_0)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In all cases we color one cycle with $3,4$ and the other with $1,2$. Then the hypothesis of \cref{lem:twostructures} holds, because $C-r$ and $C'-r$ are Hamiltonian paths of $H-r$.
+
+(a) Name the cycles so that $t\in C$, color $C$ alternately with $4,3$ such that $t$ gets $4$, and color $C'$ alternately with $1,2$.
+(b) Starting from $r$, color $C$ with $3,4,3,\dots,3$ and $C'$ with $1,2,1,\dots,1$. Then $r$ is colored along $k(r)$ with the colors $3,1$, and every other vertex sees four colors.
+(c) Do the same starting from $v_0$. The parity of the number of $t$ does not depend on the direction, as $i$ and $n+1-i$ have the same parity. So $t$ gets color $4$, and $t$ is not at $v_0$.
+(d) Both arcs of $C$ between $r$ and $v_0$ are odd. Color each of them alternately, beginning and ending with $3$. Color the two arcs of $C'$ alternately, both beginning with $1$ at $r$; they have the same parity, so both edges of $C'$ at $v_0$ have the same color, $1$ or $2$.
+\end{proof}
+
+\begin{corollary}\label{cor:criterion}
+All demands of property $\PP$ at the root $r$ can be met for every marking if one of the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $n$ is even, and for each of two pairings $p$ at $r$ there are a vertex $v_0\ne r$ and two Hamilton decompositions of $H$ with $k(r)=p$ and with different $k(v_0)$, such that in both of them $v_0$ is at odd distance from $r$ along one of the cycles.
+\item $n$ is odd, there are two Hamilton decompositions with different $k(r)$, and for each port $t$ there are a vertex $v_0\ne r$ and two Hamilton decompositions with different $k(v_0)$, both as in \cref{prop:hamdec}(c).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Every mark $\mu(v_0)$ differs from $k(v_0)$ for at least one of the two decompositions. So the four triangle laws and two thirds laws are available, and~\eqref{eq:six} applies.
+\end{proof}
+\subsection{Two inverse pairs of generators}
+We begin with the atoms among the Cayley graphs.
+
+\begin{lemma}\label{lem:cayatom}
+A connected simple $4$-regular Cayley graph $H$ of a finite abelian group is an atom unless $H=K_4\bx K_2$.
+\end{lemma}
+\begin{proof}
+Let $d(X)=|\delta(X)|$, which is always even, let $n=|V(H)|$, and let $S$ be the connection set. The translations act transitively on $V(H)$.
+
+(i) \emph{$H$ is $4$-edge-connected.} Otherwise let $X$ be a smallest nonempty set with $d(X)=2$, so $|X|\le n/2$. If a translate $Y\ne X$ meets $X$, then $|X\cup Y|\le2|X|-1<n$, and $d(X\cap Y)+d(X\cup Y)\le4$ gives $d(X\cap Y)=2$ for a smaller set, a contradiction. So the translates of $X$ are equal or disjoint, $X$ is a coset of a subgroup, and it induces a $k$-regular graph with $|X|(4-k)=2$ and $k\le|X|-1$. This is impossible.
+
+(ii) Let $X$ be a smallest set with $d(X)=4$ such that $X$ and its complement have at least two vertices; so $|X|\le n/2$. Suppose a translate $Y\neq X$ meets $X$. Then $d(X\cap Y)=d(X\cup Y)=4$ by submodularity and (i), and the minimality of $X$ gives $|X\cap Y|=1$. Also $d(X\setminus Y)+d(Y\setminus X)\le8$, so $d(X\setminus Y)=4$ and $|X\setminus Y|=1$. Hence $|X|=2$ and $d(X)\ge6$, a contradiction. So $X$ is a coset of a subgroup $K$ and induces a $k$-regular graph with $|K|(4-k)=4$ and $2\le |K|$, $k\le|K|-1$. The only solution is $|K|=4$, $k=3$. Thus $K\setminus\{0\}\subset S$, and the fourth element of $S$ is its own inverse. So the group has order $8$ and $H=K_4\bx K_2$.
+\end{proof}
+
+\paragraph{Set-up.} Let the connection set be $\{\pm a,\pm b\}$ with $a,b$ of order at least $3$ and $a\neq\pm b$, and let $A=\langle a,b\rangle$. Put $m=\mathrm{ord}(a)$ and $s=[A:\langle a\rangle]$, so that $sb=ca$ for some $c$ modulo $m$ and $n=ms$. Then $s'=[A:\langle b\rangle]=\gcd(m,c)$, where $\gcd(m,0)=m$. Exchanging $a$ and $b$ exchanges $s$ and $s'$, so we assume $s\ge s'$. Write the vertices as $(i,j)=ib+ja$ with $0\le i<s$ and $j$ modulo $m$. We call $i$ the \emph{column} and $j$ the \emph{row}. \emph{Band} $i$ consists of the $b$-edges from column $i$ to column $i+1$; band $s-1$ joins $(s-1,j)$ to $(0,j+c)$. The $b$-cycles meet each column in the residue classes of rows modulo $s'$.
+
+Start with the $2$-factors $F$ of all $a$-edges and $F'$ of all $b$-edges. The \emph{switch} $E_{i,j}$ in band $i$ concerns the $4$-cycle $x,x+a,x+a+b,x+b$ with $x=(i,j)$: its two $a$-edges move from $F$ to $F'$ and its two $b$-edges from $F'$ to $F$. When the band is clear, in particular in a word whose $i$-th letter belongs to band $i$, we write $E_j$ for $E_{i,j}$. We use two facts.
+\begin{itemize}
+\item[(SW)] Exchange two opposite edges of a $4$-cycle that lie in a $2$-factor for the other two. If they are on different cycles, these merge, and the merged cycle runs along the two old cycles in opposite senses, relative to the parallel directions of the $4$-cycle. If they are on one cycle and are traversed in parallel directions, it stays one cycle; if in opposite directions, it splits.
+\item[(TL)] If three consecutive bands have the switches $E_j,E_{j'},E_j$ with $j'=j\pm1$, then $F'$ joins the rows entering and leaving these bands exactly as a single switch $E_j$ does, and all vertices in between are covered.
+\end{itemize}
+For (TL) with $j'=j+1$, follow the strand that enters in row $j+2$. It goes to row $j+2$ of the second column, by the $a$-edge of the second switch to row $j+1$, by the $a$-edge of the first switch to row $j$, along the $b$-edge in row $j$ to the third column, by the $a$-edge of the third switch to row $j+1$, by the other $a$-edge of the second switch to row $j+2$, and leaves in row $j+2$. Rows $j$ and $j+1$ are joined to each other on both outer sides, and other rows are not touched. The case $j'=j-1$ is the mirror image.
+
+\begin{proposition}\label{prop:switches}
+The following switches turn $F,F'$ into a Hamilton decomposition. They are given as words, where the $i$-th letter, counted from $0$, is the switch in band $i$. Consecutive letters differ by $\pm1$ modulo $m$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $s=s'=1$: no switch, or one switch at any translate of the $4$-cycle $0,a,a+b,b$.
+\item $s\ge2$, and not ($s$ odd and $s'$ even): one switch in each of the bands $0,\dots,s-2$ and none in band $s-1$, namely
+ \begin{itemize}
+ \item if $s\equiv s'\pmod2$ and $s'\ge2$: $E_0E_1\cdots E_{s'-2}$, then $(s-s')/2$ times the pair $E_{s'-3}E_{s'-2}$ (the pair $E_1E_0$ if $s'=2$);
+ \item if $s$ is odd and $s'=1$: $(s-1)/2$ times the pair $E_0E_e$, where $u=c^{-1}$ modulo $m$ with $0<u<m$, and $e=1$ if $2u<m$, $e=-1$ if $2u>m$;
+ \item if $s$ is even and $s'$ is odd: $E_0E_1\cdots E_{s'-1}$, then $(s-1-s')/2$ times the pair $E_{s'-2}E_{s'-1}$.
+ \end{itemize}
+\item $s$ odd and $s'$ even: one switch in each band $0,\dots,s-1$, namely $E_0\cdots E_{s'-2}$, then $(s-s'+1)/2$ pairs as in the first item of (2).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Both $F$ and $F'$ are Hamiltonian cycles, and every $4$-cycle $x,x+a,x+a+b,x+b$ is traversed in parallel by both. Use (SW). (Other $4$-cycles need not alternate between $F$ and $F'$ and are not used.)
+
+\emph{$F$ in case (2).} The switch in band $i$ uses the $a$-edges in row $j_i$ of columns $i$ and $i+1$. Since $j_{i-1}\ne j_i$, all these edges are available. Each switch merges column $i+1$ into the cycle through columns $0,\dots,i$, so $F$ becomes a Hamiltonian cycle, and by (SW) it runs through column $i$ in direction $(-1)^i$.
+
+\emph{$F$ in case (3).} Here $s>s'$. After the bands $0,\dots,s-2$, columns $s-1$ and $0$ are traversed in the same direction, because $s-1$ is even. The last switch uses row $j_{s-1}=s'-2\neq j_{s-2}$ of column $s-1$ and row $s'-2+c$ of column $0$. This row is not $j_0=0$: as $s'$ divides $c$ and $m$, $s'-2+c\equiv0\pmod m$ would give $s'\mid2$, so $s'=2$, $c\equiv0$ and $m=\gcd(m,c)=2$, but $m\ge3$. By (SW) $F$ stays one cycle.
+
+\emph{$F'$.} By (TL) a last triple $E_jE_{j\pm1}E_j$ of a word can be replaced by $E_j$ and two unswitched bands with the same outer identification, without changing how $F'$ joins things up. Repeat this until no such last triple remains. If $s'\ge2$, this removes all the pairs at the end of the word. At first $F'$ consists of $s'$ cycles $B_0,\dots,B_{s'-1}$, where $B_i$ contains the rows congruent to $i$ modulo $s'$. For the word $E_0\cdots E_{s'-2}$, the switch $E_i$ joins $B_{i+1}$ to the cycle formed by $B_0,\dots,B_i$, and $F'$ becomes one cycle that runs through $B_i$ in the sense $(-1)^i$. For $s$ even and $s'$ odd, the further letter $E_{s'-1}$, in a band that contains no other switch, involves rows $s'-1$ and $s'$, which are in $B_{s'-1}$ and $B_0$. Both have the same sense since $s'-1$ is even, so $F'$ stays one cycle. For $s'=1$ and $s$ even the reduced word is just $E_0$, a parallel switch on the single $b$-cycle, and $F'$ stays one cycle. Finally let $s\geq 3$ be odd and $s'=1$. Then the two switches $E_0E_e$ remain, and $F'$ starts as one $b$-cycle. It meets column $0$ in the rows $0,c,2c,\dots$, so row $j$ has position $ju$ modulo $m$. The switch $E_0$ in band $0$ uses rows $0$ and $1$ of this cycle in parallel, so $F'$ stays one cycle, and in the bands after band $0$ the strands of rows with positions $0,\dots,u-1$ are now reversed relative to the others. If $2u<m$, rows $1$ and $2$ have positions $u$ and $2u$ and both are not reversed, so $E_1$ keeps one cycle. If $2u>m$, row $-1$ has position $m-u<u$ and row $0$ has position $0$; both are reversed, so $E_{-1}$ keeps one cycle. ($2u\neq m$ since $\gcd(u,m)=1$ and $m\ge3$.)
+\end{proof}
+
+\paragraph{Pairings.} Regard pairings as partitions of the connection set; translations preserve them. Let
+\[\mathrm S=\pr{a,-a}{b,-b},\qquad \mathrm C^+=\pr{a,b}{-a,-b},\qquad \mathrm C^-=\pr{a,-b}{-a,b}.\]
+For a decomposition $\mathcal D$ from \cref{prop:switches} let $\mathcal D(v)$ be the pairing $k(v)$. It is $\mathrm S$ at every unswitched vertex, that is, at every vertex that is not a corner of a switched $4$-cycle. A corner of exactly one switched $4$-cycle $x,x+a,x+a+b,x+b$ has pairing $\mathrm C^-$ if it is $x$ or $x+a+b$, and $\mathrm C^+$ if it is $x+a$ or $x+b$. If two switched $4$-cycles share a corner, in bands to the left and to the right of a column, then both $a$-edges and both $b$-edges at that vertex have been exchanged, and its pairing is $\mathrm S$. So in a column with two switches in rows that differ by $1$, exactly two vertices are not of type $\mathrm S$.
+
+\paragraph{Translation principle.} If $\mathcal D(y)=p$, then the translate of $\mathcal D$ that moves $y$ to $r$ has $k(r)=p$, and at $r+u$ it has the pairing $\mathcal D(y+u)$. So \cref{cor:criterion} can be checked by finding two vertices $y_1,y_2$ and one displacement $u\ne0$, with different pairings at $y_1+u$ and $y_2+u$. For even order we use the two root pairings $\mathrm C^+,\mathrm C^-$.
+
+\begin{lemma}\label{lem:ceven}
+If $n$ is even, the criterion of \cref{cor:criterion}(a) holds with $v_0=r+a$ and $p\in\{\mathrm C^+,\mathrm C^-\}$.
+\end{lemma}
+\begin{proof}
+The vertex $r+a$ is adjacent to $r$, so its distance along one of the cycles is $1$. For each of the two pairings $p$ we need two vertices $y$ with $\mathcal D(y)=p$ and different $\mathcal D(y+a)$.
+
+\emph{Case (2) of \cref{prop:switches}.} Column $0$ has only the switch $E_0$, on its right. So $(0,0)$ is $\mathrm C^-$, $(0,1)$ is $\mathrm C^+$, and the rest of the column is $\mathrm S$. Column $s-1$ has only the switch on its left, in some row $j$. So $(s-1,j)$ is $\mathrm C^+$, $(s-1,j+1)$ is $\mathrm C^-$, and the rest is $\mathrm S$. As $m\ge3$, for $\mathrm C^-$ take $y=(0,0)$ and $y=(s-1,j+1)$, where $y+a$ is $\mathrm C^+$ and $\mathrm S$. For $\mathrm C^+$ take $y=(0,1)$ and $y=(s-1,j)$, where $y+a$ is $\mathrm S$ and $\mathrm C^-$.
+
+\emph{Case (3).} Column $0$ has $E_0$ on its right, and on its left the wrap switch in row $\ell=s'-2+c$, where $\ell\equiv-2$ modulo $s'$. The rows $0,1,\ell,\ell+1$ are distinct: this is clear if $s'\ge4$; if $s'=2$, then $m$ and $\ell=c$ are even and $c\not\equiv0$ modulo $m$, as before. Their pairings are $\mathrm C^-,\mathrm C^+,\mathrm C^+,\mathrm C^-$. For $\mathrm C^-$ take rows $0$ and $\ell+1$: the next rows are $\mathrm C^+$, and $\mathrm S$ or (if $\ell+2\equiv0$) $\mathrm C^-$. For $\mathrm C^+$ take rows $\ell$ and $1$: the next rows are $\mathrm C^-$, and $\mathrm S$ or (if $\ell=2$) $\mathrm C^+$.
+
+\emph{Case (1).} Use one switch, at $x$. Then $x,x+a+b$ are $\mathrm C^-$ and $x+a,x+b$ are $\mathrm C^+$. For $\mathrm C^-$, $x+a$ is $\mathrm C^+$, and $x+2a+b$ is $\mathrm S$, or it equals $x$ and is $\mathrm C^-$; it is neither $x+a$ nor $x+b$, because $a\ne-b$ and $2a\ne0$. For $\mathrm C^+$, $x+b+a$ is $\mathrm C^-$, and $x+2a$ is $\mathrm S$, or it equals $x+b$ and is $\mathrm C^+$.
+\end{proof}
+
+\begin{lemma}\label{lem:codd}
+If $n$ is odd and $(m,s)\neq(3,3)$, the criterion of \cref{cor:criterion}(b) holds.
+\end{lemma}
+\begin{proof}
+Now $m,s,s'$ are odd, so we are in case (1) or (2). Some vertices have pairing $\mathrm C^+$ and some $\mathrm C^-$, which gives two decompositions with different $k(r)$.
+
+Consider a port, moved by translation to an edge $t=yq$ with $q=y+l$, $l\in\{\pm a,\pm b\}$. If $v_0$ is the vertex after $q$, or the vertex before $y$, on the cycle that contains $t$, then $t$ is the second edge from $v_0$. If $\mathcal D(q)=\mathrm S$, the cycle goes straight on and $v_0=y+2l$; if $\mathcal D(y)=\mathrm S$, we may take $v_0=y-l$. We need, for each $l$, two choices with the same displacement $u=v_0-y$ and different $\mathcal D(v_0)$. Note $2l\ne0$.
+
+\emph{$s=s'=1$.} Without a switch, $\mathcal D(y+2l)=\mathrm S$ for all $y$. With one switch, only four of the $n\ge5$ vertices are not of type $\mathrm S$, and $l$ generates $A$. So there is $q$ of type $\mathrm S$ with $q+l$ not of type $\mathrm S$, and $u=2l$ works.
+
+\emph{$s\ge3$, $l=\pm a$, $m\ge5$.} In column $0$ exactly the rows $0,1$ are not of type $\mathrm S$. For $l=a$ take $q$ in row $2$, with $v_0$ in row $3$ of type $\mathrm S$, and $q$ in row $m-1$, with $v_0$ in row $0$ of type $\mathrm C^-$. For $l=-a$ take $q$ in row $3$, $v_0$ in row $2$, and $q$ in row $2$, $v_0$ in row $1$. Again $u=2l$.
+
+\emph{$s\ge3$, $l=\pm a$, $m=3$.} Rows $0,1,2$ of column $0$ have types $\mathrm C^-,\mathrm C^+,\mathrm S$. For $l=a$ take $y=(0,1)$, where $q=(0,2)$ is $\mathrm S$ and $v_0=y+2a=(0,0)$ is $\mathrm C^-$, and $y=(0,2)$, which is $\mathrm S$ and has $v_0=y-a=(0,1)$ of type $\mathrm C^+$. Both displacements are $2a=-a$. The case $l=-a$ is the same with $y=(0,0)$, $v_0=(0,1)$ and $y=(0,2)$, $v_0=(0,0)$, both with displacement $a$.
+
+\emph{$s\ge3$, $l=\pm b$.} It suffices to find two vertices of type $\mathrm S$ that are consecutive on a $b$-cycle, and a $b$-cycle that contains a vertex of type $\mathrm S$ and one of another type: then in each direction some vertex $q$ of type $\mathrm S$ is followed by one of type $\mathrm S$ and some by one of another type, and $u=2l$ works. Column $1$ has left letter $0$ and right letter $1$ or $-1$. If the right letter is $1$, then $(1,1)$ is $\mathrm S$ and $(0,1)$ is $\mathrm C^+$; if it is $-1$, then $(1,0)$ is $\mathrm S$ and $(0,0)$ is $\mathrm C^-$. This is a mixed $b$-cycle. For two consecutive vertices of type $\mathrm S$ and $m\ge5$ take columns $0,1$ in row $3$ if the right letter is $1$ (then rows $0,2$ of column $1$ are not $\mathrm S$) and in row $2$ if it is $-1$ (then these are rows $-1,1$). If $m=3$, then $s'\in\{1,3\}$ and $s\ge5$, and the word alternates between two letters $0$ and $e=\pm1$. In the columns $1,\dots,s-2$ the only vertex of type $\mathrm S$ is the common row of the two switches, which is row $1$ for $e=1$ and row $0$ for $e=-1$. It is the same row in all these columns, and there are at least three of them.
+\end{proof}
+
+\begin{lemma}\label{lem:nine}
+The graphs $C_9(1,3)$ and $C_3\bx C_3$ satisfy the criterion of \cref{cor:criterion}(b). These are the graphs with $(m,s)=(3,3)$.
+\end{lemma}
+\begin{proof}
+If $(m,s)=(3,3)$, the group has order $9$ and $3b=ca$. If $c=0$, then $H=C_3\bx C_3$. Otherwise $b$ generates the group, $a=\pm3b$ and $H=C_9(1,3)$. Label the vertices of $C_9(1,3)$ modulo $9$ and those of $C_3\bx C_3$ by $3i+j$ for $(i,j)\in\{0,1,2\}^2$. By vertex-transitivity we may take $r=0$. Each row of the following table gives two complementary Hamiltonian cycles, written in cyclic order, and their pairing at $0$. We denote an edge at a vertex by its other end.
+\[
+\begin{array}{@{}c|cc|c@{}}
+ & C & C' & k(0)\\ \hline
+ C_9(1,3)&0\,1\,2\,3\,4\,7\,8\,5\,6&0\,3\,6\,7\,1\,4\,5\,2\,8&\pr{1,6}{3,8}\\
+          &0\,1\,2\,5\,6\,3\,4\,7\,8&0\,3\,2\,8\,5\,4\,1\,7\,6&\pr{1,8}{3,6}\\ \hline
+ C_3\bx C_3&0\,1\,2\,5\,3\,4\,7\,8\,6&0\,2\,8\,5\,4\,1\,7\,6\,3&\pr{1,6}{2,3}\\
+            &0\,1\,2\,5\,8\,6\,7\,4\,3&0\,2\,8\,7\,1\,4\,5\,3\,6&\pr{1,3}{2,6}
+\end{array}
+\]
+In both graphs the two pairings $k(0)$ are different. For the ports of $C_9(1,3)$ take $v_0=2$ for the port $01$ and $v_0=5$ for the port $03$. Starting at $v_0$ in the written direction, the port $01$ is the edge number $8$ in both cycles $C$, and the pairings at $2$ are $\pr{1,3}{5,8}$ and $\pr{1,5}{3,8}$. The port $03$ has the numbers $4$ and $6$ in the two cycles $C'$, and the pairings at $5$ are $\pr{2,4}{6,8}$ and $\pr{2,6}{4,8}$. The automorphism $v\mapsto-v$ gives the other two ports. For $C_3\bx C_3$ take $v_0=3$ for the port $01$. It has the numbers $6$ and $2$ in the two cycles $C$, and the pairings at $3$ are $\pr{0,6}{4,5}$ and $\pr{0,4}{5,6}$. The stabilizer of $0$ is transitive on its four neighbors, by exchanging the coordinates and changing their signs. All the numbers are even, so the conditions of \cref{prop:hamdec}(c) hold.
+\end{proof}
+
+\paragraph{Connection sets with involutions.} It remains to treat connection sets that contain an involution. In this paragraph all groups are abelian, and $A$ denotes the group generated by the connection set displayed next, not the one of the set-up. Such a set has the form $\{\pm a,b,b'\}$ with $m=\mathrm{ord}(a)\ge3$ and involutions $b,b'$, or it consists of four involutions.
+\begin{itemize}
+\item If $[A:\langle a\rangle]=4$, then $H=C_m\bx C_4$ is also the Cayley graph of $\mathbb Z_m\times\mathbb Z_4$ with connection set $\{\pm(1,0),\pm(0,1)\}$, which is covered above.
+\item If $[A:\langle a\rangle]=2$ and neither $b$ nor $b'$ lies in $\langle a\rangle$, then $b+b'$ is an involution in $\langle a\rangle$, so $m=2h$ and $b'=b+ha$. Let $A^*$ be the abelian group $\mathbb Z^2/\langle(m,0),(-h,2)\rangle$, and let $a,\beta$ be the images of $(1,0)$ and $(0,1)$, so that $ma=0$ and $2\beta=ha$. The map $ib+ja\mapsto i\beta+ja$, $i\in\{0,1\}$, identifies $H$ with the Cayley graph of $A^*$ with connection set $\{\pm a,\pm\beta\}$, where $-\beta=\beta+ha$. As $\beta$ has order $4$, this is covered above.
+\item If $[A:\langle a\rangle]=2$ and $b\in\langle a\rangle$, say, then $m=2h$, $b=ha$, and $H=M_m\bx K_2$, where $M_m$ is the Möbius ladder on $m$ vertices, that is, the cycle $C_m$ with its $m/2$ long diagonals. This is treated below; for $m=4$ it is $K_4\bx K_2$.
+\item If $[A:\langle a\rangle]=1$, then $A$ is cyclic and has only one involution, a contradiction.
+\item If all four elements are involutions, then $A=\mathbb Z_2^d$ with $d\in\{3,4\}$. For $d=4$, $H=C_4\bx C_4$. For $d=3$ choose three independent elements of the set first. The fourth one is the sum of these three, and $H=K_{4,4}=C_8(1,3)$, or it is the sum of two of them, and $H=K_4\bx K_2$.
+\end{itemize}
+
+\begin{lemma}\label{lem:mobk2}
+For $h\ge3$ the graph $M_{2h}\bx K_2$ satisfies the criterion of \cref{cor:criterion}(a).
+\end{lemma}
+\begin{proof}
+For $0\le j<h$ let \emph{layer} $j$ be the $4$-cycle $(0,j),(0,j+h),(1,j+h),(1,j)$ of $b$- and $b'$-edges, where the first coordinate is the $K_2$-coordinate, and number its sides $0,1,2,3$ in this order; side indices are taken modulo $4$. Four $a$-edges join layer $j$ to layer $j+1$, and layer $h-1$ to layer $0$ with a twist. Let $F$ start as the set of all $a$-edges and $F'$ as the union of all layers. The switch of side $i$ in band $j$, $0\le j\le h-2$, uses side $i$ of the layers $j$ and $j+1$ and the two $a$-edges between them. A word $w_0\cdots w_{h-2}$ with different consecutive letters merges the $h$ layers along a path, so $F'$ becomes a Hamiltonian cycle. For $F$, the argument for (TL) applies with four strands in cyclic order. So if a word with last letter $i$ gives a Hamilton decomposition for $h$, then the word with $E_{i+1}E_i$ appended gives one for $h+2$.
+
+For $h=3$ the word $01$ and for $h=4$ the word $012$ give Hamilton decompositions. Writing $j$ for $(0,j)$ and $\bar\jmath$ for $(1,j)$, the cycles $F$ and $F'$ are
+\begin{align*}
+h=3:\quad&0\,5\,\bar5\,\bar0\,\bar1\,\bar2\,\bar3\,\bar4\,4\,1\,2\,3 &&\text{and}&&0\,1\,\bar1\,\bar4\,\bar5\,\bar2\,2\,5\,4\,3\,\bar3\,\bar0,\\
+h=4:\quad&0\,4\,3\,2\,1\,5\,\bar5\,\bar4\,\bar3\,\bar7\,\bar0\,\bar1\,\bar2\,\bar6\,6\,7 &&\text{and}&&0\,1\,\bar1\,\bar5\,\bar6\,\bar7\,7\,3\,\bar3\,\bar2\,2\,6\,5\,4\,\bar4\,\bar0.
+\end{align*}
+Let $\mathrm S=\pr{a,-a}{b,b'}$ and $\mathrm C=\pr{a,b'}{-a,b}$. For $h=3$ the vertices $2$ and $\bar0$ have pairing $\mathrm S$, and adding $b$ leads to $5$ and $\bar3$ with pairings $\mathrm C$ and $\mathrm S$; the vertices $0$ and $5$ have pairing $\mathrm C$, and adding $b$ leads to $3$ and $2$ with pairings $\mathrm C$ and $\mathrm S$. For $h=4$ the same holds for $2,3$ of pairing $\mathrm S$, which lead to $6,7$ with pairings $\mathrm C,\mathrm S$, and for $0,6$ of pairing $\mathrm C$, which lead to $4,2$ with pairings $\mathrm C,\mathrm S$. So for each $p\in\{\mathrm S,\mathrm C\}$ there are two vertices $y$ of pairing $p$ with different pairings at $y+b$. Appending $E_{i+1}E_i$ does not change the switched sides at the layers $0,\dots,h-2$, and the old last layer, with side $i$ switched on its left only, becomes the last layer of the longer graph. So all pairings that occur in the short graph at $y$ and $y+b$ occur in the long one. Since $y+b$ is adjacent to $y$, \cref{cor:criterion}(a) applies for all $h\geq 3$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:cayley}]
+Combine \cref{lem:cayatom,lem:ceven,lem:codd,lem:nine,lem:mobk2} with \cref{cor:criterion}, using that $H$ is vertex-transitive.
+\end{proof}

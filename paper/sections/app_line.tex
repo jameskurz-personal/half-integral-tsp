@@ -1,0 +1,220 @@
+\section{Line graphs}\label{app:line}
+This appendix proves \cref{thm:line}. We first determine which line graphs are atoms and construct the four triangle laws. The two thirds laws need more care, because the root then couples the choices at two matching edges.
+
+\subsection{Which line graphs are atoms, and the tools}
+\begin{lemma}\label{lem:lineatom}
+Let $H=L(B)$ be connected and $4$-regular, where $B$ is a simple graph, and let $B^+$ be obtained from $B$ by deleting its isolated vertices. Then $H$ is an atom if and only if $B^+=K_{1,5}$, in which case $H=K_5$, or $B^+$ is a $3$-connected cubic graph.
+\end{lemma}
+For cubic $B$ this is also shown in~\cite[Section~2]{WuPengB}.
+\begin{proof}
+Replace $B$ by $B^+$, which is connected. An edge $uv$ of $B$ has $\deg u+\deg v-2=4$ neighbors in $H$, and edges with a common end have the same pair of end degrees, so all edges do: $\{1,5\}$, $\{2,4\}$ or $\{3,3\}$. In the first case $B=K_{1,5}$ and $H=K_5$ is an atom. In the second case the four edges at a vertex of degree $4$ form a $K_4$ in $H$ with exactly four leaving edges, and there are at least four other vertices, so $H$ is not an atom.
+
+Let $B$ be cubic. Color $E(B)$ with two colors, each used at least twice. A vertex of $B$ is \emph{mixed} if it sees both colors. The cut of $H$ between the color classes has exactly two edges for each mixed vertex. So all nontrivial cuts of $H$ have at least six edges if and only if every such coloring has at least three mixed vertices, and then $H$ is an atom, since it is connected and all its cuts are even: a cut $\delta(\{e\})$ has four edges. If $B$ is $3$-connected and the set $X$ of mixed vertices has at most two elements, then $B-X$ is connected and nonempty and all its vertices see the same single color. An edge of the other color has both ends in $X$, so there is at most one, a contradiction. If $B$ is not $3$-connected, then, as connectivity and edge-connectivity agree for cubic graphs, it has an edge cut with at most two edges. Let $S$ be one side, and give the edges inside $S$ one color and all others the second color. At most two vertices are mixed. Since $3|S|=2|E(S)|+j$ with $j\in\{1,2\}$ and $B$ is simple, $|E(S)|\ge2$, and the same holds for the other side.
+\end{proof}
+
+From now on $B$ is a simple $3$-connected cubic graph and $H=L(B)$. A vertex of $H$ is an edge $e$ of $B$. An edge of $H$ is a triple $(b;e,e')$, where $e,e'$ are two edges of $B$ at the vertex $b$. The \emph{clique pairing} $\clp(e)$ at $e=bb'$ has as blocks the two edges of $H$ at $b$ and the two at $b'$. For a set $X$ of vertices of $B$ let $\delta(X)$ be the set of edges of $B$ that leave $X$.
+\begin{itemize}
+\item[(E)] By Edmonds' theorem~\cite{EdmondsPM} there is a random perfect matching $M$ of $B$ with $\Pr[e\in M]=\third$ for every $e$, because $|\delta(X)|$ is odd, hence at least $3$, for every odd set $X$. We call this an \emph{Edmonds law}.
+\item[(C)] If $X$ is nonempty and proper and $|\delta(X)|=3$, then $|X|$ is odd, so $|M\cap\delta(X)|\ge1$ always; its mean is $1$, so $|M\cap\delta(X)|=1$ for every $M$ in the support. Hence \emph{if $M$ is in the support, $X$ is nonempty and proper, and $\delta(X)\subseteq M$, then $|\delta(X)|\ge4$}.
+\item[(NW)] By the theorem of Nash-Williams and Tutte~\cite{NashWilliams,Tutte} a multigraph has two edge-disjoint spanning trees if and only if for every partition of its vertices into $k$ classes at least $2(k-1)$ edges join different classes.
+\end{itemize}
+The combination of (E), (C) and (NW) on line graphs is used in~\cite{WuPengB,KurzHalf}. What is new here is the control of the pairing at every vertex.
+
+\paragraph{The even set of an oriented matching.} Fix $M$ in the support. For every $e\in M$ choose a nonempty set of its ends, its \emph{detour ends}. If an end $b$ of $e$ is not a detour end, then $e$ is \emph{direct} at $b$. At each vertex $b$ of $B$, let $e$ be the edge of $M$ and $a,c$ the other two edges. We put into a set $J^+$
+\[(b;e,a)\text{ and }(b;e,c)\ \text{ if $e$ detours at $b$,}\qquad (b;a,c)\ \text{ if $e$ is direct at $b$.}\]
+This defines an even set $J^+\subseteq E(H)$. The state at the root is $s=J^+\cap\delta_H(r)$, and $J=J^+\setminus s$. The following is immediate.
+
+\begin{lemma}\label{lem:J}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The state at $e\in M$ is the block of $\clp(e)$ at its detour end, or the full state if both ends are detour ends.
+\item If $e=bb'\notin M$, then $J^+$ has exactly one edge at $e$ at each of $b$ and $b'$, so the state crosses $\clp(e)$. Its neighbor at $b$ is the edge $m_b\in M$ at $b$ if $m_b$ detours at $b$, and the third edge at $b$ otherwise. Moreover $m_b\ne m_{b'}$.
+\item For each cycle $Z$ of the $2$-factor $B-M$, the edges of $Z$ and the edges of $M$ that detour at a vertex of $Z$ lie in one component of $J^+$. If none of the latter is in the full state, this component is a cycle.
+\end{enumerate}
+\end{lemma}
+
+We always choose $M$ from an Edmonds law and then the detour ends at random, such that $y_e^b=\Pr[e\text{ is direct at }b\mid M]$ is the same for all $M\ni e$. An edge $e$ of $B$ is \emph{fair} if, whenever it belongs to $M$, it has exactly one detour end, and $y=\frac12$ at both ends. All other edges of $B$ are called \emph{special}. Fairness only concerns the conditional rule for a single edge, so the choices of two fair edges may be coupled. Different coupled pairs are always chosen independently given $M$.
+
+\begin{lemma}\label{lem:trans}
+Let $e=bb'$, and suppose that, conditional on each supported $M\not\ni e$, the detour choices for the two matching edges $m_b$ and $m_{b'}$ are independent and at least one of $m_b,m_{b'}$ is fair. Then the state at $e$ is a block of each of the two crossing pairings with probability $\third$. If moreover $e$ is never in the full state, then the state at $e$ is universal.
+\end{lemma}
+\begin{proof}
+Given $M\not\ni e$, the neighbor of $e$ at the fair end is uniform and independent of the neighbor at the other end, so each crossing pairing has conditional probability $\frac12$. If $e\in M$ and the state is not full, it is a block of $\clp(e)$.
+\end{proof}
+
+\paragraph{Doubled edges.} Let $Q_M$ be a multigraph whose vertices are the cycles of $B-M$ (in one case below, the pieces of these cycles after two vertices have been removed) and whose edges are some of the edges of $M$. We choose a random spanning tree $T$ of $Q_M$, independently of the detour choices given $M$. For every $e\in T$ that is not in the full state we double one edge of $H$ at the end $b$ where $e$ is direct, namely $(b;e,a)$ or $(b;e,c)$. This joins $e$, which lies in the component of its detour end, to the component of the cycle through $b$. So $J^+\cup D$ is connected. In each application we check that the vertices of $Q_M$ correspond to connected parts of $J$; then $J\cup D$ is connected on $V(H)-r$. The rule for the choice is as follows. Suppose that at most one of the other two edges at $b$ is special. If $h$ is this special edge and $k$ is the third edge, double $(b;e,h)$ with probability $y_h^b$ and $(b;e,k)$ with probability $1-y_h^b$. If both are fair, double each with probability $\frac12$.
+
+\begin{lemma}\label{lem:lineloads}
+Let $b$ be a vertex of $B$ with edges $h,k,k'$, where $k,k'$ are fair, and let $y=y_h^b$. Let $\omega_e$ be an upper bound for $\Pr[e\in T\mid M]$ for all $M\ni e$. All three edges of $H$ at $b$ have load at most $\twothirds$ if
+(a) $\omega_k,\omega_{k'},\omega_h\le\frac12$, or if (b) $\omega_k=\omega_{k'}=0$ and $\omega_h\le1$.
+\end{lemma}
+\begin{proof}
+Exactly one of $h,k,k'$ is in $M$, each with probability $\third$. So $\Pr[(b;k,k')\in J^+]=\third(1+y)$ and $\Pr[(b;h,k)\in J^+]=\third(2-y)$. An edge $k\in T$ that is direct at $b$ occurs with probability at most $\omega_k/6$, and $h\in T$ direct at $b$ with probability at most $\omega_hy/3$. By the rule,
+\[\Pr[(b;k,k')\in D]\le\tfrac16(\omega_k+\omega_{k'})(1-y),\qquad \Pr[(b;h,k)\in D]\le\tfrac16(\omega_k+\omega_h)y .\]
+In case (a) the loads are at most $\third(1+y)+\third(1-y)=\twothirds$ and $\third(2-y)+\third y=\twothirds$. In case (b) they are at most $\third(1+y)\le\twothirds$ and $\third(2-y)+\third y=\twothirds$. If $h$ is fair too, the same computation applies with $y=\frac12$.
+\end{proof}
+
+\subsection{The triangle laws}
+
+\begin{proposition}\label{prop:lineT}
+For every root $r$ of $H=L(B)$ and every port $t$ there is a node law with root law $\TT_t$ that is universal at every $v\ne r$.
+\end{proposition}
+\begin{proof}
+Let $r=xy$ and $t=(x;r,f)$, let $f=xw$ and $g=xz$ be the other edges at $x$, and let $f',g'$ be the other edges at $y$. The vertices $w,z,x,y$ are distinct. Take $M$ from an Edmonds law. All edges are fair and chosen independently, except that
+\begin{center}
+$r$ is direct at $x$ and detours at $y$;\quad $f$ is direct at $x$ and detours at $w$;\quad $g$ detours at $x$ and is direct at $z$.
+\end{center}
+The special edges $r,f,g$ meet at $x$, so $M$ contains exactly one of them.
+
+\emph{Root.} If $r\in M$, the state at $r$ consists of $(y;r,f')$ and $(y;r,g')$. If $f\in M$, then $J^+$ contains $(x;r,g)$, and if $g\in M$, then $J^+$ contains $(x;g,r)$ and $(x;g,f)$. So for $r\notin M$ the root uses the port $(x;r,g)$ and one of its two ports at $y$. The edge of $M$ at $y$ is $f'$ or $g'$, which is fair, so each has probability $\frac12$. Thus the root law is $\TT_t$.
+
+\emph{Universality.} For $e\notin M$, $e\ne r$, at most one of $m_b,m_{b'}$ is special, and the choices are independent, so \cref{lem:trans} applies. No full state occurs.
+
+\emph{Connectivity on $V(H)-r$.} The set $J^+$ is a disjoint union of cycles, one for each cycle of $B-M$, and removing $r$ turns the cycle through $r$ into a nonempty path. So the components of $J$ on $V(H)-r$ correspond to the cycles of $B-M$. Let $Q_M$ have the cycles of $B-M$ as vertices and $M\setminus\{r,f\}$ as edges. Consider a partition of its vertices into $k\ge2$ classes, with vertex sets $X_1,\dots,X_k$ in $B$. Then $\delta(X_i)\subseteq M$, so $|\delta(X_i)|\ge4$ by (C), and at least $2k$ edges of $M$ join different classes. At most one of them is $r$ or $f$. By (NW), $Q_M$ has two edge-disjoint spanning trees. Let $T$ be one of them, each with probability $\frac12$. So $\Pr[e\in T\mid M]\le\frac12$ for all $e$, and it is $0$ for $e=r,f$.
+
+\emph{Doubled edges.} No edge of $T$ is direct at $x$, since $g$ detours there; so nothing is doubled at $x$. At $y$ the special edge is $h=r$ with $y_r^y=0$, so ports are not doubled.
+
+\emph{Loads.} The only inner edge at $x$ is $(x;f,g)$, which is in $J$ if and only if $r$ or $g$ is in $M$, so its load is $\twothirds$. Each of $y,w,z$ has exactly one special edge, and all other vertices have none. So \cref{lem:lineloads}(a) applies at every vertex other than $x$.
+\end{proof}
+
+\subsection{The thirds laws}\label{sec:thirds}
+Let $r=xy$, $f=xw$, $g=xz$, $f'=yw'$ and $g'=yz'$, and write $\clp=\clp(r)$ when the root is meant. We name the ports by the edges $f,g,f',g'$. The two pairings $p\ne\clp$ at $r$ are $\pr{ff'}{gg'}$ and $\pr{fg'}{gf'}$. \emph{We assume that $B$ is neither $K_4$ nor $K_{3,3}$.} This is no loss, since $L(K_4)=C_6(1,2)$ and $L(K_{3,3})=C_3\bx C_3$ are covered by \cref{thm:cayley}.
+
+\paragraph{Basic choices for $\ZZ_p$.} Take $M$ from an Edmonds law. If $r\in M$, then $r$ detours at both ends. If $r\notin M$, let $m_x,m_y$ be the edges of $M$ at $x$ and $y$. By \cref{lem:J}(ii) the state of $r$ is determined by whether $m_x$ detours at $x$ and whether $m_y$ detours at $y$, bijectively at each end. We \emph{couple} $m_x$ and $m_y$ so that the state of $r$ is each block of $p$ with probability $\frac12$; each of the two edges remains fair. All other edges are fair and independent, except as changed below. The root law is $\ZZ_p$. The edge $r$ is special with $y=0$ at both ends.
+
+An edge $m$ of $B$ is \emph{weak} if there is a set $X\subseteq V(B)\setminus\{x,y\}$ with $\delta(X)=\{a,a',m\}$, $a\in\{f,g\}$, $a'\in\{f',g'\}$.
+
+\begin{lemma}\label{lem:weak}
+There is at most one weak edge. If $m$ is weak, then $m$ has no end in $\{x,y\}$, and for every $M$ in the support $m\in M$ if and only if $r\in M$.
+\end{lemma}
+\begin{proof}
+Let $m$ be weak with $X$ as above. First, $m\notin\{f,g,f',g'\}$: if, say, $\delta(X)=\{f,f',g\}$, then $\delta(X\cup\{x\})=\{r,f'\}$, but $B$ has no $2$-edge cut; the other cases are symmetric. Let $X^*=V(B)\setminus(\{x,y\}\cup X)$. It is nonempty, since otherwise $\delta(X)=\{f,g,f',g'\}$ would have four edges. As the edges at $x$ and $y$ are $r,f,g,f',g'$, the edge $m$ joins $X$ to $X^*$, and $\delta(X^*)$ consists of $m$ and the other two of $f,g,f',g'$. Replacing $X$ by $X^*$ if necessary, we may assume $a=f$.
+
+If $r\in M$, then $a,a'\notin M$, and (C) for $X$ gives $m\in M$. If $m\in M$, then (C) for $X$ and $X^*$ shows that none of $f,g,f',g'$ is in $M$, so $r\in M$.
+
+Suppose that $X\neq Y$ satisfy $\delta(X)=\{f,a',m\}$ and $\delta(Y)=\{f,a'',m_2\}$. Both contain $w$ and miss $x$, so $X\cap Y$ and $X\cup Y$ are nonempty and proper, and by submodularity both have exactly three leaving edges. If $a'=a''$, then $f$ and $a'$ leave $X\cap Y$; let $c$ be its third edge. If $S=X\setminus Y$ is nonempty, then an edge leaving $S$ goes to $X\cap Y$ and is $c$, or it leaves $X$ and is $m$. So $|\delta(S)|\le2$, a contradiction. Hence $X\subseteq Y$, and by symmetry $X=Y$. If $\{a',a''\}=\{f',g'\}$, then $f,f',g'$ all leave $X\cup Y$, so $\delta(X\cup Y)=\{f,f',g'\}$ and $\delta(X\cup Y\cup\{y\})=\{f,r\}$, a $2$-edge cut, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:trees}
+There is a random edge set $T$, depending only on $M$ and additional coins, not containing $r$, such that doubling one edge of $H$ for each $e\in T$ not in the full state, as above, makes $J\cup D$ connected and spanning on $V(H)-r$. If there is no weak edge, then $\Pr[e\in T\mid M]\le\frac12$ for all $e$. If $m$ is weak, then this holds for all $e\ne m$, and $\Pr[e\in T\mid M]=0$ for every $e\neq m$ that meets an end of $m$.
+\end{lemma}
+\begin{proof}
+In both cases we first describe pieces of the $2$-factor $B-M$ and use them as vertices of $Q_M$. All edges and detoured ends at one piece lie in one component of $J$. If a nonroot matching edge is in the full state, it belongs to the components at both of its ends, so the components of $J$ are unions of what belongs to several pieces, and it links these pieces without being doubled. We always choose the tree on the original pieces.
+
+\emph{Case $r\notin M$.} As in \cref{prop:lineT}, the pieces are the cycles of $B-M$. Let $Q_M$ have the edge set $M$, without the edges of $M$ at the ends of $m$ if $m$ is weak. In that case $m\notin M$ by \cref{lem:weak}, and we have removed at most two edges. At least $2k$ edges of $M$ join different classes of a partition into $k\ge2$ classes, so at least $2k-2$ edges of $Q_M$ do. Apply (NW) and choose one of two edge-disjoint spanning trees with probability $\frac12$ each.
+
+\emph{Case $r\in M$.} Now $J^+$ contains the paths $f,r,g$ at $x$ and $f',r,g'$ at $y$, and removing $r$ cuts them. So the pieces are the components of $(B-M)-\{x,y\}$, where $f$ belongs to the component of $w$, and so on. All of these are nonempty, because $x$ and $y$ are not adjacent in $B-M$ and every cycle has at least three vertices. A piece may be a single vertex. Take them as the vertices of $Q_M$, and $M\setminus\{r\}$ as the edges, with $m$ taken twice if it is weak (then $m\in M$).
+
+Let $X_1,\dots,X_k$, $k\ge2$, be the vertex sets of the classes of a partition, and let $c$ be the number of edges of $M$ between different classes. Then $\sum_i|\delta(X_i)|=2c+4$, where $4$ counts $f,g,f',g'$. We bound $|\delta(X_i)|$ from below.
+\begin{itemize}
+\item If $X_i$ contains none of $w,z,w',z'$, then $\delta(X_i)\subseteq M$ and $|\delta(X_i)|\ge4$ by (C).
+\item If $\delta(X_i)$ contains all of $f,g,f',g'$, then $\delta(X_i\cup\{x,y\})=\delta(X_i)\setminus\{f,g,f',g'\}$ is contained in $M$ and nonempty, so $|\delta(X_i)|\ge8$.
+\item Let $x,y$ lie on different cycles of $B-M$. Then the class containing $w$ contains $z$, and the class containing $w'$ contains $z'$. If these are different classes and $X_i$ is the first one, then $\delta(X_i\cup\{x\})=(\delta(X_i)\setminus\{f,g\})\cup\{r\}\subseteq M$, so $|\delta(X_i)|\ge5$. The same holds for the other class.
+\item Let $x,y$ lie on the same cycle. It is cut into two paths, each of which joins an end of $f$ or $g$ to an end of $f'$ or $g'$. If they are in different classes $X_1,X_2$, then $\delta(X_1)$ consists of some $a\in\{f,g\}$, some $a'\in\{f',g'\}$ and edges of $M$. So $|\delta(X_1)|\ge3$, with equality only if $\delta(X_1)=\{a,a',m_1\}$ with $m_1$ weak. The same holds for $X_2$.
+\end{itemize}
+If there is no weak edge, then $2c+4\ge4k$, that is $c\ge2(k-1)$. If $m$ is weak, at most two classes have only three leaving edges, so $2c+4\ge4k-2$ and $c\ge2k-3$; if there is such a class, then $m$ runs between classes and counts twice in $Q_M$, and otherwise $c\ge2(k-1)$ as before. In all cases at least $2(k-1)$ edges of $Q_M$ join different classes. Apply (NW) and choose one of the two trees with probability $\frac12$ each. As $m\in M$, no other edge of $M$ meets an end of $m$.
+\end{proof}
+
+\paragraph{Loads.} At $x$ and $y$ the special edge is $r$ with $y=0$, so ports are never doubled, and the ends of a weak edge are not $x$ or $y$. If every vertex has at most one special edge, then \cref{lem:lineloads}(a) applies at every vertex that is not an end of a weak edge. At an end of a weak edge $m$ we apply \cref{lem:lineloads}(b) with $h=m$, provided the other two edges there are fair. So \emph{all loads are at most $\twothirds$}, and it remains to choose the detours so that the vertices $e\ne r$ of $H$ are universal.
+
+\begin{proposition}\label{prop:caseI}
+If $r$ lies on a triangle of $B$, then for both pairings $p\ne\clp$ there is a node law with root law $\ZZ_p$ that is universal at every $e\ne r$.
+\end{proposition}
+\begin{proof}
+Let $v$ be the third vertex of the triangle, and name the edges so that $g=xv$ and $g'=yv$. Let $h=vu$ be the third edge at $v$. If $w=w'$ or $u\in\{w,w'\}$, then $x,y,v$ and this vertex form a set with at most two leaving edges, so $B=K_4$, which is excluded. So $u,w,w'$ are distinct, and $r$ lies on only one triangle. By (C) for the triangle, $M$ contains exactly one of $f,f',h$. So $M$ meets $\{r,f,g,f',g',h\}$ in $\{r,h\}$, $\{f,g'\}$ or $\{f',g\}$, each with probability $\third$. The edge $h$ is weak, with $X=\{v\}$.
+
+We make $h$ special: \emph{if $p=\pr{fg'}{gf'}$, then $h$ detours at $v$ and is direct at $u$; if $p=\pr{ff'}{gg'}$, then $h$ is direct at $v$ and detours at $u$.} Every vertex still has at most one special edge.
+
+\emph{The edges $e\notin\{r,g,g'\}$.} The coupled pairs are $f,g'$ and $f',g$. The only edges of $B$ that join an end of $f$ to an end of $g'$, that is $\{x,w\}$ to $\{y,v\}$, are $r$ and $g$, and similarly $r$ and $g'$ for the other pair. Two special edges are in $M$ together only for $r,h$, and the edges joining $\{x,y\}$ to $\{v,u\}$ are $g,g'$. So \cref{lem:trans} applies to $e$.
+
+\emph{The edge $g$,} with neighbors $r,f$ at $x$ and $g',h$ at $v$. First let $f,g'\in M$. At $x$ the neighbor of $g$ is $f$ if $f$ detours at $x$ and $r$ otherwise. At $v$ it is $g'$ if $g'$ detours at $v$, that is if $g'$ is direct at $y$, and $h$ otherwise. If $p=\pr{fg'}{gf'}$, the root state is $\{f,g'\}$ (then $f$ detours at $x$ and $g'$ detours at $y$) or $\{g,f'\}$ (then both are direct), so the state of $g$ is $\{f,h\}$ or $\{r,g'\}$. If $p=\pr{ff'}{gg'}$, the root state is $\{f,f'\}$ (then $f$ detours at $x$ and $g'$ is direct at $y$) or $\{g,g'\}$, so the state of $g$ is $\{f,g'\}$ or $\{r,h\}$. Now let $r,h\in M$. The neighbor at $x$ is $r$, and at $v$ it is $h$ if $h$ detours at $v$ and $g'$ otherwise. With our choice the state of $g$ is $\{r,h\}$ if $p=\pr{fg'}{gf'}$ and $\{r,g'\}$ if $p=\pr{ff'}{gg'}$. In both cases one crossing pairing of $g$ has probability $\third$ from $f,g'\in M$, and the other one has probability $\third$ from $r,h\in M$. The remaining probability $\third$ is that of $g\in M$. So $g$ is universal. The edge $g'$ is treated in the same way after exchanging $x$ with $y$.
+\end{proof}
+
+A \emph{Möbius ladder} with $k$ rungs is the cycle $C_{2k}$ together with its $k$ long diagonals, and a \emph{prism} with $k$ rungs is $C_k\bx K_2$. The \emph{rungs} are the long diagonals, respectively the edges of the $K_2$-factors, and the other edges are the \emph{rails}.
+
+\begin{proposition}\label{prop:caseII}
+If $r$ lies on no triangle of $B$, and $B$ is not a Möbius ladder with an even number $k\ge4$ of rungs in which $r$ is a rung, then for both pairings $p\ne\clp$ there is a node law with root law $\ZZ_p$ that is universal at every $e\ne r$.
+
+If $B$ is a Möbius ladder with an even number $k\ge4$ of rungs and $r$ is a rung, then there are a vertex $e_*\ne r$ of $H$ and two different pairings $\sigma_1,\sigma_2$ at $e_*$, both different from $\clp(e_*)$, such that for the two pairings $p_1,p_2\ne\clp$ there are node laws with root laws $\ZZ_{p_1},\ZZ_{p_2}$ that are universal at every $e\neq r,e_*$ and at $e_*$ avoid all pairings except $\sigma_1$, respectively $\sigma_2$. Moreover, there is a node law with root law $\ZZ_{\clp}$ that is universal at every $e\ne r$.
+\end{proposition}
+
+If $r$ lies on no cycle of length at most $4$, the basic choices already prove \cref{prop:caseII}: no edge $e\ne r$ joins an end of $m_x$ to an end of $m_y$, so \cref{lem:trans} applies to every $e\neq r$. Squares through $r$ create a correlation at the opposite edge, which can propagate along a ladder. The proof has to compensate~for~it.
+
+\begin{proof}[Proof of \cref{thm:line}]
+By \cref{lem:lineatom} we have to treat $K_5=C_5(1,2)$ and $L(B)$ for a simple $3$-connected cubic graph $B$. The graphs $K_5$, $L(K_4)$ and $L(K_{3,3})$ are covered by \cref{thm:cayley}. For all other $B$ fix a root $r$ and a marking $\mu$. \Cref{prop:lineT} gives the four triangle laws. We need two different thirds laws that avoid $\mu$ and apply~\eqref{eq:six}. If we are not in the exceptional case of \cref{prop:caseII}, take $\ZZ_p$ for the two pairings $p\ne\clp$; these laws exist and are universal off $r$. In the exceptional case the same choice works if $\mu(e_*)\notin\{\sigma_1,\sigma_2\}$. If $\mu(e_*)=\sigma_1$ use $\ZZ_{p_2}$ and $\ZZ_{\clp}$, and if $\mu(e_*)=\sigma_2$ use $\ZZ_{p_1}$ and $\ZZ_{\clp}$.
+\end{proof}
+
+\subsection{Squares and ladders: proof of \texorpdfstring{\cref{prop:caseII}}{the ladder proposition}}\label{app:ladders}
+Here $B$ is a simple $3$-connected cubic graph other than $K_4$ and $K_{3,3}$, $r=xy$ lies on no triangle, and we modify the basic choices for a pairing $p\ne\clp$ at $r$.
+
+Let $\Gamma$ be the set of edges of $B$ between $\{w,z\}$ and $\{w',z'\}$. For each $e_1=a_1b_1\in\Gamma$ with $a_1\in\{w,z\}$ and $b_1\in\{w',z'\}$ define its \emph{ladder}: put $a_0=x$, $b_0=y$, let $a_{i+1}$ be the neighbor of $a_i$ other than $a_{i-1}$ and $b_i$, and define $b_{i+1}$ similarly. Let $U\ge1$ be maximal such that $a_ib_i$ is an edge for $1\le i\le U$ and the vertices $a_0,\dots,a_U,b_0,\dots,b_U$ are distinct. The \emph{rungs} are $e_i=a_ib_i$, $0\le i\le U$, with $e_0=r$, and the \emph{rail pairs} are $R_i=\{a_ia_{i+1},b_ib_{i+1}\}$, $0\le i\le U$.
+
+\begin{lemma}\label{lem:ladderends}
+Let $W=\{a_0,\dots,a_U,b_0,\dots,b_U\}$. Either $a_{U+1}$ and $b_{U+1}$ are outside $W$ and are equal or not adjacent, or $B$ is a prism or a Möbius ladder with $k=U+1$ rungs, $r$ among them, and $\{a_{U+1},b_{U+1}\}=\{x,y\}$.
+\end{lemma}
+\begin{proof}
+At most four edges leave $W$: the third edges at $x$ and at $y$, and $a_Ua_{U+1}$, $b_Ub_{U+1}$. All other vertices of $W$ have their three neighbors in $W$. If $a_{U+1}\in W$, then it is $x$ or $y$, so at most two edges leave $W$ and $W=V(B)$. The remaining two half-edges join $b_U$ to the other one of $x,y$. The same holds for $b_{U+1}$. If both are outside $W$, distinct and adjacent, then $U$ was not maximal.
+\end{proof}
+We call the second alternative \emph{circular}. It does not depend on the choice of $e_1\in\Gamma$: if $B$ is a prism or a Möbius ladder in which $r$ is a rung, then $\Gamma$ consists of the two neighboring rungs, because $B$ is not $K_{3,3}$ and $r$ is on no triangle, and the ladder from either one is all of $B$.
+
+\begin{lemma}[Rail identity]\label{lem:rail}
+Let $B$ have a $4$-cycle with edges $e,l,e^*,l^*$ in cyclic order, where $e=ab$, $l=aa^*$, $l^*=bb^*$, $e^*=a^*b^*$, and let $n,n^*$ be the third edges at $a^*,b^*$. For an Edmonds law, $\Pr[l,l^*\in M]=\Pr[n,n^*\in M]$. So in a ladder $\Pr[R_i\subseteq M]=:q$ does not depend on $i$.
+\end{lemma}
+\begin{proof}
+Let $\pi_S$ be the probability that $M$ meets the $4$-cycle exactly in $S$. From $\pi_e+\pi_{ee^*}=\pi_{e^*}+\pi_{ee^*}=\third=\pi_l+\pi_{ll^*}=\pi_{l^*}+\pi_{ll^*}$ and $\sum_S\pi_S=1$ we get $\pi_\emptyset=\pi_{ee^*}+\pi_{ll^*}-\third$. Now $M$ contains $n$ and $n^*$ if and only if it meets the $4$-cycle in $\emptyset$ or $\{e\}$, and this has probability $\pi_\emptyset+\third-\pi_{ee^*}=\pi_{ll^*}$.
+\end{proof}
+
+\paragraph{Types.} Let $R_i\subseteq M$. We may couple the two edges of $R_i$ in one of two ways: \emph{parallel}, that is both detour at level $i$ or both are direct there, and then the same is true at level $i+1$; or \emph{anti}, that is exactly one of them detours at level $i$. Consider a rung $e_j\notin M$ with $j\in\{i,i+1\}$ and $R_i\subseteq M$. Its four neighbors in $H$ are the two rails below and the two rails above. By \cref{lem:J}(ii), under parallel coupling the state at $e_j$ consists of the two rails below or of the two rails above, which are the blocks of a pairing we call $\mathrm{Par}$. Under anti coupling the state is a block of the pairing $\mathrm{Anti}$, whose blocks contain one rail below and one above, on different sides. In each case both blocks have probability $\frac12$. For $r=e_0$ and a ladder starting with $e_1$, the condition that the root state is a block of $p$ means, when $R_0\subseteq M$, that $R_0$ is coupled with the type $\tau_0=\mathrm{Par}$ if $p$ joins the two edges of $R_0$ and $\tau_0=\mathrm{Anti}$ otherwise.
+
+\paragraph{Plan in the non-circular case.} For every $e_1\in\Gamma$ and $i=1,\dots,U$ couple $R_i$, whenever it is contained in $M$, with the type $\tau_i$ that equals $\tau_0$ for even $i$ and is the opposite type for odd $i$.
+
+\begin{lemma}\label{lem:noncirc}
+In the non-circular case the plan is consistent and every $e\ne r$ is universal.
+\end{lemma}
+\begin{proof}
+\emph{1. Structure of $\Gamma$.} Suppose that two edges of $\Gamma$ share an end, say $w$ is adjacent to $w'$ and $z'$. Then $\Gamma=\{ww',wz'\}$. Indeed, only $g$ and the third edges at $w'$ and $z'$ leave $\{x,y,w,w',z'\}$. If $w'z'$ were an edge, only $g$ would leave. If $z$ were adjacent to $w'$, then adding $z$ would leave at most two leaving edges, so $V(B)=\{x,y,w,z,w',z'\}$ and $B=K_{3,3}$, which is excluded; the same holds for $z'$. In this case the ladder of $ww'$ has $a_2=z'$ and $b_2=s'$, the third neighbor of $w'$. These are different, and they are not adjacent, since otherwise $\{x,y,w,w',z',s'\}$ would have at most two leaving edges, so $g$ would end at $s'$ and $B=K_{3,3}$. So $U=1$, and likewise for $wz'$. If no two edges of $\Gamma$ share an end, $\Gamma$ is a matching with at most two edges.
+
+\emph{2. The coupled pairs that occur for the same $M$ are disjoint.} These pairs are $\{m_x,m_y\}$ (if $r\notin M$) and the $R_i$ with $i\ge1$. Different rail pairs of one ladder have no common edge, and no $R_i$ with $i\ge1$ has an edge at $x$ or $y$, as $a_{U+1},b_{U+1}\notin W$. Now consider two ladders, for $\Gamma=\{ww',zz'\}$ after renaming, with vertex sets $W_1,W_2$. Suppose first that $W_1\cap W_2=\{x,y\}$. The only edges that can leave $W_1\cup W_2$ are the four outer edges $a_Ua_{U+1}$, $b_Ub_{U+1}$ of the two ladders. A common edge of their rail pairs would be an outer edge of both and would join $W_1$ to $W_2$. Then at most two edges would leave the union, so it would be $V(B)$ and the other two outer edges would coincide as well. Then $a_{U+1},b_{U+1}$ for the first ladder would be the ends of the last rung of the second, hence adjacent, against the maximality of $U$. Suppose now that $W_1\cap W_2$ is larger, and let $j\ge1$ be the first level of the second ladder that meets $W_1$. If $j=1$, then, say, $z\in W_1$. All vertices of $W_1$ other than $x,y,a_U,b_U$ have their three neighbors along the first ladder, so the edge $xz$ is one of its outer edges. Then $a_{U+1}$ or $b_{U+1}$ is in $W_1$, and by \cref{lem:ladderends} we are in the circular case, a contradiction. If $j\ge2$, the edge by which the second ladder enters $W_1$ is an outer edge of the first. Then $W_1$ together with the levels $1,\dots,j-1$ of the second ladder has at most two leaving edges, so it is $V(B)$, and $a_{U+1},b_{U+1}$ are the two ends of rung $j-1$ of the second ladder. They are adjacent, distinct and outside $W_1$, against the maximality of $U$. In the case where $\Gamma$ has two edges with a common end, the rail pairs are $\{wz',w's'\}$ and $\{ww',z's''\}$, where $s''$ is the third neighbor of $z'$, and they are disjoint.
+
+\emph{3. Which edges feel a coupling?} Only an edge $e\ne r$, $e\notin M$, that joins an end of one edge of a coupled pair to an end of the other. For $\{m_x,m_y\}$ the ends are $\{x,a\}$ and $\{y,b\}$ with $a\in\{w,z\}$, $b\in\{w',z'\}$. As $r$ is on no triangle, $xb$ and $ya$ are not edges, so $e=ab\in\Gamma$ is the first rung of its ladder and $R_0\subseteq M$. For $R_i$ with $i\ge1$ the candidates are $e_i=a_ib_i$; $a_{i+1}b_{i+1}$, which is $e_{i+1}$ if $i<U$ and not an edge if $i=U$ (and if $a_{U+1}=b_{U+1}$, then $R_U$ is never contained in $M$); and $a_ib_{i+1}$, $b_ia_{i+1}$. The last two are not edges: the neighbors of $a_i$ are $a_{i-1},b_i,a_{i+1}$, and $b_{i+1}$ is not one of them, since $b_{i+1}=a_{i+1}$ is the case just excluded; the same holds for $b_i$. So only the rungs $e_1,\dots,e_U$ are affected.
+
+\emph{4. Edges other than $r$ and the rungs $e_1,\dots,e_U$} are universal by \cref{lem:trans}, since by step 3 the choices at their two ends are independent, and $r$ is the only special edge.
+
+\emph{5. The rung $e_i$, $1\le i\le U$.} If $e_i\notin M$, then at $a_i$ the matching contains the rail below or the rail above, and the same at $b_i$. The events $R_{i-1}\subseteq M$ (both below) and $R_i\subseteq M$ (both above) each have unconditional probability $q$ by \cref{lem:rail}, and each implies $e_i\notin M$. In the first event the state is a block of the pairing given by the type $\tau_{i-1}$, and in the second one a block of the pairing given by $\tau_i$, which is the other one. In the remaining mixed case the two edges of $M$ are fair and not coupled with each other, so each crossing pairing has conditional probability $\frac12$. In total each crossing pairing has probability $q+\frac12(\twothirds-2q)=\third$. Finally $e_i\in M$ has probability $\third$, and $e_i$ is never in the full state.
+\end{proof}
+
+\paragraph{The circular case.} Now $B$ is a prism or a Möbius ladder with rungs $e_0=r,e_1,\dots,e_{k-1}$. Here $k\ge4$, or $k=3$ and $B$ is the prism: $k=2$ gives $K_4$, and the Möbius ladder with $k=3$ is $K_{3,3}$. The rail pairs $R_i$, $0\le i\le k-1$, run between the levels $i$ and $i+1$ modulo $k$, and $R_0,R_{k-1}$ are the two rail pairs at $r$. The type of a coupling makes sense regardless of the twist: it is parallel if both rails detour at level $i$ or both at level $i+1$. When $M$ contains $R_0$ or $R_{k-1}$, the root condition couples this pair with a type $\tau_0$, respectively $\tau_{k-1}$. We have $\tau_0=\tau_{k-1}$, since $p$ joins the two edges of $R_0$ if and only if it joins those of $R_{k-1}$.
+
+Steps 2 to 5 of \cref{lem:noncirc} hold with the following change. The pairs $R_i$ with $1\le i\le k-2$ are disjoint from $\{m_x,m_y\}$. If $\{m_x,m_y\}$ is not a rail pair, then it consists, up to exchanging $x$ and $y$, of the edge $xa_1$ of $R_0$ and an edge $yc$ of $R_{k-1}$ with $c$ on level $k-1$. The edges of $B$ joining $\{x,a_1\}$ to $\{y,c\}$ are $r$ and possibly $a_1c$, as $r$ is on no triangle. If $a_1c$ is an edge, then $k=3$ and $a_1$ is adjacent to a neighbor of $y$ by a rail, so $B$ is the Möbius ladder with three rungs, which is excluded. So such a pair affects no $e\ne r$. Hence every $e_i$, $1\le i\le k-1$, is universal provided that $R_{i-1}$ and $R_i$ have opposite types.
+
+\emph{$k$ odd.} Let $\tau_i=\tau_0$ for even $i$ and the opposite type for odd $i$. Then $\tau_{k-1}=\tau_0$ as required, and all $e\ne r$ are universal.
+
+\emph{$k$ even, prism.} Instead of an arbitrary Edmonds law use the uniform law on the following three perfect matchings: all rungs; the rails $a_ia_{i+1}$ with $i$ even together with $b_ib_{i+1}$ with $i$ odd; and the rails $a_ia_{i+1}$ with $i$ odd together with $b_ib_{i+1}$ with $i$ even. Its marginals are $\third$, and no $R_i$ is ever contained in $M$, so there is nothing to compensate and all $e\ne r$ are universal.
+
+\emph{$k\geq 4$ even, Möbius ladder.} There is no weak edge. To see this, let $|\delta(X)|=3$. The rails form a cycle of length $2k$, which crosses $\delta(X)$ in exactly two edges, so $X$ or its complement is an arc of at most $k$ vertices. All rungs at this arc leave it, so it is a single vertex. If $X$ came from a weak edge, this vertex would be in $X$, since the complement of $X$ contains $x$ and $y$, and it would be adjacent to both $x$ and $y$; but $r$ lies on no triangle. Let $j=2$, so $2\le j\le k-2$. Let the types alternate for $0\le i\le j-1$, and let them alternate for $j\le i\le k-1$ with $\tau_{k-1}=\tau_0$. Then $\tau_j=\tau_{j-1}=:\sigma$, because $\tau_j=\tau_0$ if and only if $k-1-j$ is even, that is if and only if $j$ is odd. All $e_i$ with $i\ne0,j$ are universal as before.
+
+For $e_*=e_j$ we proceed as follows. When $e_j\in M$, let it be in the full state with conditional probability $3q$ and otherwise detour at a uniformly random end; note $q\le\third$. This choice is independent of all other choices given $M$. So $e_j$ is special with $y=\frac12(1-3q)$ at both ends. No edge of $B$ joins an end of $e_j$ to an end of $r$, because $j\notin\{1,k-1\}$. So for an edge $e\notin M$ the edges of $M$ at its two ends are never both special, and \cref{lem:trans} still applies to all rails. No vertex has two special edges, and \cref{lem:lineloads}(a) applies everywhere. \cref{lem:trees} is not affected, since an edge in the full state joins the components at its two ends without being doubled. For the law of the state at $e_j$ we obtain, from the three contributions in step 5 and from $e_j\in M$,
+\[P_\sigma=2q+\bigl(\third-q\bigr)=\third+q,\qquad P_{\sigma'}=\third-q,\qquad P_{\clp(e_j)}=\third-q,\qquad \Pr[F]=q,\]
+where $\sigma'$ is the other crossing pairing and we identify types with pairings at $e_j$. By definition this law avoids $\clp(e_j)$ and $\sigma'$. It does not avoid $\sigma$, since $q>0$. Otherwise no supported matching contains a rail pair. A matching containing a rung must then contain the next rung, since otherwise both rails to the following level are forced. So it contains all rungs. A matching without rungs is alternating on the rail cycle and contains a rail pair since $k$ is even. So every supported matching would consist of all rungs, against the marginals of the rails. For the two pairings $p\ne\clp$ at $r$ the types $\tau_0$ are opposite, so the exceptional pairings $\sigma$ are different. This proves the second paragraph of \cref{prop:caseII} except for the law $\ZZ_{\clp}$.
+
+\begin{lemma}\label{lem:Zkappa}
+Let $B$ be the Möbius ladder with an even number $k\ge4$ of rungs and let $r$ be a rung. There is a node law with root law $\ZZ_{\clp}$ that is universal at every $e\ne r$.
+\end{lemma}
+\begin{proof}
+The rails form the cycle $x\,a_1\cdots a_{k-1}\,y\,b_1\cdots b_{k-1}\,x$ of length $2k$. Delete $r$ and suppress $x$ and $y$. This gives the Möbius ladder $B'$ with the $k-1\ge3$ rungs $e_1,\dots,e_{k-1}$ and the rail cycle $a_1\cdots a_{k-1}b_1\cdots b_{k-1}$ of length $2(k-1)$, in which $\varphi=b_{k-1}a_1$ replaces the path through $x$ and $\psi=a_{k-1}b_1$ the path through $y$. The edges $\varphi$ and $\psi$ are at distance $k-1$ on this cycle, which is odd, so its two alternating perfect matchings $A,A'$ satisfy $\varphi\in A$ and $\psi\in A'$. The graph $B'$ is $3$-edge-connected: the rail cycle crosses every cut at least twice, so a two-cut would bound a proper arc closed under the antipodal map, which is impossible.
+
+There are three equiprobable cases, with further conditional randomness. In each of them a selection $N$ of edges plays the role of the matching. (It need not be a matching, since two edges at $x$ occur in case $(A)$.) All fair choices below are independent, and the spanning trees are chosen on the quotient by the pieces of the $2$-factor before the fair choices are made.
+\begin{itemize}
+\item[$(R)$] $N=\{e_1,\dots,e_{k-1}\}$, each with one uniformly random detour end, and $r$ is in the full state.
+\item[$(A)$] $N=(A\setminus\{\varphi\})\cup\{xa_1,xb_{k-1}\}$. Here $xa_1$ detours at $a_1$ and $xb_{k-1}$ detours at $b_{k-1}$, and the other edges of $N$ are fair. There is no edge of $J^+$ at $x$. At $y$ the set $J^+$ contains $(y;r,ya_{k-1})$ and $(y;r,yb_1)$, so the state of $r$ is its block at $y$.
+\item[$(A')$] The same with the roles of $x$ and $y$ exchanged: $N=(A'\setminus\{\psi\})\cup\{ya_{k-1},yb_1\}$, and the state of $r$ is its block at $x$.
+\end{itemize}
+At every vertex other than $x,y$ exactly one edge is in $N$, and $J^+$ is defined there as before. In case $(R)$ the edge $r$ detours at both ends. The root law is $\ZZ_{\clp}$.
+
+\emph{Universality.} Every $e\ne r$ is in $N$ in exactly one case: the rungs in $(R)$; the rails of $A$ and the two edges at $x$ in $(A)$; the others in $(A')$. In this case its state is a block of $\clp(e)$. In the other two cases it has one edge of $J^+$ at each end. At an end in $\{x,y\}$ this edge leads to $r$. At every other end it is decided by the edge of $N$ there, independently for different edges of $N$. In case $(A)$ the edges of $N$ that are not fair cover, among the vertices other than $x,y$, only $a_1$ and $b_{k-1}$, which are not adjacent in $B$. An edge with an end in $\{x,y\}$ that is not in $N$ is, in case $(A)$, one of $ya_{k-1},yb_1$, and its other end is covered by a fair edge because $k-1\ge3$; in case $(R)$ all edges of $N$ are fair. So the argument of \cref{lem:trans} applies.
+
+\emph{Connectivity on $V(H)-r$.} In case $(R)$ the set $J$ has two components, containing the rails through $a_1,\dots,a_{k-1}$ and those through $b_1,\dots,b_{k-1}$. They are joined by $k-1\ge3$ rungs, which gives two edge-disjoint spanning trees. In case $(A)$ the components of $J$ correspond to the cycles of $B'-A$; the one through $\psi$ only loses $r$. The edges of the quotient are those of $A$, and if $\varphi$ is in the tree we double $(x;xa_1,xb_{k-1})$. The uniform law on $\{e_1,\dots,e_{k-1}\}$, $A$, $A'$ is an Edmonds law on $B'$, so (C) and (NW) give two edge-disjoint spanning trees as in \cref{prop:lineT}. Case $(A')$ is symmetric. As always we use each of the two trees with probability $\frac12$.
+
+\emph{Loads.} The edge $(x;xa_1,xb_{k-1})$ is never in $J^+$ and is doubled with probability at most $\frac16$, and similarly at $y$. At every other vertex exactly one edge is in $N$ in each case, and each of the three edges there is in $N$ with probability $\third$. So \cref{lem:lineloads}(a) applies, at $a_1$ with $h=xa_1$ and $y=0$, and similarly at $b_{k-1},a_{k-1},b_1$.
+\end{proof}
+
+This completes the proof of \cref{prop:caseII}, and with it the proof of \cref{thm:line}.

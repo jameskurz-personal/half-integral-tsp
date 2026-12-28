@@ -1,0 +1,151 @@
+\section{Atoms with \texorpdfstring{$\kappa\ge20$}{kappa at least 20}}\label{app:kappa}
+This appendix proves \cref{thm:kappa20}, using the notation of \cref{sec:layer1}. A component of the first layer that is a short cycle has too few leaving edges for the count in \cref{lem:count}. We let every such cycle charge its leaving edges, and bound the expected charge on every edge by the budget that the other components leave over.
+
+Fix $B=20$ and $L=9$, so $B=2L+2\le\kappa$ and $n\ge B+2$. A cycle is \emph{short} if it is induced and has length at most $9$. We use the following constants, where $\varepsilon=\frac2\ell$ is taken at $\kappa=20$; for larger $\kappa$ we use the coupling of \cref{thm:layer1} with the same retention probability $1-\varepsilon$. The signed-price argument at the end of its proof allows this, since the retention probability may be lowered to any smaller value, exactly and for every $N'$.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+demand & $\varepsilon$ & $a=\frac{1-\varepsilon}4$ & $\Lambda=\frac{1+2a}3$ & $\bar p=\frac{1-2a}3$ & $\sigma=\frac a3-\frac{2\Lambda}B$\\
+\midrule
+$\TT$ & $\frac2{17}$ & $\frac{15}{68}$ & $\frac{49}{102}$ & $\frac{19}{102}$ & $\frac{13}{510}$\\[2pt]
+$\side$ & $\frac19$ & $\frac29$ & $\frac{13}{27}$ & $\frac5{27}$ & $\frac7{270}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $g_j=\frac1{2j}-\frac1B$. Let $Y=E(H)\setminus X$. We take the coupled law $(N',N)$ of \cref{thm:layer1} and verify~\eqref{eq:conn}. We may assume that the parts of $P$ are connected in $H$, because splitting a part into its components does not change $\delta P$ and does not decrease $c_P$. Let $C_1,\dots,C_c$ be the components of $J$ after contracting the parts of $P$. All of them are connected in $H$. As before, $s_i$ counts the ports of $X$ ending in $C_i$, $\pi_i$ all ports ending in $C_i$, and $E_i$ the number of inner edges leaving $C_i$; all these leaving inner edges lie in $Y$. Call $C_i$ \emph{short} if $s_i=0$ and $C_i$ is the vertex set of a short cycle, or $s_i=2$ and $C_i\cup r$ is. Otherwise $C_i$ is \emph{big}. A short cycle $Z$ is \emph{isolated} in an outcome if $Z$, or $Z\setminus r$ when $r\in Z$, is a short component. Let $m$ and $\beta$ be the numbers of short and big components, $y$ the number of edges of $U$ between different components, and $z$ the number of other inner edges between them, so $z=0$ for $\side$ and $z\le1$ for $\TT$.
+
+\paragraph{Step 1: big components have large boundary.}
+\begin{lemma}\label{lem:big}
+If $\beta\ge2$, then $\sum_{C_i\text{ big}}E_i\ge\beta B-4$.
+\end{lemma}
+\begin{proof}
+Call a set \emph{closed} if no edge of $X$ leaves it. In a closed set $W$ every vertex has $X$-degree at least $2$ inside $W$, so each component of $H[W]$ contains a cycle, and a component of cycle rank $1$ is an induced cycle.
+
+\emph{Case A: only $C_1$ has $s_1>0$.} Put $W=C_1\cup r$. All unions of the other $C_i$ are closed, and so is $W$. Let $C_i$ be big with $s_i=0$. Another big $C_k$ lies in a component $D$ of $H-C_i$. The set $V\setminus D$ is connected, closed, and contains $C_i$. If $D$ and $V\setminus D$ are both bicyclic, $|\delta(D)|\ge\kappa\ge B$. If $V\setminus D$ has rank $1$, it is an induced cycle, so it equals $C_i$, which is big and hence longer than $L$, and $|\delta(D)|=2|C_i|\ge B$. If $D$ has rank $1$, it is $C_k$ or $C_k\cup r$, again a cycle longer than $L$. Since $\delta(D)\subseteq\delta(C_i)$, we get $E_i=|\delta(C_i)|-\pi_i\ge B-\pi_i$. If $C_1$ is big, the same argument with $W$ in place of $C_i$ gives $E_1=|\delta(W)|-(4-\pi_1)\ge B-(4-\pi_1)$. The total loss is at most $(4-\pi_1)+\sum_{i\ne1}\pi_i=2(4-\pi_1)\le4$, because $\pi_1\ge2$.
+
+\emph{Case B: $s_1=s_2=2$.} Then all four ports are in $X$, $\pi_1=\pi_2=2$, and $W_i=C_i\cup r$ has inner $X$-degree at least $2$ at every vertex, $i=1,2$. Let $C_i$ be big with $s_i=0$, and let $D$ be the component of $H-C_i$ containing $r,C_1,C_2$. It is bicyclic, and $V\setminus D$ is connected, closed and contains $C_i$, so it is bicyclic or equal to the long cycle $C_i$. Hence $E_i\ge|\delta(D)|\ge B$. It remains to show that $|\delta(C_1)|\ge B$ if $C_1$ is big, and symmetrically for $C_2$; then $E_1\ge B-2$ and the total loss is at most $4$. Note that $|\delta(C_1)|=|\delta(W_1)|$, since $r$ has two edges to $C_1$ and two to $C_2$.
+\begin{itemize}
+\item If $W_1$ has rank $1$, it is an induced cycle, long because $C_1$ is big, and $|\delta(W_1)|\ge B$.
+\item Otherwise let $D$ be the component of $H-W_1$ containing $C_2$. The set $V\setminus D$ is connected and bicyclic. If $D$ is bicyclic, $|\delta(W_1)|\ge|\delta(D)|\ge\kappa$.
+\item Otherwise $\cyc(D)\le1$. The components of $H-C_1$ are $D\cup r$ and the other components $D'$ of $H-W_1$, which are closed. Let $A=V\setminus(D\cup r)$, the union of $C_1$ and all $D'$, which is connected.
+ Suppose first $\cyc(A)\ge2$. If $D\cup r$ is bicyclic, $|\delta(C_1)|\ge|\delta(D\cup r)|\ge\kappa$. If not, $D\cup r$ has rank $1$ and is an induced cycle, so $D=C_2$. If this cycle is long, $|\delta(D\cup r)|\ge B$. If it is short, $C_2$ is a short component, so a second big component lies in some $D'$. This $D'$ is a long cycle or bicyclic, and $V\setminus D'$ is connected and contains $W_1$, so $|\delta(C_1)|\ge|\delta(D')|\ge B$.
+ Suppose now $\cyc(A)\le1$. By~\eqref{eq:rank}, $|\delta(D\cup r)|=|\delta(A)|\ge2|A|$ and $|\delta(D)|\ge2|D|$. These two cuts have the same size, because $r$ has two edges to $D$ and two to $C_1$. So the size is at least $|A|+|D|=n-1\ge B$, and $|\delta(C_1)|\ge|\delta(D\cup r)|$.\qedhere
+\end{itemize}
+\end{proof}
+
+\paragraph{Step 2: small sets.}
+\begin{lemma}\label{lem:smallsets}
+For $q\in\{2,3,4\}$, a connected set of cycle rank at least $q$ has at least $9+q$ vertices.
+\end{lemma}
+\begin{proof}
+Let $S$ be connected of rank at least $q$ with $|S|\le8+q\le12$. Then $|\delta(S)|\le2|S|-2(q-1)\le18$. If every component of $H-S$ had rank at most $1$,~\eqref{eq:rank} would give $|\delta(S)|\ge2(n-12)\ge20$. So some component $T'$ is bicyclic. Its complement is connected and contains $S$, so $20\le\kappa\le|\delta(T')|\le|\delta(S)|\le18$, a contradiction.
+\end{proof}
+The following consequences for short cycles $Z\ne Z'$ of lengths $j,j'$ are obtained by counting vertices and rank of the union.
+\begin{enumerate}[label=(F\arabic*)]
+\item If they share an edge, $j+j'\ge13$; if they share three vertices, $j+j'\ge14$; if they share a vertex, $j+j'\ge12$.
+\item If they are disjoint and joined by $i\in\{1,2,3\}$ edges, $j+j'\ge10+i$.
+\item If $v\in Z$, $v'\in Z'$, and the edge $vv'$ is on neither cycle, then $j+j'\ge11$.
+\item If they are linked through $r$, $u$ or both, then $j+j'$ plus the number of extra vertices used is at least $11$. No short cycle avoiding $r$ and $u$ has two edges to $r$ or two to $u$. If $Z$ contains $r$ but not $u$, then $t$ is the only edge from $u$ to $Z$, and symmetrically.
+\end{enumerate}
+
+\paragraph{Step 3: probabilities.} If $Z$ is isolated, the state at each $v\in Z\setminus r$ is the pair of edges of $Z$ at $v$, and all edges leaving $Z$ at vertices other than $r$ are in $Y$. (For demand $\side$ the other two ports may be in $X$ when $r\in Z$; they are not in $D_Z$ below.) Call a triangle \emph{special} if it contains exactly one of $r,u$ (for $\side$: contains $r$). For demand $\side$ there is no vertex $u$, and conditions on $u$ are void.
+
+\begin{lemma}\label{lem:probs}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\Pr[e\in Y]=\Lambda$ for $e\in U$. A short cycle of length at least $4$ is isolated with probability at most $\bar p$.
+\item A triangle containing neither $r$ nor $u$ is isolated with probability at most $p_3=\frac1{12}+\frac\varepsilon4$.
+\item For demand $\TT$, a $5$-cycle is isolated with probability at most $p_5=\frac16+\frac{7\varepsilon}{48}$. For $\side$ put $p_5=\bar p$.
+\item A special triangle is isolated with probability at most $p_0$, where $p_0=\frac16+\frac\varepsilon4$ for $\TT$ and $p_0=\frac{1-a}3$ for $\side$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $e\in Y$ if $e\in N$, or $e\notin N$ and $M$ uses $e$: $a+\frac{1-a}3=\Lambda$. For an isolated $Z$ and $v\in Z\setminus r$ with cycle edges $z_1,z_2$: this is impossible if $N$ covers $v$ by $z_1$ or $z_2$; if $N$ covers $v$ by another edge the state is one of three equally likely pairs; and if $v$ is not covered, $M$ must contain a specified edge at $v$ outside $Z$, which has probability at most $\frac13$. So the probability is at most $\frac13(1-\Pr[z_1\in N]-\Pr[z_2\in N])$. For demand $\TT$ an isolated cycle cannot contain both $r$ and $u$, since it is induced and $t\notin X$. So if its length is at least $4$, it has a vertex $v\notin\{r,u\}$ with both cycle edges in $U$, and the bound is $\bar p$.
+
+\emph{Filling a cut.} If $Z$ is isolated, and the demand is $\TT$ or $r\notin Z$, then $M$ contains every edge of $G_N$ that leaves the set of copies of $Z$. A vertex covered by an edge of $N$ leaving $Z$ contributes one such edge and an uncovered vertex contributes two. If the number $q$ of these edges is odd, a perfect matching uses an odd number of them, with mean $\frac q3$, so it uses all of them with probability at most $\frac{q-3}{3(q-1)}$. This is $0$ for $q=3$ and $\frac14$ for $q=9$.
+
+(2) The argument in (1) also shows that, whatever $N$ is, $Z$ is isolated with conditional probability at most $\frac13$. The three edges of $Z$ are in $U$ and pairwise adjacent, so $N'$ contains exactly one of them with probability $\frac34$. Then this edge must be deleted, which has conditional probability $\varepsilon$. So the bound is $\frac13(\frac34\varepsilon+\frac14)=\frac1{12}+\frac\varepsilon4$.
+
+(3) If $Z$ avoids $r$ and $u$, $N'$ contains on average $\frac54$ and at most two edges of $Z$, so it contains none with probability at most $\frac38$; every edge it contains must be deleted. This gives at most $\frac18+\frac{5\varepsilon}{24}\le p_5$. Otherwise let $Z=z_0x_1q_1q_2x_2$ with $z_0\in\{r,u\}$, so $e_0=x_1q_1$, $e_1=q_1q_2$ and $e_2=q_2x_2$ are in $U$. Let $b$ be the probability that $N'$ contains both $e_0$ and $e_2$. Then $N'$ contains exactly one of $e_0,e_2$ with probability $\frac12-2b$, $e_1$ with probability $\frac14$, and none of the three with probability $\frac14+b$. If $e_0$ and $e_2$ are both deleted, four vertices are uncovered and $z_0$ is covered by $t$, so $q=9$. The bound is $\frac\varepsilon{12}+\frac{b\varepsilon}4+(\frac12-2b)\frac\varepsilon3+\frac13(\frac14+b)$. It is increasing in $b\le\frac14$ and equals $p_5$ at $b=\frac14$.
+
+(4) For $\side$ use the bound in (1) at a vertex $x_1\ne r$ of the triangle, whose cycle edges are $rx_1$ and one edge of $U$. For $\TT$ let $Z=\{z_0,x_1,x_2\}$. By \cref{lem:smallsets} neither $x_i$ is adjacent to both $r$ and $u$, so each has three edges in $U$ and is missed by $N'$ with probability $\frac14$. With probability $\frac14$ the edge $x_1x_2$ is in $N'$ and must be deleted. Let $\omega\le\frac12$ be the probability that $N'$ misses $x_1$ or $x_2$. If $N'$ covers both by edges leaving $Z$ and neither is deleted, then $q=3$ and $Z$ is not isolated. So the probability is at most $\frac\varepsilon{12}+\frac\omega3+(\frac34-\omega)\frac{2\varepsilon}3\le p_0$.
+\end{proof}
+
+\paragraph{Step 4: charging.} Let $D_Z$ be the set of edges of $U$ leaving $Z$. If $Z$ is isolated for $P$, all of them are in $\delta P$. In such an outcome let $Z$ send the charge $g_j$ to every edge of $D_Z$, where $j$ is its length. Let $E_Z$ be the number of inner edges leaving $Z$, not counting edges at $r$, and define the excess
+\[\mathrm{exc}(Z)=1-\frac{E_Z}B-|D_Z|\,g_j .\]
+If $Z$ neither contains nor is adjacent to $r$ or $u$, then $|D_Z|=E_Z=2j$ and the excess is $0$. The other positions are: one edge to $r$: $\frac1{2j}$; one edge to $u$ (demand $\TT$): $\frac1{2j}-\frac1B$; $r\in Z$: $\frac1j$; $u\in Z$ (demand $\TT$): $\frac1j-\frac1B$; one edge to each of $r$ and $u$, which forces $j=9$: the sum of the two corresponding terms. In one outcome only a few isolated cycles contain or touch $r$ or $u$. For demand $\TT$ there are four slots, in this order: contains $r$, touches $r$, contains $u$, touches $u$. Each slot is filled at most once. By (F2) and (F4) the lengths $j+j'$ of distinct cycles in two slots add up to at least $11,11,10,10,9,11$, for the six pairs of slots in lexicographic order. A single cycle that touches both $r$ and $u$ has length $9$. For demand $\side$ there are at most three such cycles. Two cycles through $r$ have $j+j'\ge12$ by (F1), a cycle through $r$ and one touching it have $j+j'\ge11$, and two cycles touching $r$ have $j+j'\ge10$. The sum of the excesses is thus the maximum of an explicit function over a small set of lengths between $3$ and $9$. It is at most $\frac{827}{1680}$ for $\TT$ and $\frac{11}{24}$ for $\side$, so it is below $0.6$.
+
+\begin{lemma}\label{lem:outcome}
+Let $y^*=|Y\cap U\cap\delta P|$. In every outcome in which no special triangle is isolated,
+\[c-1\le\sum_{Z\text{ isolated}}|D_Z|g_{|Z|}+\frac{2y^*}B .\]
+\end{lemma}
+\begin{proof}
+All sums are over isolated cycles. Put $\mathrm{slack}=\sum(1-\frac{E_Z}B)+\frac{2y}B-(c-1)$. Since $y\le y^*$, it suffices to show $\mathrm{slack}\ge\sum\mathrm{exc}(Z)$. Counting ends of edges, $2(y+z)=\sum_{\text{big}}E_i+\sum E_Z$.
+
+If $\beta\ge2$, \cref{lem:big} gives $\beta\le\frac1B(2y+2z+4-\sum E_Z)$, so $\mathrm{slack}\ge1-\frac{2z+4}B\ge0.7$. If $\beta=0$, then $\mathrm{slack}=1-\frac{2z}B\ge0.9$. If $\beta=1$ and $m=0$ there is nothing to show.
+
+Let $\beta=1$, $m\ge1$, and let $C$ be the big component with $E_{\mathrm{big}}$ inner edges leaving it. Then $\mathrm{slack}=\frac1B(E_{\mathrm{big}}-2z)$.
+
+\emph{No two short components are joined by an inner edge.} Then $E_{\mathrm{big}}=\sum E_Z$. An edge counted by $z$ is incident with $u$, so one short component contains or touches $u$. The inequality $E_{\mathrm{big}}-2z\ge B\sum\mathrm{exc}(Z)$ holds cycle by cycle: $2j-1\ge\frac B{2j}$ if $Z$ touches $r$; $2j-2\ge Bg_j$ if it touches $u$; $2j-2\ge\frac Bj$ if $r\in Z$, $j\ge4$; $2j-3\ge\frac Bj-1$ if $u\in Z$, $j\ge4$; and $2j-3\ge B(\frac1{2j}+g_j)$ for one edge to each of $r,u$ and $j=9$.
+
+\emph{Two short components are joined by an inner edge.} We show $E_{\mathrm{big}}\ge16+2z$, so that $\mathrm{slack}\ge0.8$. The union $S$ of the two cycles is connected and bicyclic.
+\begin{itemize}
+\item Suppose $C$ contains no end of a port of $X$, or all of them. Let $W=C$ or $W=C\cup r$ respectively. $W$ is connected and closed, and $S$ avoids it. Let $D$ be the component of $H-W$ containing $S$. Then $V\setminus D$ is connected, closed and contains $W$, so it is bicyclic or an induced cycle equal to $W$, which is big. In both cases $|\delta(W)|\ge|\delta(D)|\ge20$. At most two edges of $\delta(W)$ are ports, since at least two ports of $X$ end in another component, or inside $W$. If all four ports are in $X$ and $W=C$, no port ends in $C$. So $E_{\mathrm{big}}\ge18$.
+\item Suppose the demand is $\side$, all four ports are in $X$, two end in $C$ and two in a short component $C_1$. If $S$ lies in a component $D'$ of $H-C$ not containing $r$, then $V\setminus D'$ contains cycles in $C\cup r$ and $C_1\cup r$, so it is bicyclic and $|\delta(C)|\ge20$. Otherwise let $D\ni r$ be the component of $H-C$ containing $S$. The set $V\setminus D$ is connected and contains $C$. If it is bicyclic, $|\delta(C)|\ge20$. If not, $|\delta(C)|\ge|\delta(D)|\ge2|V\setminus D|\ge2|C|$ by~\eqref{eq:rank}; as $C\cup r$ is a long cycle or bicyclic, $|C|\ge9$ and $|\delta(C)|\ge18$. So $E_{\mathrm{big}}\ge18-2=16$, and $z=0$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:outcomespecial}
+Suppose the special triangle $Z_0$ can be isolated for $P$. Let $D_0=D_{Z_0}$, a set of four edges, let $\iota=1$ if $Z_0$ is isolated and $\iota=0$ otherwise, and let $y'=|(Y\cap U\cap\delta P)\setminus D_0|$. In every outcome
+\[c-1\le\iota+\sum_{Z\text{ isolated},\,Z\ne Z_0}|D_Z|g_{|Z|}+\frac{2y'}B .\]
+\end{lemma}
+\begin{proof}
+By \cref{lem:smallsets} there is only one special triangle. By (F1) and (F4) the other short cycles near the root have length at least $7$, and the sum of their excesses is at most $\frac{117}{560}$ for demand $\TT$ and at most $\frac{17}{72}$ for demand $\side$. Both numbers are below $\frac14$. Let $\sum'$ be the sum over isolated $Z\neq Z_0$, and let $\mathrm{slack}'$ be the right side minus the left side with $1-\frac{E_Z}B$ in place of $|D_Z|g_j$ and $y''$, the number of edges of $U\setminus D_0$ between components, in place of $y'$. We need $\mathrm{slack}'\ge\frac14$ or a cycle-by-cycle comparison.
+
+If $\beta\ge2$, at most four edges counted by $y$ are in $D_0$, so \cref{lem:big} gives $\mathrm{slack}'\ge1-\frac1B(8+2z+4-\iota E_{Z_0})$, which is at least $0.3$ if $\iota=0$ and at least $0.5$ if $\iota=1$. If $\beta=0$, then $\mathrm{slack}'=1+\frac1B(2y''-\sum'E_Z)$, and the edges that contribute negatively are the at most four edges of $D_0$ and the edge counted by $z$, so $\mathrm{slack}'\ge1-\frac{10}B$.
+
+Let $\beta=1$, and let $C$ be the unique big component. If no $Z\ne Z_0$ is isolated the claim is trivial. Otherwise $\mathrm{slack}'=\frac1B(2y''-\sum'E_Z)$. Every edge outside $D_0$ from $C$ to an isolated cycle $Z\neq Z_0$ contributes at least $1$ to the bracket, except that the edge counted by $z$ contributes at least $-2$ in total; an edge of $D_0$ ending in such a cycle contributes $-1$.
+
+\emph{Some two short components are joined.} As in \cref{lem:outcome}, $E_{\mathrm{big}}\ge16+2z$. If $\iota=1$, let $b_0$ be the number of inner edges from $Z_0$ to $C$ and $f_0$ the number of edges of $D_0$ ending in other short components. Then $b_0+f_0\le5$, because at most five inner edges leave $Z_0$, and the bracket is at least $E_{\mathrm{big}}-b_0-f_0-2z\ge11$. If $\iota=0$, the four edges of $D_0$ lower the count by at most $2$ each, so it is at least $E_{\mathrm{big}}-8-2z\ge8$. Both exceed $\frac B4=5$.
+
+\emph{No two are joined.} If $\iota=1$, no edge of $D_0$ ends in another isolated cycle, and the comparison is cycle by cycle as in \cref{lem:outcome}. If $\iota=0$, let $Z$ have length $j$ and let $i\ge1$ edges of $D_0$ end in $Z$ and leave it. It is disjoint from $Z_0$: otherwise $j=9$ and they share one vertex, so the union has at most $11$ vertices and rank at least $2+i\ge3$, against \cref{lem:smallsets}. For $i=4$ the union has at most $12$ vertices and rank at least $5$, impossible. So (F2) gives $i\le j-7\le2$ and $j\ge8$, and the contribution of $Z$ is at least $2j-2-2i-2\ge10>B\,\mathrm{exc}(Z)$. Cycles with $i=0$ are treated as before.
+\end{proof}
+
+\paragraph{Step 5: no edge is overcharged.} For $e=vv'\in U$ let $\mathrm{load}_v(e)$ be the expected charge that $e$ receives from isolated cycles, other than a special triangle, that contain $v$ but not $e$.
+
+\begin{lemma}\label{lem:loads}
+Let $l$ be the least length of a short cycle through $v$ avoiding $e$ that can be isolated for $P$. If there is no such cycle, $\mathrm{load}_v(e)=0$. Otherwise $\mathrm{load}_v(e)\le H_l$, where
+\[H_3=p_3g_3,\quad H_4=\bar pg_4+(\Lambda-\bar p)g_9,\quad H_5=p_5g_5+(\Lambda-p_5)g_8,\quad H_6=\bar pg_6+(\Lambda-\bar p)g_7,\]
+and $H_l=\Lambda g_l$ for $l=7,8,9$. After moving charges between edges without changing the total, every edge of $U\cap\delta P$ receives at most $\sigma$.
+\end{lemma}
+\begin{proof}
+The events ``$Z$ is isolated'', over the cycles $Z$ through $v$ avoiding $e$, are disjoint and imply $e\in Y$, so their probabilities add up to at most $\Lambda$. Two such cycles share an edge at $v$, because their edges at $v$ are two of the three edges other than $e$. So $j+j'\ge13$ by (F1). For $l\le6$ the cycle of length $l$ is therefore unique and the others have length at least $13-l$; for $l=3$ there is no other, since $13-3>9$. Now use \cref{lem:probs}. The values are:
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$l$ & $3$&$4$&$5$&$6$&$7$&$8$&$9$\\\midrule
+$H_l/\sigma$, demand $\TT$ & $\frac{161}{312}$&$\frac{191}{312}$&$\frac{421}{832}$&$\frac{134}{273}$&$\frac{21}{52}$&$\frac{49}{208}$&$\frac{49}{468}$\\[2pt]
+$H_l/\sigma$, demand $\side$ & $\frac12$&$\frac{151}{252}$&$\frac12$&$\frac{71}{147}$&$\frac{39}{98}$&$\frac{13}{56}$&$\frac{13}{126}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If cycles occur at only one end of $e$, the charge is at most $\max_lH_l<\sigma$. Otherwise the least lengths $l,l'$ at the two ends satisfy $l+l'\ge11$ by (F3). The table gives $H_l+H_{l'}\le\sigma$ for all such pairs with one exception, the pair $(4,7)$ for demand $\TT$, where the sum is $\frac{317}{312}\sigma$. The largest other values are $\frac{17417}{17472}\sigma$ at $(5,6)$ for $\TT$ and $\frac{1759}{1764}\sigma$ at $(4,7)$ for $\side$. So for demand $\side$ no charge has to be moved.
+
+\emph{The pair $(4,7)$, demand $\TT$.} Let $Q\ni v$ be the $4$-cycle, $e\notin Q$. By \cref{lem:smallsets} the vertex $v'$ is on no $4$-cycle, and $e$ is its only edge to a $4$-cycle. All short cycles through $v'$ avoiding $e$ have length at least $7$. For each isolated cycle $Z\ni v'$ avoiding $e$ whose other leaving edge $e'$ at $v'$ is in $U$, move one tenth of the charge of $Z$ on $e$ to $e'$.
+
+If $v'$ is adjacent to neither $r$ nor $u$, all charges from $v'$ are eligible for this move, and the edge $e$ now receives at most $H_4+\frac9{10}H_7\le\frac{761}{780}\sigma$. If $v'$ is adjacent to $r$ or to $u$, the charge of the cycles that avoid both $e$ and this port cannot be moved; this event has probability at most $\bar p$, and the total is at most $\frac{2165}{2184}\sigma$. The vertex $v'$ is not adjacent to both $r$ and $u$: otherwise it would lie on the triangle with $r$ and $u$, which is joined to $Q$ by $e$, and their union would be a connected set of cycle rank at least $2$ with at most seven vertices, against \cref{lem:smallsets}.
+
+Consider the receiving edge $e'=v'v''$. For a fixed $e'$ the two edges at $v'$ other than $e$ and $e'$ must be the edges of the cycle $Z$. So the state at $v'$ is this pair in every contributing event, which has probability at most $\frac13$. Hence $e'$ receives in transferred charge at most $\frac1{10}\cdot\frac13g_7\le0.03\sigma$ from $v'$. It does not end in a $4$-cycle, so it is not itself of type $(4,7)$. By \cref{lem:smallsets}, applied to $Q$, $v'$ and a further cycle, $v''$ is on no triangle and no $4$-cycle avoiding $e'$. Cycles through $v'$ that avoid $e'$ but use $e$ contain $v$, so they have length at least $8$ by (F1), and $\mathrm{load}_{v'}(e')\le H_7$ before the move. So $e'$ receives at most $H_7+0.03\sigma+\max(H_5,H_6,H_7+0.03\sigma)<\sigma$.
+\end{proof}
+
+\paragraph{Step 6: conclusion.}
+\begin{proof}[Proof of \cref{thm:kappa20}]
+Let $q=|U\cap\delta P|$. Recall $\E[y^*]=\Lambda q$ and $\sigma+\frac{2\Lambda}B=\frac a3$.
+
+If no special triangle can be isolated for $P$, take expectations in \cref{lem:outcome}. By \cref{lem:loads} the charges add up to at most $\sigma q$, so $\E[c-1]\le(\sigma+\frac{2\Lambda}B)q=\frac a3q$.
+
+If the special triangle $Z_0$ can be isolated, take expectations in \cref{lem:outcomespecial}. The $q-4$ edges outside $D_0$ contribute at most $\frac a3(q-4)$. An edge $x_iv'\in D_0$ receives no charge from cycles through $x_i$: such a cycle avoiding the edge would share an edge with $Z_0$ and have length at least $10$. Cycles through $v'$ avoiding it have length at least $8$ by (F3). So it receives at most $\Lambda g_8$, and no charge is moved to it, because $Z_0$, $v'$ and a $4$-cycle would span at most eight vertices. Finally
+\[p_0+4\Lambda g_8\le\tfrac{4a}3:\qquad\tfrac{449}{2040}\le\tfrac5{17}\ (\TT),\qquad\tfrac{17}{60}\le\tfrac8{27}\ (\side).\]
+Hence $\E[c-1]\le\frac a3q$ in all cases, and \cref{lem:connector} applies.
+\end{proof}
+
+At $\kappa=18$ the argument breaks: two hexagons may then share an edge, and eight pairs of lengths violate the bound of \cref{lem:loads}.

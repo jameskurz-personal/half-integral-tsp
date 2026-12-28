@@ -1,0 +1,6 @@
+rcv laws ZOT graphs 27101 certs 8347108 cases_covered 4932382 uncovered 0 label_mismatch 0 brute_audited 99 special_hist 1517656 3414726 0 0 0 0 0 0 0 0 0 0
+rcv laws ZOT graphs 27102 certs 8347416 cases_covered 4932564 uncovered 0 label_mismatch 0 brute_audited 99 special_hist 1517712 3414852 0 0 0 0 0 0 0 0 0 0
+rcv laws ZOT graphs 27102 certs 8347416 cases_covered 4932564 uncovered 0 label_mismatch 0 brute_audited 99 special_hist 1517712 3414852 0 0 0 0 0 0 0 0 0 0
+rcv laws ZOT graphs 251881 certs 64228947 cases_covered 49116087 uncovered 708 label_mismatch 0 brute_audited 99 special_hist 34003227 15112860 0 0 0 0 0 0 0 0 0 0
+rcv laws ZOT graphs 251881 certs 64228710 cases_covered 49115910 uncovered 885 label_mismatch 0 brute_audited 99 special_hist 34003110 15112800 0 0 0 0 0 0 0 0 0 0
+rcv laws ZOT graphs 251881 certs 64228941 cases_covered 49116081 uncovered 714 label_mismatch 0 brute_audited 99 special_hist 34003221 15112860 0 0 0 0 0 0 0 0 0 0

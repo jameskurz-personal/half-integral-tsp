@@ -1,0 +1,117 @@
+\section{Sharp obstructions, verification and open problems}\label{sec:limits}
+Each of the first four subsections shows that a natural strengthening of one of our tools is false. Together with \cref{thm:starobst} they prove \cref{thm:main-limits}. None of them is a counterexample to the bound $\frac43$.
+
+\subsection{Mixing over two-factorizations}\label{sec:g5}
+The bound $\frac{24}{169}$ in \cref{thm:bal} comes from pairs of edges on a common monochromatic cycle; pairs of different colors disagree with probability at least $\frac8{13}$. One could hope to draw the coloring itself at random, so that every pair of disjoint edges has different colors with some positive probability. For bipartite atoms this works (\cref{sec:bipleaves}). In general it does not.
+
+\begin{proposition}\label{prop:g5}
+Let $H_8$ be obtained from $K_{4,4}$ with classes $\{0,1,2,3\}$ and $\{4,5,6,7\}$ by deleting the edges $07,34$ and adding $03,47$. Then $H_8$ is an atom. In every partition of its edges into two $2$-factors the edges $03$ and $47$ have the same color, and if the intersection graph of the coloring has no $3$-edge cut, they lie on the same monochromatic cycle. Assign to a pair of disjoint edges the score $\frac8{13}$ for opposite colors, $\frac5{13}$ for different cycles of one color, and $\frac{24}{169}$ for a common cycle; these are the bounds in the proof of \cref{thm:bal}. For $03,47$ every admissible coloring, that is, every coloring without such a cut, has the last score. Averaging these three scores over colorings cannot raise the uniform guarantee above $\frac{24}{169}$.
+\end{proposition}
+\begin{proof}
+That $H_8$ is an atom is checked by inspecting its cuts. Suppose that the red $2$-factor has $m$ edges between the two classes. The red degrees add up to $8$ in each class, so $8=m+2\cdot\ind[03\text{ is red}]=m+2\cdot\ind[47\text{ is red}]$. Hence the two edges have the same color. If they were on different cycles, each of these cycles would contain exactly one edge inside a class and so would be odd. Monochromatic triangles are excluded by the remark after \cref{thm:coloring}, so both cycles would have at least five vertices, but $H_8$ has only eight.
+\end{proof}
+The obstruction concerns this coarse score and not the law itself. On $H_8$ the monochromatic cycles of an admissible coloring have length $4$ or $8$. For these lengths the words of \cref{lem:cyclewords2} have $\E|\chi_i-\chi_j|=1$ at distances $2$ and $4$, so together with the parity bound at distance $3$ the actual estimate is at least $\frac{10}{13}\cdot\frac15=\frac2{13}>\frac{24}{169}$ on this graph. One can also choose the link sets directly. A mixture over admissible colorings with optimized even link sets of conditional link marginal $\frac45$ reaches disagreement $\frac{40}{91}$ for all disjoint pairs of $H_8$, and this is the optimum of the corresponding finite game (\src{words/GAMES.md}, \src{words/games.py}, \src{words/game\_g5.json}). This is a different construction from the word sampler of \cref{thm:bal}.
+
+\subsection{Connectivity twelve for arbitrary laws}\label{sec:obl}
+\Cref{thm:obliv} says that at the ideal rate $a=\frac14$ every law with the right local marginals can be connected within budget when $\lambda\ge12$. No other property of the law is used. In this form the result is best possible.
+
+\begin{theorem}[computer-assisted]\label{thm:120}
+Let $Q$ be the graph of the $120$-cell with antipodal vertices identified. $Q$ is an atom with $300$ vertices, girth $5$ and $\lambda(Q)=10$. There are laws on even sets of $Q$ with the marginals of a rate-$\frac14$ matching law, for demands $\side$ and $\TT$, that violate~\eqref{eq:conn} for the partition into single vertices:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+demand & support & $\E[c(J)-1]$ & budget $\frac1{12}|U|$\\\midrule
+$\side$ & $16$ sets & $\frac{231}4=57.75$ & $\frac{149}3\approx49.67$\\
+$\TT$ & $12$ sets & $58$ & $\frac{593}{12}\approx49.42$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+\emph{Connectivity.} A pentagon has boundary $10$. Suppose $|\delta(S)|\le8$ and both sides contain a cycle. Let $S'\subseteq S$ be inclusion-minimal with a cycle and $|\delta(S')|\le8$. Deleting a vertex of inner degree at most $2$ does not increase the boundary. If there is such a vertex, minimality makes the rest a forest, so $\cyc(S')\le1$ and $|\delta(S')|\ge2|S'|\ge10$ by~\eqref{eq:rank}, a contradiction. So $S'$ has minimum inner degree $3$, and girth $5$ gives $|S'|\ge10$. Every path with two edges lies in exactly one of the $360$ pentagons, so each vertex is in six pentagons and each edge in three. The vertices of $S'$ have at least $60$ incidences with pentagons. A pentagon that meets $S'$ without lying inside uses at least two edges of $\delta(S')$, so there are at most $\frac{8\cdot3}2=12$ of these, with at most $48$ incidences. So some pentagon lies inside $S'\subseteq S$, and similarly one lies in the complement. But any two disjoint pentagons are joined by $10$ edge-disjoint paths; up to symmetry this is a finite check of $344$ maximum flows. Contradiction. A nontrivial cut with an acyclic side $S$ has at least $2|S|+2\ge6$ edges.
+
+\emph{The laws.} $Q$ splits into $60$ disjoint pentagons in many ways, and a mixture of such splittings has the required state laws away from the root. Near the root the laws are corrected; the two explicit rational laws are verified from the definitions. The reason for the violation is a count: $\frac n5$ components against a budget of about $\frac n6$.
+\end{proof}
+
+The theorem concerns particular laws on $Q$. It does not show that $Q$ lacks property $\PP$. A related obstruction concerns the first layer. There is a non-bipartite atom with $992$ vertices and $\lambda=12$, and a law on its perfect matchings that uses every edge with probability exactly $\frac14$, such that the complement of every matching in the law has a bridge. So quarter marginals and large connectivity alone do not give good matchings, and the repair in \cref{thm:layer1}, which lowers the rate, cannot simply be omitted. The graph is a ring of $16$ copies of a $62$-vertex atom, and the eight matchings are certified in the archive (\cref{tab:finite}).
+
+\subsection{Packings with connected complement}\label{sec:prism}
+The tours in the proof of \cref{thm:M} use some edges twice. It would be simpler to use every edge copy at most once. For a $4$-regular $4$-edge-connected multigraph $G$ let $\FF(G)$ be the set of $\Psi\subseteq E(G)$ such that all degrees in $\Psi$ are $0$ or $2$ and $E(G)\setminus\Psi$ is connected and spanning. The complement of such a $\Psi$ is a tour. Let $\alpha(G)$ be the maximum over laws on $\FF(G)$ of $\min_e\Pr[e\in\Psi]$. If $\alpha(G_x)\ge\frac13$, then $x$ has gap at most $\frac43$. It is open whether $\alpha\ge\frac13$ always holds, but there is no room to spare.
+
+\begin{theorem}\label{thm:prism}
+Let $G_L$ be the triangular prism with each rung replaced by a path of $L\ge1$ doubled edges. Then
+\[\alpha(G_L)=\frac{L+3}{3(L+2)}.\]
+In particular $\alpha(G_L)>\frac13$ for every $L$, and $\inf_L\alpha(G_L)=\frac13$.
+\end{theorem}
+\begin{proof}
+\emph{Structure of $\Psi$.} Along a rung the numbers of copies in $\Psi$ on consecutive steps have even sum. So either every step has exactly one copy in $\Psi$, and we call the rung \emph{through}, or all numbers are $0$ or $2$. In the second case at most one step has both copies in $\Psi$, since two such steps would isolate the vertices between them in the complement; if there is one, the rung is \emph{broken}. At a corner of a triangle a through rung forces an odd number of triangle edges in $\Psi$, so there are $0$ or $2$ through rungs.
+
+\emph{Upper bound.} Give triangle edges weight $2$ and rung copies weight $1$. The total weight is $12+6L$. We show that every $\Psi$ has weight at most $2L+6$; then the average of $\Pr[e\in\Psi]$ with these weights is at most $\frac{2L+6}{6L+12}$, which is the claim. Suppose there are two through rungs, of weight $2L$. In each triangle $\Psi$ is a path between the two corners at these rungs, either the direct edge or the path through the third corner, of weight $2$ or $4$. If both are direct, the third rung adds at most $2$. If exactly one is direct, the third rung cannot be broken, because the part between the break and the triangle with the longer path would be isolated in the complement. If none is direct, the third rung is cut off from the rest. So the weight is at most $2L+6$ in the cases that occur. If there is no through rung, each triangle is contained in $\Psi$ or disjoint from it. If both are contained in $\Psi$, the complement is disconnected. If one is, no rung is broken and the weight is $6$. If none is, at most two rungs are broken, since otherwise the two triangles are separated, and the weight is at most $4$.
+
+\emph{Lower bound.} Choose the rung that is not through uniformly, and on the two others put one random copy of each step into $\Psi$. Let $t=\frac2{L+2}$. With probability $t$ use the path through the third corner in one triangle, chosen by a fair coin, the direct edge in the other, and nothing on the third rung. Otherwise use the direct edge in both triangles and both copies of one uniformly chosen step of the third rung. In the first case the third rung attaches the isolated corner to the other triangle, and in the second its two parts are attached at opposite ends, while the through rungs keep one copy of each step. So the complement is connected. A triangle edge is chosen with probability $\frac{1-t}3+t\cdot\frac12=\frac{2+t}6$ and a rung copy with probability $\frac23\cdot\frac12+\frac13(1-t)\frac1L$, and both numbers equal $\frac{L+3}{3(L+2)}$.
+\end{proof}
+
+\subsection{A point with nine squares}\label{sec:theta}
+The tours in \cref{lem:trilaw} sometimes use an end edge of a square twice. The following shows that this cannot be avoided by the two most natural packing rules, even though \cref{lem:trilaw} settles all square points. Recall that the ends and sides of a square are its two pairs of opposite edges.
+
+\begin{proposition}\label{prop:sq43theta}
+Let $K$ be the suppressed cubic support of a square point and $M$ its set of corners. Fix, on every square, which opposite pair is the pair of ends. A packing is an even subgraph $Z$ of $K$ such that $K-(Z\setminus M)$ is connected. The tour that comes from a packing uses each half-edge outside $Z$ once and each half-edge inside $Z$ not at all, and it uses a corner once when the corner lies in $Z$ and twice when it does not. Both of the following requirements fail for a point made of nine squares. Requirement $(\star)$ asks for a law on packings such that each corner is doubled with probability at most $\frac12$ and each side is used with probability at most $\frac12$. Requirement $(\star\star)$ asks for two packings that share neither a doubled corner nor a used side.
+\end{proposition}
+\begin{proof}
+Start with a plane theta graph $\Gpl$ whose three branches have three edges each. Replace every edge by a band, that is, a square whose two sides run along the edge, and at each vertex join successive ends in the cyclic order by corners, so that the corners and the ends alternate around the vertex. Take the bands untwisted. The rings formed by corners and sides then trace the faces of $\Gpl$.
+
+The resulting point is feasible. Consider a cut of value less than $2$. It uses at most one corner. If it uses exactly one, it splits no square, so its shore has even order. But the perfect matching $M$ crosses the boundary of a set of even order in an even number of edges, a contradiction. If it uses no corner, it splits exactly one square across two half-edges. The shore is a union of corners and has even order, so those two half-edges are opposite. If they are the two sides, the cut gives a bridge of $\Gpl$, and if they are the two ends, it gives a bridge of the plane dual. Neither exists, since $\Gpl$ is bridgeless and loopless.
+
+For any tour write $u_s$ for its total side multiplicity on band $s$. The rings strictly between any two bands on one branch give a cut of their four sides, so the two counts have positive even sum. Hence the parity of $u_s$ is constant along each branch, and each branch has at most one band with $u_s=0$. At a branch vertex the ring cut forces an even number of odd branches, so there are at most two. An odd branch contributes at least $3$ and an even one at least $4$. Thus $\sum_su_s\ge3+3+4=10$. In a packing tour each side is used at most once, so $(\star)$ permits at most $\frac{18}2=9$ in expectation. Mixing the two packings of $(\star\star)$ equally would give $(\star)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main-limits}]
+The parts are \cref{thm:starobst} with \cref{rem:star}, \cref{prop:g5}, \cref{thm:obliv,thm:120}, \cref{thm:prism} and \cref{prop:sq43theta}.
+\end{proof}
+
+\subsection{Verification}\label{sec:verify}
+Most arguments in this paper were developed with AI systems, see the declarations below. Cross-checks were performed on the source reports, by an AI system from a different model family than the one that produced them. \Cref{tab:finite} records the checks for each finite result, including reruns and computations with only one implementation. Such checks can share errors. The final compressed proofs have not undergone human peer review, and no part has been formalized in a proof assistant.
+
+\Cref{tab:finite} lists every computation on which a statement depends. All verifications are exact. Searches that found certificates may have used floating point, but the verifiers test explicit witnesses from the definitions. The enumerations of graphs rely on \src{geng}~\cite{McKayPiperno} for completeness. The last column gives the first twelve hexadecimal digits of the SHA-256 digest of the main certificate or, if certificates are regenerated, of the verifier. For \cref{fl:chains} it is the digest of the list of node identifiers; the witnesses are separate files. The manifest \src{receipts.tsv} in the archive identifies the files listed there, with full digests.
+
+\begin{table}[!ht]
+\centering\footnotesize\renewcommand{\arraystretch}{1.15}
+\caption{Finite computations. The second check used a separately written program unless noted.}\label{tab:finite}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.1cm}>{\ttfamily}l@{}}
+\toprule
+Statement & Exact scope & Verifier & Second check & \textrm{SHA-256}\\\midrule
+\cref{rem:short} & degree $20$, $720$ orders; $238$ cones, $3{,}665$ replacements & \src{star1/star.py} & $1{,}392$ cones & 4deb96783fee\\
+\cref{fl:star2} & $905$ cones, $41{,}375$ replacements & \src{star2/star.py} & $1{,}139$ cones & 97214e2d8a34\\
+\cref{lem:cyclewords2} & words for $n\le54$; chain with $24$ states: all $(n,d)$ with $55\le n<220$, and $108$ tail bounds & \src{words/verify.py}, \src{words/tail.py} & two programs & e8d9c4b66f79\\
+\cref{fl:k5} & $81$ markings, $7$ demands: $567$ laws & \src{k5/check\_k5.py} & new certificate & a3557fbca496\\
+\cref{thm:census} & $8{,}484{,}000$ atoms, $943{,}526{,}913$ cases & \src{census/\allowbreak check\_\allowbreak certificates.cpp} & see text & 28c7cfda3fc1\\
+\cref{fl:named} & $133$ and $182$ cases & the same & yes & 8b4112998f40\\
+\cref{fl:chains} & $1{,}670$ nodes, $2{,}400{,}913$ laws & \src{chains/\allowbreak verify\_\allowbreak class8.py} & yes & a9eb250699f5\\
+\cref{thm:kappa20} & displayed constants, all pairs of lengths & \src{chains/\allowbreak constants8.py} & yes & 8176b04c4fbb\\
+\cref{fl:rings} & $282$ nodes, $4{,}284$ arcs, $296$ closing conditions; $17{,}696$ triples & \src{polygons/\allowbreak verify\_ring.py} & $1{,}491$ nodes, $24{,}855$ arcs & afd177cfa55b\\
+\cref{fl:modules} & $249$ configurations, $2{,}408$ triples & \src{polygons/\allowbreak verify\_\allowbreak modules.py} & $114{,}112$ raw cases & ad33e41bcb4e\\
+\cref{lem:twoterm} & $152$ triples & the same & yes & 16a73364cb6c\\
+\cref{thm:120} & laws with $16$ and $12$ sets; $344$ maximum flows & \src{cell120/\allowbreak verify\_certs.py} & yes & d0c57c3b0f9c\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Used only in remarks}}\\
+\cref{rem:T}(a) & $1{,}653$ atoms, $60{,}356$ inputs & \src{interface/verify.py} & yes & dd6351e3fca8\\
+\cref{rem:T}(b) & Farkas certificate $\frac59$, $18$ columns & \src{interface-k5/\allowbreak k5\_\allowbreak simple\_farkas.py} & rerun only & 177a7e1e88b8\\
+$992$ vertices, \cref{sec:obl} & eight perfect matchings & \src{bridges/ring.py} & yes & 0b465efdfa19\\
+\cref{rem:constants} & degree $24$, $C=\frac{8917}{4000}$; $552$ cones, $32{,}905$ replacements & \src{multifac/strong.py} & polynomial only & 98237bb0f7c6\\
+Link game on $H_8$, \cref{sec:g5} & exact primal and dual, value $\frac{40}{91}$ & \src{words/games.py} & yes & 37a7149bfc69\\
+Hamilton decompositions, \cref{sec:prior} & $1{,}653$ atoms and Robertson's graph & \src{k5/\allowbreak check\_\allowbreak divisions.py} & none & 9c62041d6051\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Files needed for a replay.} The manifest also lists the inputs that the verifiers read. The chain verifier needs the node list \src{nodes/quot12.txt}, the types \src{chains-data/types.json} without the entry named Q3, and the witnesses \src{leafcert\_*.jsonl} and \src{cert\_*.jsonl.gz} in \src{chains-data}. The ring verifier imports \src{polygons/short.py}, which enumerates the base cases. Condition \textup{(T)} for order at most $12$ uses \src{interface/data/all.jsonl} and the files \src{base*.gz} and \src{fix*.gz} in \src{interface/cert}. The flow computation for \cref{thm:120} is \src{cell120/lam10.py}; it uses \src{cell120-data/cell120\_quotients.json}, built by \src{cell120/cell120.py}, and one function of \src{cell120/cg2.py}. The example with $992$ vertices starts from \src{bridges/badround.json}, with its cut check in \src{bridges/cuts.py} and the proof in \src{bridges/BRIDGES.md}. The proofs behind \cref{rem:T}(c) and (d) are in \src{interface-base/PROOFS.md} and \src{interface/PROOFS.md}.
+
+\paragraph{The census of order at most $16$.} The certificate streams for orders $14$ to $16$ are regenerated from fixed seeds and not stored. For this paper the runs for all orders up to $15$ were repeated in full. At order $16$ we repeated $12$ of the $240$ pieces, with $411{,}224$ atoms and $46{,}057{,}088$ cases, among them the six pieces that contain all eight exceptional cases. The pieces are the residue classes $0,\dots,239$ of the generator \src{geng}. We repeated the pieces $49$, $65$, $103$, $113$, $120$, $122$, without exceptional cases, and $142$, $157$, $191$, $20$, $206$, $208$, with $2,1,1,1,1,2$ of them. (In the archived checker log the lines follow the lexicographic order of these numbers.) The other $228$ pieces rely on an archived complete run. The archive holds the digests of all $246$ first-stage streams of orders $14$ to $16$ from two runs with separately written verifiers, and all of them agree; the receipts of the second run are in \src{census-check-data}. Later stages, which retry the cases left open by the first stage and close the last $98$ by rational laws, have no stream digest and are checked directly. Both runs used the same graph generator and the same certificate streams. So they are independent checks of the witnesses, but not two independent enumerations.
+
+\subsection{Open problems}
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item \emph{All atoms.} Does every atom have property $\PP$, or satisfy condition \textup{(T)} of \cref{conj:T}? Either statement would prove the bound $\frac43$ for all half-integral points. By \cref{thm:M,lem:clawfree} any unresolved atom for property $\PP$ has at least $17$ vertices, an induced claw, and $\lambda\le12$.
+\item \emph{Long half-cycles.} Prove $\frac43$ when the half-edges form arbitrary disjoint pentagons, or arbitrary disjoint hexagons. By \cref{thm:starobst} the number of doubled corners at a hexagon must vary, for rules using every corner once or twice.
+\item \emph{Rounding.} Improve the factor in \cref{thm:main-round}\textup{(a)} below $1.45$, or to $\frac{10}7$. In view of \cref{prop:g5}, two possible routes are a better use of the actual joint law of the links and a new source of disagreement between disjoint edges. A better estimate of the rank in \cref{sec:rank} is another.
+\item \emph{Algorithms at $\frac43$.} \Cref{thm:M} uses separation at every atom and gives no running time. Is there a polynomial-time algorithm for the classes in that theorem?
+\end{enumerate}

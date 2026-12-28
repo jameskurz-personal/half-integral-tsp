@@ -1,0 +1,86 @@
+\subsection{A second interface: degree cuts and the region \texorpdfstring{$R'$}{R'}}\label{sec:jkw}
+Jin, Klein and Williamson~\cite{JKW} glue along $4$-edge cuts with a coarser record, which notes only how the edges that are used \emph{once} are paired. We extend this to hierarchies with atoms. This leads to one condition on single atoms that would imply the four-thirds bound for all half-integral points. There are two guarantees. Condition \textup{(T)} of \cref{def:T} prescribes a pairing at every child, and then the children may be arbitrary. A weaker guarantee, balanced laws at all children, suffices in subtrees of degree cuts with such atoms and singleton leaves; there it covers some atoms with $\lambda=12$ that are not covered by \cref{thm:M}. All classes for which we can verify \textup{(T)} itself are covered by \cref{thm:M}, so the interest lies in the condition.
+
+\paragraph{The region.} The \emph{pattern} of a multigraph with multiplicities in $\{0,1,2\}$ at a $4$-edge boundary is the set of edges used exactly once. For a law on even patterns let $m_j$ be the probability that the pattern is a block of the pairing $j$, and $s$ the probability that it is empty or full. The law is \emph{balanced} if complementary patterns are equally likely. Put
+\begin{equation}\label{eq:Rprime}
+R'=\bigl\{\text{balanced laws with } m_j+s\ge\third\ (j=0,1,2)\text{ and } s\le\third\bigr\}.
+\end{equation}
+Since $m_0+m_1+m_2+s=1$, this is a tetrahedron with vertices
+\[
+\mathsf U:\ m_0=m_1=m_2=\third,\ s=0,\qquad\text{and}\qquad \mathsf V_j:\ m_j=\twothirds,\ s=\third\quad(j=0,1,2).
+\]
+Call a critical set with at least two children a \emph{cycle cut} if its quotient is a doubled cycle and a \emph{degree cut} if it is an atom. For a cycle cut $C$ with children $a_1,\dots,a_k$ in order let $e(C)$ be the pairing $\{\text{edges at }a_1\mid\text{edges at }a_k\}$ of its boundary. The region $R$ of~\cite{JKW} is a quadrilateral. In the coordinates $(p_1,p_2,p_3,p_4)$, where $p_3=m_{e(C)}$, $p_4=s$ and $p_1,p_2$ belong to the other two pairings, its corners are
+\[v_1=(0,\tfrac23,\tfrac13,0),\quad v_2=(0,\tfrac23,0,\tfrac13),\quad v_3=(\tfrac23,0,0,\tfrac13),\quad v_4=(\tfrac13,\tfrac13,\tfrac13,0),\]
+and $R\cap R'=\conv(v_2,v_3,v_4)$ for every labeling. The intersection keeps the three indicated vertices, and $R'$ also contains $\mathsf V_{e(C)}$. So $R'$ drops $v_1$ and is symmetric in the three pairings.
+
+\begin{lemma}[Triangle parity]\label{thm:v1}
+Let $zab$ be a triangle in an atom, and let $p_z,p_a,p_b$ be the pairings at $z,a,b$ that contain the pair of triangle edges at that vertex as a block. For every law on even multigraphs, if $m_{p_a}+s\le\frac13$ at $a$ and $m_{p_b}+s\le\frac13$ at $b$, then $m_{p_z}+s\ge\frac13$ at $z$.
+\end{lemma}
+\begin{proof}
+For $v\in\{z,a,b\}$ let $y_v=1$ if exactly one of the two triangle edges at $v$ is used once, and $y_v=0$ otherwise. Each triangle edge is counted at two vertices, so $y_z+y_a+y_b$ is even and hence at most $2$. Since the pattern at $v$ is even, $y_v=0$ exactly when it is empty, full or a block of $p_v$, so $\Pr[y_v=0]=m_{p_v}+s$. Therefore $\Pr[y_z=1]\le2-\frac23-\frac23=\frac23$.
+\end{proof}
+
+If a child $c$ is a cycle cut, connectivity inside $c$ with loads at most $\frac23$ forces $m_{e(c)}+s\le\frac13$ at $\delta(c)$. Indeed, a proper prefix of the children of $c$ is left by the two boundary edges at $a_1$ and by the two internal edges between consecutive children. All degrees are even, so these four edges have even total multiplicity. By connectivity inside $c$ the total multiplicity of the two internal edges is at least $1$. If the pattern is empty, full or a block of $e(c)$, it is even and hence at least $2$. Its mean is at most $\frac43$, which gives the claim.
+
+In $K_5$ every pair of root edges lies in a triangle, and at $v_1$ some pairing has $m_j+s=0$. For each labeling choose a block $\{za,zb\}$ of this pairing at the root $z$, and let the two endpoint children $a,b$ be cycle cuts whose end pairings are the corresponding triangle pairings, $e(a)=p_a$ and $e(b)=p_b$. Then $m_{p_a}+s\le\frac13$ at $a$ and $m_{p_b}+s\le\frac13$ at $b$, so \cref{thm:v1} excludes the boundary law $v_1$ at $K_5$, for every labeling. Hence the literal region $R$ cannot serve as an interface at degree cuts. Roberts~\cite{Roberts} found this first, by the same parity argument (19 December 2026, file \src{DegreeCuts.md}). He also gives laws on $K_5$ for the triangle $\conv(v_2,v_3,v_4)$, and he reports a Lean proof that a local rule on all atoms with this triangle as region would imply the half-integral four-thirds conjecture. New here are the symmetric region $R'$, its stability under doubled cycles with prescribed pairings, and the results below.
+
+\paragraph{The interface theorem.}
+
+\begin{lemma}\label{lem:ends}
+Let $c$ be a child of a critical set $C$, and suppose that both $C$ and $c$ are cycle cuts. In the quotient at $C$ two edges lead from $c$ to each of its two neighbors. Then each end of $c$ carries one edge to each of these neighbors.
+\end{lemma}
+\begin{proof}
+Otherwise one end $c_1$ of $c$ carries both edges to one neighbor, and the other end $c_l$ carries both edges to the other neighbor. As $C$ has at least two children, one of the neighbors is a child $a$ of $C$. The union of $a$ and the end of $c$ joined to it by two edges has boundary $4+4-2\cdot2=4$, so it is tight, and it crosses $c$. But $c$ is critical.
+\end{proof}
+
+\begin{lemma}[Cycle step]\label{lem:cyclestep}
+Let $C$ be a cycle cut with children $a_1,\dots,a_k$, and let a law in $R'$ on the patterns of $\delta(C)$ satisfy $m_{e(C)}+s=\frac13$. For each $i$ choose a pairing $j_i$ of $\delta(a_i)$ whose blocks contain one edge to each of the two neighbors of $a_i$. Then there is a random choice, depending on the pattern of $\delta(C)$, of multiplicities in $\{0,1,2\}$ on the edges between the children, such that consecutive children are always joined, all degrees at the children are even, each of these edges has mean at most $\frac23$, and the pattern law of every child $a_i$ is in $R'$ with $m_{j_i}+s=\frac13$.
+\end{lemma}
+\begin{proof}
+By convexity we may assume that the given law is a vertex of the face $m_{e(C)}+s=\frac13$ of $R'$. This face is spanned by $\mathsf U$ and the two $\mathsf V_p$ with $p\ne e(C)$. Call the two edges between $a_i$ and $a_{i+1}$ the $i$-th \emph{link}, let link $0$ be the pair of boundary edges at $a_1$ and link $k$ the pair at $a_k$. Let $\mathcal E$ be the event that the pattern of $\delta(C)$ is empty, full or a block of $e(C)$, and $\mathcal O$ its complement; $\Pr[\mathcal E]=\frac13$.
+
+\emph{Rule on $\mathcal E$.} Each link is in one of two modes: both edges once, or no edge once. In the second mode an inner link uses one of its edges twice, chosen by a fair coin. The modes of links $0$ and $k$ are given. We choose the modes of the inner links by choosing the set $\Delta$ of children at which the mode changes. At a child the pattern is empty or full if the mode does not change, and otherwise the pair of edges to one neighbor.
+
+\emph{Rule on $\mathcal O$.} Each link has exactly one edge that is used once. At an inner link the other edge is not used; at a boundary link multiplicity two is invisible in the pattern. For the boundary links the single edge is given. We choose these edges for the inner links by choosing the set $\Theta$ of children $a_i$ at which the two single edges form a block of $j_i$.
+
+The loads are $\frac13\cdot1+\frac23\cdot\frac12=\frac23$ on every inner edge, by the symmetry shown below. Degrees are even and consecutive children are joined. It remains to choose $\Delta$ and $\Theta$. The parity of $|\Delta|$ is determined on $\mathcal E$: it is even if links $0$ and $k$ have equal modes, that is, if the pattern is empty or full. The parity of $|\Theta|$ is determined on $\mathcal O$ by the pairing of $\delta(C)$ to which the pattern belongs, and it is different for the two pairings other than $e(C)$, since exchanging the two edges of link $k$ exchanges these pairings and changes the last membership. Subject to these parities all sets are possible.
+\begin{itemize}
+\item \emph{Input $\mathsf V_p$.} On $\mathcal E$ the pattern is always empty or full, and on $\mathcal O$ it always belongs to $p$. If the required parity of $|\Theta|$ is even, let $\Delta=\Theta=\emptyset$. If it is odd, let $\Delta=\{a_1,a_2\}$ and let $\Theta=\{a_1\}$ or $\{a_2\}$ by a fair coin.
+\item \emph{Input $\mathsf U$.} On $\mathcal E$ the pattern is always a block of $e(C)$, and on $\mathcal O$ it belongs to one of the two other pairings. Each of them has unconditional probability $\frac13$, hence conditional probability $\frac12$ given $\mathcal O$. Let $\Delta=\{a_1\}$, and let $\Theta$ be $\{a_1\}$ or $\emptyset$ as the parity requires.
+\end{itemize}
+In all cases $\Pr[\mathcal E,a_i\in\Delta]=\Pr[\mathcal O,a_i\in\Theta]$ for every $i$: both are $0$ or both are $\frac13$. Therefore the pattern law at $a_i$ has
+\[
+m_{j_i}+s=\Pr[\mathcal O,a_i\in\Theta]+\Pr[\mathcal E,a_i\notin\Delta]=\Pr[\mathcal E]=\third .
+\]
+For the pairing whose blocks are the pairs of edges to one neighbor, $m+s=\Pr[\mathcal E]=\frac13$ as well. The three sums $m_j+s$ add up to $1+2s$, so the third one is $\frac13+2s\ge\frac13$, and $s\le\Pr[\mathcal E]=\frac13$. Finally, the input is balanced, so the modes, respectively the single edges, of link $0$ are equally likely given the pairing. Our choices of $\Delta$ and $\Theta$ do not depend on them, and complementing the pattern of $\delta(C)$ complements all modes and single edges. So all child laws are balanced, and the two edges of each link have equal load.
+\end{proof}
+
+\begin{definition}\label{def:T}
+Let $H$ be an atom with root $z$; its other vertices are called children. $(H,z)$ satisfies condition \textup{(T)} if for each of the four laws $\pi\in\{\mathsf U,\mathsf V_0,\mathsf V_1,\mathsf V_2\}$ and each choice of a pairing $j_c$ at every child $c$ there is a law on multiplicity vectors in $\{0,1,2\}^{E(H)}$ with all degrees even such that the restriction to $H-z$ is connected and spanning, the pattern at $z$ has law $\pi$, every edge of $H-z$ has mean at most $\frac23$, and the pattern at every child $c$ has a law in $R'$ with $m_{j_c}+s=\frac13$.
+\end{definition}
+By convexity \textup{(T)} then holds for every $\pi\in R'$. A critical set $D$ is \emph{balanced-universal} if for every balanced law on the patterns of $\delta(D)$ there is a random filling of the inside, given as a kernel from boundary patterns, with all degrees in $D$ even, the inside connected, and all means inside at most $\frac23$. Single vertices are balanced-universal.
+
+\begin{theorem}[Interface theorem]\label{thm:jkwint}
+Fix a root of $G_x$. Suppose that every degree cut either has an atom that satisfies \textup{(T)} at the vertex that represents the outside, or is balanced-universal. Then $x$ has gap at most $\frac43$.
+\end{theorem}
+\begin{proof}
+Give the top set $V(G)\setminus r$ the law $\mathsf U$, and give multiplicity $0$ to the edges at $r$ that are not used once. We work down the hierarchy and maintain the following: every set that is reached has a pattern law in $R'$, and if it is a cycle cut $C$, then $m_{e(C)}+s=\frac13$. This holds at the top, because $\mathsf U$ satisfies it for every pairing.
+
+At a cycle cut apply \cref{lem:cyclestep}. For a child $c$ that is itself a cycle cut choose $j_c=e(c)$, which is allowed by \cref{lem:ends}; choose the other $j_c$ arbitrarily among the pairings allowed in \cref{lem:cyclestep}. At a degree cut whose atom satisfies \textup{(T)} apply \textup{(T)} with $j_c=e(c)$ for the children that are cycle cuts and arbitrary $j_c$ for the others, and discard the multiplicities that its law gives to the edges at the root of the atom. At a balanced-universal set use its kernel, which fills in everything below, and stop there; this is possible since laws in $R'$ are balanced. Each step is a kernel that depends only on the pattern at the boundary, so only the law of this pattern matters and the steps compose. The multiplicity of an edge is decided, and paid for, at the ancestor where its endpoints first separate, or at the top star. A boundary edge used twice does not enter the pattern.
+
+By induction from the bottom the inside of every set is connected. At the top $r$ has exactly two single edges. So the result is a connected spanning even multigraph in which every edge has mean at most $\frac23$, and \cref{lem:tourlaw} applies.
+\end{proof}
+
+\begin{conjecture}\label{conj:T}
+Every atom satisfies \textup{(T)} at every root. By \cref{thm:jkwint} this would imply that every half-integral point has gap at most $\frac43$.
+\end{conjecture}
+
+\begin{remark}[Evidence and partial results]\label{rem:T}
+The following statements are proved, or certified by exact computation, in the archive (\cref{sec:verify}). We do not use them elsewhere.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item All $1{,}653$ atoms on at most $12$ vertices satisfy \textup{(T)} at every root. The certificate consists of exact laws for $60{,}356$ inputs, four for each of $15{,}089$ rooted atoms up to symmetry, and covers all assignments $c\mapsto j_c$. For these atoms the bound $\frac43$ itself also follows from the nested theorem of Roberts~\cite{Roberts}.
+\item Doubled edges are needed: for $K_5$, input $\mathsf V_0$ and one choice of the pairings $j_c$, an exact Farkas certificate of value $\frac59>0$ shows that no law with multiplicities in $\{0,1\}$ on $H-z$ has the required properties.
+\item If $\lambda(H)\ge12$ and $|V(H)|\ge10$, then for every balanced law at the root $z$ there is an even law, connected and spanning off $z$, with means at most $\frac23$ on $H-z$ and balanced laws at all children (\src{interface-base/PROOFS.md}, Theorem~6). The single edges are a factor of $H-z$ with degree $1$ at two or none of the neighbors of $z$ and $2$ elsewhere, or its complement, with a correction at one vertex in a bipartite exceptional case, and the doubled connectors come from a fractional tree packing. So a degree cut with such an atom is balanced-universal if all sets below it are such degree cuts or single vertices. This guarantee fixes no pairing at a child, so it does not imply \textup{(T)}.
+\item Let $H$ be an atom with $|V(H)|\ge10$ and $\lambda(H)\ge24$. Then $H$ satisfies \textup{(T)} at every root (\src{interface/PROOFS.md}, Sections 1--5). The shortest-cycle argument in \cref{lem:count} gives girth at least $12$, so the two depth-five trees at an edge give $|V(H)|\ge2\sum_{i=0}^53^i=728$. Equality holds for the incidence graph of the generalized hexagon of order $3$, which has girth $12$ and $\lambda=24$: cuts with two large shores are bounded below by means of the second largest adjacency eigenvalue, which is $3$, and small shores by the girth. The archive constructs the graph and checks this numerically (\src{check26/a2\_endtoend.py}). The atom $K_5$ has $\lambda=\infty$ and satisfies \textup{(T)} separately by (a). The census in (a) stops at order $12$, and together with the larger examples in the archive with $\lambda=10$, $12$ and $16$ it lies outside this argument and does not test it. The result is an existence statement. Conditional on a construction, choose the single edges uniformly among six sets, of the form $f$, $g$, $f\,\triangle\,g$ and complements; a separation argument then mixes constructions. This device appears earlier in \src{RootDivisions.md} of~\cite{Roberts}, where $f$ and $g$ come from Hamilton decompositions; here they come from parity corrections on two coupled spanning trees. The estimates in this argument leave no room at $\lambda=24$.
+\end{enumerate}
+\end{remark}

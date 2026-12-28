@@ -1,0 +1,252 @@
+\section{Short half-cycles, rings and polygon networks}\label{sec:poly}
+
+This section proves \cref{thm:main-poly}. We begin with a normal form, which shows that points whose support is cubic, with one unit edge and two half-edges at every vertex, are as hard as all half-integral points. For such points the half-edges form disjoint cycles, the \emph{polygons}. The bound $\frac43$ then depends on the lengths of the polygons and on the way in which unit paths connect them. Triangles, squares and up to two pentagons can be handled by one matching argument (\cref{sec:short}). The same idea fails for hexagons (\cref{sec:star}). For rings and for networks of polygon pairs we use instead that only a bounded amount of information passes from one part to the next (\cref{sec:rings,sec:networks}).
+
+\subsection{A bipartite cubic normal form}\label{sec:bip}
+For a cubic graph $K$ with a perfect matching $M$ let $x_{K,M}$ be $1$ on $M$ and $\frac12$ on the $2$-factor $E(K)\setminus M$.
+
+\begin{theorem}\label{thm:A}
+For every loopless $4$-regular $4$-edge-connected multigraph $G$ on $n\ge3$ vertices there are a connected simple bipartite cubic graph $K$ on $2n$ vertices and a perfect matching $M$ of $K$ with $x_{K,M}\in\SEP(2n)$ and $K/M=G$, such that every tour law on $K$ with loads at most $\rho\,x_{K,M}$ induces a tour law on $G$ with loads at most $\rho/2$. The pair $(K,M)$ is found in linear time. Consequently, for every $\rho\ge1$, all half-integral points have gap at most $\rho$ if and only if this holds for the points $x_{K,M}$ with $K$ simple, bipartite and cubic.
+\end{theorem}
+\begin{proof}
+\emph{Construction.} Since $n\ge3$ and all cuts have at least four edges, an edge of $G$ has at most two parallel copies: three copies between $u$ and $v$ would leave only two edges at $\{u,v\}$. Orient the two copies of each parallel pair in opposite directions. The remaining edges form a graph with even degrees, which has an Eulerian orientation. Together this gives an orientation of $G$ with in-degree and out-degree $2$ everywhere, in which no two parallel copies have the same direction.
+
+Replace each vertex $v$ by two vertices $v^+,v^-$ joined by an edge of $M$, and each arc $u\to v$ by an edge $u^+v^-$ outside $M$. The graph $K$ is cubic, and it is bipartite with classes $\{v^+\}$ and $\{v^-\}$. It is simple because parallel arcs $u\to v$ do not occur and $G$ has no loops. Contracting $M$ gives $G$, so $K$ is connected.
+
+\emph{Feasibility.} We show $x_{K,M}(\delta(W))\ge2$ for every nonempty proper $W\subset V(K)$. If $\delta(W)$ contains no edge of $M$, it is a cut of $G$ and has value at least $4\cdot\frac12$. If it contains two or more edges of $M$, the value is at least $2$. Suppose it contains exactly one. Then $|W|$ is odd, and since $K$ is cubic $|\delta(W)|$ is odd too, so $\delta(W)$ contains an even number of edges outside $M$. This number is not $0$, because a cubic bipartite graph has no bridge: if $W$ has $p$ and $q$ vertices in the two classes and $|\delta(W)|=1$, then $3p$ and $3q$ differ by exactly $1$, which is impossible. So the value is at least $1+2\cdot\frac12=2$. The degree equations hold since $1+\frac12+\frac12=2$.
+
+\emph{Transfer.} Contracting $M$ turns a tour on $K$ into a connected spanning even multigraph on $G$, and the loads on the edges outside $M$, which are at most $\rho/2$, are unchanged. The last statement follows from \cref{lem:tourlaw}. An Eulerian orientation takes linear time, and so does the rest of the construction.
+\end{proof}
+
+Reductions of this kind are known. Carr and Vempala~\cite{CarrVempala} reduce to points whose half-edges form a Hamilton cycle, one of the fundamental classes of Boyd and Seb\H{o}~\cite{BoydSebo}. Haddadan and Newman~\cite{HaddadanNewmanESA,HaddadanNewman} work with cyclic points, whose support is a subdivided cubic graph with odd half-cycles allowed. Roberts~\cite{Roberts} reports a Lean proof (\src{UniformBound.lean}, 18 December 2026) that for half-integral points one may assume a simple bipartite \emph{$4$-regular} support. Wang~\cite{Wang} has a reduction to bipartite cubic supports for the general problem. \Cref{thm:A} is a short direct version that transfers tour laws point by point. It shows that bipartiteness of the support gives no simplification.
+
+\subsection{Triangles and squares}\label{sec:short}
+Let the half-edges of $x$ form disjoint triangles, squares and pentagons; pentagons enter in \cref{sec:pent}. The other positive entries of $x$ are $1$, and the unit edges form paths that join the polygons. If there are no half-edges, $x$ is a Hamilton cycle. Otherwise suppress the interiors of the unit paths and price each resulting edge, called a \emph{corner}, by the sum along its path. Every vertex of a polygon is the end of one corner, so this gives a cubic multigraph $K$ with a perfect matching $M$ of corners. Its cuts lift to cuts of the same value, so all cuts of $K$ have value at least $2$.
+
+\paragraph{The truncation.} We pass to a smaller cubic multigraph $J$ whose perfect matchings tell us which corners to double. In each square $s$ let $A_s$ be the cheaper pair of opposite edges, its two \emph{ends}, and $B_s$ the other pair, its two \emph{sides}, so that $c(A_s)\le c(B_s)$. Contract each end to a node and merge the two sides into one edge of $J$, called a \emph{band}. Contract each triangle to a node with its three corners. Then $J$ is connected and cubic. It has no bridge, because a bridge corner would be a cut of $K$ of value $1$, and so would a bridge band, which stands for two half-edges.
+
+\begin{lemma}[Rooted tour law]\label{lem:trilaw}
+Suppose that there are no pentagons and that $J$ is connected and bridgeless, and optionally mark a corner $\varrho$. There is a law on tours $T$ of $K$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each corner is doubled with probability $\frac13$ and otherwise single, and each half-edge is used at most twice.
+\item For each square $s$ there is $t_s\ge0$ such that $\E\,T_e\le\frac23+t_s$ for $e\in A_s$ and $\E\,T_e\le\frac23-t_s$ for $e\in B_s$.
+\item At each triangle exactly one corner is doubled, and the tour uses exactly the two triangle edges at the vertex of that corner, once each.
+\item If $\varrho$ is doubled, deleting both copies leaves a connected spanning graph.
+\end{enumerate}
+\end{lemma}
+By (ii) the expected price of a square is at most $\frac23c(s)+t_s\bigl(c(A_s)-c(B_s)\bigr)\le\frac23c(s)$. By (iii) every triangle edge has mean $\frac23$, and corners have mean $\frac43$. So the expected price is at most $\frac43\,c\cdot x$.
+
+\begin{proof}
+We use induction on the number of nodes of $J$. For related gluing of tour laws across tight cuts with three edges see Haddadan and Newman~\cite{HaddadanNewmanESA}; here the two sides share a single multiplicity.
+
+\emph{Two-corner cut.} Suppose two corners form a cut of $J$. Its shores are connected and consist of whole bands and triangles. Close each shore by a virtual corner joining its two exposed vertices; this keeps the graph connected and bridgeless. If $\varrho$ lies in a shore, call this the first shore and keep the mark there. If $\varrho$ is one of the two cut corners, mark the virtual corner of the first shore instead. Always mark the virtual corner of the second shore. Couple the two inductive laws by drawing the common multiplicity $k$ of the virtual corners, $k=1$ with probability $\frac23$ and $k=2$ with probability $\frac13$, and then sampling both sides conditionally on $k$. Delete all virtual copies and use each cut corner $k$ times. Degrees and all marginals are preserved. If $k=1$, neither deletion disconnects, since a connected even graph has no bridge. If $k=2$, the second remainder is connected by (iv), so it replaces the virtual connection of the first side. The same argument gives (iv) for a mark inside the first shore. If $\varrho$ is a cut corner and doubled, both virtual corners can be deleted, and the other cut corner joins the two remainders.
+
+\emph{A single band.} If $J$ has only two nodes, joined by a band and two corners, then the two corners and the two ends of the square form a $4$-cycle. Take it once with probability $\frac23$ and twice with probability $\frac13$. Here $t_s=\frac23$, and all properties hold.
+
+From now on $J$ has no two-corner cut and is not a single band. Then $\varrho$ does not join the two ends of one band, since otherwise the other two corners at these ends would form a two-corner cut or be equal.
+
+\emph{1. Matching.} By Edmonds' theorem~\cite{EdmondsPM} draw a perfect matching $P$ of $J$ that contains every edge with probability $\frac13$; odd cuts have at least three edges since $J$ is bridgeless. Every $3$-edge cut meets $P$ in an odd number of edges with mean $1$, hence always in exactly one. Double the corners in $P$ (type D) and take the others once (type S). A band in $P$ is \emph{neutral}, any other band \emph{active}. Each end $h$ of an active band has exactly one D corner; let $\delta(h)$ be the side at whose vertex it is attached. Each triangle has exactly one D corner.
+
+\emph{2. Directions.} Active bands and D corners alternate along disjoint cycles and paths, and the paths end at triangles. Direct each of them by a fair coin and then, if a corner $\varrho$ is marked, direct every active band at $\varrho$ away from $\varrho$. We say that a band directed from $v$ to $h$ has its \emph{tail} at $v$ and its \emph{head} at $h$. A D corner with a head at both ends is a \emph{sink}. Only a reversed band can create one. So there are at most two sinks. If $\varrho$ is of type D, then the bands at $\varrho$ are consecutive on one cycle or path, at most one of them was reversed, $\varrho$ has no head, and there is at most one sink.
+
+\emph{3. Forest and tree.} Contract the cycles of $J-P$. The edges of the resulting graph $Q$ are those of $P$. Fix, as a function of $P$ only, a maximal forest $\Phi$ of neutral bands in $Q$, and contract it to get $W$. Every other neutral band is a loop of $W$. So a nontrivial cut of $W$ is a cut of $J$ that is contained in $P$ and consists of corners. It has more than one edge, since $J$ is bridgeless, more than two, since there is no two-corner cut, and not three, since $P$ meets every $3$-edge cut once. Hence it has at least four. Delete the sinks and, if it is of type D, the corner $\varrho$; these are at most two edges. A partition of $V(W)$ into $k\ge2$ parts is still crossed by at least $\frac12\cdot4k-2=2(k-1)$ edges. By the theorem of Nash-Williams and Tutte~\cite{NashWilliams,Tutte} the rest of $W$ contains two edge-disjoint spanning trees. Let $Y$ be one of them, chosen by a fair coin. Then every D corner is in $Y$ with conditional probability at most $\frac12$.
+
+\emph{4. Routing.} At a neutral band use its two ends once if it is not in $\Phi$, and its two sides once if it is. On an active band from $v$ to $h$ use the end edge at $v$ and the side $\delta(v)$ once. Use the end edge at $h$ once if $\delta(h)=\delta(v)$; otherwise call this head \emph{mismatched}. At a D corner that is not a sink use its mismatched head edge twice if the corner belongs to $Y$, and not at all otherwise. At a sink with one mismatched head omit the head edge; if both heads are mismatched, use one head edge twice, chosen by a fair coin, and omit the other. At a triangle use the two edges at the vertex of the D corner once. No other half-edges are used.
+
+\emph{5. Parity.} The vertices of a neutral band have degree $2$. At a tail and at a head that is not mismatched, the vertex of the D corner has degree $4$ and the other one degree $2$. At a mismatched head whose edge is used $j\in\{0,2\}$ times, both have degree $2+j$. At a triangle the degrees are $4,2,2$.
+
+\emph{6. Connectivity.} Suppose first that all neutral bands use their two ends. Then every cycle of $J-P$ lifts to a closed trail: it passes S corners, crosses the end edges of neutral bands, runs through an active band along the tail edge, the chosen side and, if not mismatched, the head edge, and passes a triangle through the vertex of its D corner. These trails are disjoint, and they miss exactly the D vertices of mismatched heads. Now perform the swaps of $\Phi$ one after another. The two end edges of such a band lie in different components at that moment, because $\Phi$ is a forest. Removing one edge from each of these connected even graphs leaves them connected, and the two sides join them. Afterwards the components correspond to the vertices of $W$. Next insert the corners of $Y$, twice each, together with the doubled head edge at a missed end vertex; this is available because corners of $Y$ are not sinks. Since $Y$ is a spanning tree, the result is connected. Finally insert the remaining D corners with their doubled head edges. Each of them has at least one end that is already attached: a corner that is not a sink has at most one head, and at a sink the rule in step 4 provides an attached end. So all missed vertices are covered. If $\varrho$ is of type D, leave it out in the last step. It is not in $Y$ and has no head, so its two ends are covered already. This proves (iv).
+
+\emph{7. Means.} A triangle edge is omitted exactly if the opposite corner is of type D, which has probability $\frac13$. For a square let $q_s=\Pr[s\in\Phi]\le\frac13$. A given corner at the band is of type D with probability $\frac13$, and then the band is active. The tail of a band is chosen by a fair coin independent of $P$, or, if a mark is present, it is the fixed end at $\varrho$. In both cases the joint probability that the band is active and a given side is chosen is $\frac13$. So each side has mean $\frac13+q_s$. An end edge is used once at a neutral band outside $\Phi$, which has probability $\frac13-q_s$. At an active band its conditional mean is at most $1$: this is clear at a tail and at a head that is not mismatched, a mismatched head at a corner that is not a sink has mean at most $2\cdot\frac12$, and the rule at sinks gives at most $1$. So the mean is at most $\frac13-q_s+\frac23=1-q_s$. Hence (ii) holds with $t_s=\frac13-q_s$.
+\end{proof}
+
+A \emph{square point} is a point whose half-edges form disjoint squares. Boyd and Seb\H{o}~\cite{BoydSebo} proved the bound $\frac{10}7$ for these points and gave examples, the $k$-donuts, whose gap tends to $\frac43$. The first proof of the bound $\frac43$ that we know of is reported by Roberts~\cite{Roberts} in Lean (19 December 2026, \src{SquareFourThirds.lean}); mixtures of triangles and squares followed the same day (\src{MixedFourThirds.lean}). \Cref{lem:trilaw} gives a self-contained proof on paper for both classes.
+
+It is not contained in the theorem of~\cite{JKW}. Take the plane graph $K_4$, replace every edge by a square whose two sides run along the edge without a twist, and at each vertex join successive ends in the cyclic order by corners. In $G_x$ each of the $12$ corners is a pair of parallel edges, and contracting each doubled corner in $G_x$ gives the cuboctahedron. This is the line graph of the cube and hence an atom (\cref{lem:lineatom}). No $4$-edge cut crosses the cut around a doubled corner. Otherwise, by \cref{lem:splitorder}(a), the vertices outside this corner would fall into two parts joined by only two edges, each part sending two edges to a different end of the corner. If no other corner is divided, contracting the corners shows a set of vertices of the cuboctahedron, neither empty nor everything outside one vertex, with four leaving edges, two of which go to that vertex. The cuboctahedron is an atom, so this set is a single vertex, which would have two parallel edges. If a second corner is divided, it uses both of the two edges, and the cuboctahedron would become disconnected after deleting two vertices or have a pair of parallel edges; both are impossible, see the proof of \cref{lem:critical}. So the doubled corners are critical, and for every root the cuboctahedron occurs as a quotient in the hierarchy.
+
+\subsection{Up to two pentagons}\label{sec:pent}
+A pentagon has an odd number of edges, so it cannot be cut into ends and sides. We replace it by a path of three nodes and use a different route for each of the three edges of $P$ at this path.
+
+\paragraph{Truncation, rotation and routes.} Write the edges of a pentagon with vertices $1,\dots,5$ as
+\[L=12,\quad b=23,\quad R=34,\quad y=45,\quad z=51,\]
+and replace it by a path of three nodes $h_L,o,h_R$: the node $h_L$ carries the corners at $1,2$, the node $h_R$ those at $3,4$, and $o$ the corner at $5$. The two edges $h_Lo$ and $oh_R$ are called \emph{arms}. Squares and triangles are treated as before. The resulting graph $J$ is connected, cubic and bridgeless: a bridge arm would separate two consecutive vertices of a pentagon from the rest by two half-edges, a cut of value $1$.
+Let edge letters also denote prices. We may name the vertices of each pentagon so that
+\begin{equation}\label{eq:pentrot}
+L+y\le b+z\qquad\text{and}\qquad R+z\le b+y .
+\end{equation}
+Indeed, list the prices cyclically as $c_0,\dots,c_4$, starting at a candidate for $b$, and put $\Delta_i=(c_{i+1}+c_{i+3})-(c_i+c_{i+2})$ with indices modulo $5$. The $\Delta_i$ sum to $0$. Stepping by two visits all indices, so there is $j$ with $\Delta_j\le0\le\Delta_{j+2}$, and $c_j$ in the role of $b$ gives~\eqref{eq:pentrot}.
+
+A perfect matching $P$ of $J$ contains at each pentagon exactly one of the center corner and the two arms. \Cref{tab:pent} lists the edges used, where an \emph{end edge} is $L$ at $h_L$ and $R$ at $h_R$; an end is \emph{active} if one of its two corners is D.
+
+\begin{table}[ht]
+\centering\small
+\caption{Routes in a pentagon. The case of the right arm is the mirror image ($L\leftrightarrow R$, $y\leftrightarrow z$).}\label{tab:pent}
+\begin{tabular}{@{}l l p{5.3cm} l@{}}
+\toprule
+Edge of $P$ & Edges used once & End edge at an active end & Price bound\\
+\midrule
+center corner & $y,z$ & once if the D corner is at $1$ or $4$, otherwise omitted & $L+R+y+z$\\
+left arm, not in $\Phi$ & $L,y$ & $R$ once if the D corner is at $4$ & $R+(L+y)$\\
+left arm, in $\Phi$ & $b,z$ & $R$ once if the D corner is at $3$ & $R+(b+z)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If the end edge is omitted, exactly the vertex of the D corner is missed. It can be repaired by using the end edge twice. In every row all degrees are even, vertex $5$ is covered, and the S corners are linked in pairs: for the center corner the two S corners are linked; for the left arm outside $\Phi$ the corners at $1,2$ are linked, and the center with the S corner on the right; for the left arm in $\Phi$ the center is linked to $1$, and $2$ to the S corner on the right. So putting an arm into $\Phi$ exchanges the ends of two links, as for a band.
+
+\paragraph{The induction.} When a two-corner cut separates two pentagons, neither side can offer the strong deletion property (iv) of \cref{lem:trilaw} unconditionally. It suffices that in each outcome one of the two sides offers it. A shared fair bit decides which one. We allow marked corners, each with a label in $\{0,1\}$, distinct marks having distinct labels, such that
+\begin{equation}\label{eq:obl}
+\#\text{pentagons}+\#\text{marks}\le2 .
+\end{equation}
+Throughout, $K$ satisfies the subtour inequalities.
+
+\begin{lemma}\label{lem:pentlaw}
+Under~\eqref{eq:obl} there is a law on pairs $(T,B)$ of a tour of $K$ and a fair bit $B$ with the following properties. Conditionally on either value of $B$, each corner is doubled with probability $\frac13$ and otherwise single. Unconditionally, triangles and squares satisfy the bounds of \cref{lem:trilaw}, and the expected price of each pentagon is at most $\frac23$ of its price. If a marked corner is doubled and its label equals $B$, deleting both copies leaves a connected spanning graph.
+\end{lemma}
+The proof is an induction as for \cref{lem:trilaw} and is given in \cref{app:pent}. In an irreducible piece a D corner may now be missed at both ends, since an active end of a pentagon can behave like a head. We call this a collision. At most two D corners have to be kept out of the trees because of collisions and marks, and this is exactly what the argument in step 3 of \cref{lem:trilaw} allows. A collision is repaired at one of its two ends, chosen by a fair coin, and a missed end of a mark according to the bit $B$.
+
+
+\begin{theorem}\label{thm:short}
+Let all positive entries of $x\in\SEP(n)$ be $\frac12$ or $1$, and let the edges of value $\frac12$ form disjoint triangles, squares and at most two pentagons. For every rational $c\ge0$ on the support a connected spanning even multigraph of cost at most $\frac43\,c\cdot x$ is found in deterministic polynomial time. It uses each unit path once or twice and each half-edge at most twice.
+\end{theorem}
+\begin{proof}
+If $x$ is integral, return the unit cycle. Otherwise apply \cref{lem:trilaw} without a mark, or \cref{lem:pentlaw} without marks. The corners cost $\frac43c(M)$ in expectation and the polygons at most $\frac23$ of their price. Expanding each corner along its path preserves parity, connectivity and cost. It remains to list a suitable law explicitly. This takes five steps.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item \emph{Pieces.} Test all pairs of corners for being a cut of $J$ and split along those that are. Both children are smaller, and their node numbers add up to that of $J$, so there are linearly many irreducible pieces. The rotation in~\eqref{eq:pentrot} is found by testing five cases.
+\item \emph{Matchings.} In each piece write $\frac13\ind$ as a convex combination of perfect matchings. This is a linear system whose columns are the perfect matchings. Its dual is separated by a weighted perfect matching computation, so the ellipsoid method finds polynomially many sufficient columns, and a basic solution has rational weights of polynomial length~\cite{GLS}. For each matching compute $\Phi$ and $W$. The two trees depend on the excluded corners and are chosen only after step 3, again by matroid union.
+\item \emph{Orientations.} For each matching walk along the cycles and paths of active bands and D corners, fix a direction system and its reverse, and apply the overrides described in \cref{app:pent}. There is no search over orientations: paths with one risk and at least one band are divided evenly between the two systems.
+\item \emph{Outcomes.} The bounds on the means use only that the choice is fair at each band, corner or collision separately. So one bit for the direction system, one for the tree, one for all ties at sinks and collisions, and the label bit $B$ suffice, that is at most $2^4$ outcomes for each matching. For each orientation the sinks, collisions and marks are known, and the two trees avoiding the excluded corners are computed then.
+\item \emph{Couplings.} At a two-corner cut the two laws are coupled within each of the four cells $(B,k)$, whose masses are $\frac13$ for $k=1$ and $\frac16$ for $k=2$. In a cell list the outcomes of both sides in some order and repeatedly match the smaller of the two current masses, subtracting it from both. This preserves both laws, and the number of outcomes is at most the sum of the two numbers. All masses have the product of the denominators of the pieces as a common denominator, up to a constant factor for each piece. So the support and the encoding length stay polynomial.
+\end{enumerate}
+Finally return a cheapest multigraph in the support of the law.
+\end{proof}
+The bound $\frac43$ for triangles and squares with one pentagon, and for triangles with two pentagons, is due to Roberts~\cite{Roberts} (19 and 26 December 2026). For triangles, at least two squares and exactly two pentagons that library lists it as open in general (file \src{SquarePoints.md}, at the cited commit). With three or more pentagons our argument needs a hypothesis, because more than two corners may have to be excluded from the trees.
+
+\subsection{Star prescriptions fail on odd rings of hexagons}\label{sec:star}
+For a hexagon there is a natural analogue of the truncation: the hexagon becomes a star with three legs. No version of this rule can work, even on rings of hexagons, where the bound $\frac43$ is true by \cref{thm:rings}. In a \emph{star prescription} each hexagon is given an alternate triple of its edges, whose three port pairs become the ends of a star with three legs. A perfect matching of the resulting cubic graph contains, at each hexagon, one leg and one corner at each of the two other ends, and the corners of the matching are doubled. Each other corner is single, and the output must be connected, spanning and even. So exactly two of the six corners at each hexagon are doubled. We allow any law on such matchings, any choice of alternate triples, random or not, and any rule for the polygon edges that may depend on everything else.
+\begin{theorem}\label{thm:starobst}
+Let $k\ge5$ be odd. Arrange $k$ hexagons in a ring such that ports $0,1,2$ of each receive three corners from the preceding hexagon and ports $3,4,5$ send three corners to the next, with any bijections. This point is subtour feasible, and for some nonnegative prices on the support with $c\cdot x=k$ every outcome of every star prescription costs at least $2(k-1)$. The ratio $2-\frac2k$ exceeds $\frac43$ and tends to $2$. For the wiring that joins port $3+j$ to port $j$ of the next hexagon, the support is simple and bipartite, and $2-\frac2k$ is attained by the prescription at these prices.
+\end{theorem}
+\begin{proof}
+\emph{Feasibility.} A cut that splits at least two hexagons has value at least $2$, and a cut that splits none crosses at least two seams, hence at least six corners. If exactly one hexagon is split and no corner crosses, the other hexagons are connected along the rest of the ring and lie on one side with all ports of the split hexagon, a contradiction. So such a cut contains a corner and two half-edges.
+
+\emph{Prices.} In each hexagon price the two edges $23$ and $50$ between the incoming and the outgoing ports at $1$, and everything else at $0$. Then $c\cdot x=k$.
+
+\emph{Lower bound.} Let $d_i$ be the number of doubled corners at the $i$-th seam. Every hexagon has exactly two doubled corners, so $d_{i-1}+d_i=2$ for all $i$ modulo $k$. As $k$ is odd, $d_i=1$ for all $i$. Add the degrees at the three outgoing ports of a hexagon. They are even, the seam contributes $3+1=4$, and the edges $34$ and $45$ are counted twice. So the edges $23$ and $50$ have even total multiplicity. Now contract all edges of price $0$, used or not. The three outgoing ports of a hexagon and the three incoming ports of the next form one class, so there are $k$ classes, arranged in a cycle, and consecutive classes are joined by the two priced edges of one hexagon. A connected tour uses priced edges in at least $k-1$ hexagons, with even total and hence at least two in each.
+
+\emph{Attainment.} For the stated wiring color each corner by its end label modulo $3$. For either alternate triple the three port pairs miss three different colors, and coloring the legs accordingly gives a law with all marginals $\frac13$. In each outcome use no priced edge in one hexagon and both priced edges once in every other. In every outgoing or incoming triple two ports have a single corner and one a doubled one, so the parities can be completed by the free edges, which are then used once if required odd and twice if even. All classes are connected.
+\end{proof}
+
+\begin{remark}\label{rem:star}
+The obstruction concerns the prescription and not the points. A successful rule must sometimes double a number of corners different from two at a hexagon. The parity of $k$ matters, since for even $k$ the values $d_i=0,2,0,2,\dots$ are possible. For $k=3$ the ratio is exactly $\frac43$. The failure is stable: if the price of one of the two priced edges in each hexagon is raised to $1+\varepsilon$, the lower bound still exceeds $\frac43\,c\cdot x$ for all $0\le\varepsilon<1-\frac3k$.
+\end{remark}
+
+\subsection{Rings}\label{sec:rings}
+In this and the next two subsections an \emph{outcome} is a tour, that is, a connected spanning even multigraph on the suppressed support. We look for laws on outcomes in which each corner is used once or twice with mean $\frac43$ and each polygon edge at most twice with mean at most $\frac23$. We call this a \emph{good law}. As above it gives gap at most $\frac43$ for all lengths of the unit paths. Often three equally likely outcomes, called \emph{rows}, suffice. Then each corner has a \emph{color}, the row in which it is doubled, and the three multiplicities of each polygon edge add up to at most $2$. Such three rows are called a \emph{triple}.
+
+A \emph{ring} consists of at least three polygons in cyclic order, such that each corner joins neighboring polygons and at least one corner joins any two neighbors. The set of corners between two neighbors is a \emph{seam}, and its size the \emph{width}. As in the proof above, every ring is subtour feasible.
+
+\begin{theorem}\label{thm:rings}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A ring of polygons of sizes $3,4,5,6$ in which every seam has width at most $3$ has a triple. The order of the ports on each polygon and the bijections at the seams are arbitrary.
+\item Every ring of squares, every ring of pentagons and every ring of hexagons has a good law, for all seam widths, as long as at least one corner joins any two neighbors. The same holds for two polygons of equal size $z\in\{3,4,5,6\}$ with all ports matched across.
+\end{enumerate}
+\end{theorem}
+
+The proof of (a) is an induction along the ring. A row is connected if its parts are connected to each other at every seam, and a seam has at most three corners, so only finitely many situations can occur at a seam. The induction step is a finite statement about one polygon.
+
+\paragraph{States.} Cut the ring at a seam of width $a$. For the part already treated, a \emph{state} is $(\gamma,P_0,P_1,P_2)$, where $\gamma$ gives the color of each of the $a$ corners of the seam and $P_r$ is the partition of these corners induced by the connected components of row $r$. We require that every component of every row meets the seam. To add a polygon with incoming width $a$ and outgoing width $b$, choose for each of its edges three multiplicities with sum at most $2$ and colors for the new corners, such that all degrees are even in each row and every component meets the outgoing seam. The new partitions are determined by the old ones and by the positive edges of the polygon. Since each corner is used in every row, its two ends may be identified for connectivity.
+
+A polygon is \emph{consecutive} if its incoming ports form an interval in the cyclic order; then so do the outgoing ones. A polygon with a side of width $1$ is consecutive. For other polygons we may name the ports so that the arbitrary permutations at the seams are absorbed into the cyclic word of incoming and outgoing labels, except for one permutation where the ring closes.
+
+At a consecutive polygon we may cut the polygon itself at the two edges that separate incoming from outgoing ports, and prescribe the multiplicities of these two edges in the three rows:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Boundary choice & Row 0 & Row 1 & Row 2\\\midrule
+normal $01$ & $1,0$ & $0,1$ & $1,1$\\
+normal $10$ & $0,1$ & $1,0$ & $1,1$\\
+gap & $1,0$ & $1,0$ & $0,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case each of the two edges is used at most twice in total.
+
+\begin{finitelemma}\label{fl:rings}
+Consider pieces that consist of an initial half of a consecutive polygon, a word of $m\ge0$ non-consecutive polygons of sizes at most $6$ with all widths at most $3$, and a final half of a consecutive polygon, with arbitrary permutations. The widths of the two halves at the ends are also in $\{1,2,3\}$. In each of the following cases there are fillings of the piece with the prescribed boundary choices in which each row is connected inside the piece.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Start with the gap and end with some normal choice.
+\item Start with either normal choice and end with some normal choice.
+\item Start with either normal choice and end with the gap.
+\item If $m\ge1$, start with either normal choice and end with normal $01$.
+\end{enumerate}
+Moreover:
+\begin{enumerate}[label=\textup{(\roman*)},resume]
+\item every ring of $m\ge4$ non-consecutive polygons of sizes at most $6$ with all widths at most $3$ can be cut at a seam such that, for every closing permutation, some filling of the open chain is connected in all three rows and closes with equal colors;
+\item every such ring of three polygons, and every pair of polygons of equal size $z\in\{3,4,5,6\}$ with all ports matched across, has a triple.
+\end{enumerate}
+\end{finitelemma}
+\begin{proof}[How the finite check proves this]
+The certificate is a directed graph whose nodes are pairs of parameters (the current width, the length capped at a small number) and a nonempty list of states. For every node and every admissible next polygon there is an arc to a node, and for \emph{each} state in the target list the arc names a state in the source list and explicit multiplicities that realize the transition. If all states of a node are realizable, so are all states of the node reached by any further polygon. By induction every word leads to a node whose listed states are realizable, whatever its length. The verifier checks $11$ initial nodes, $282$ nodes, $4{,}284$ arcs, $18{,}773$ distinct transitions and $296$ closing conditions, each by recomputing parities, components and sums from the definition. In (v) the cut is made at a seam of width $2$ if there is one, with colors $0,2$, and otherwise at a seam of width $3$ with colors $0,1,2$. Part (vi) consists of $17{,}696$ explicit triples.
+
+\emph{Second check.} An independent program computes for every word the full set of realizable states instead of selected ones. It arrives at $1{,}491$ nodes and $24{,}855$ arcs, and all $4{,}223$ closing conditions hold.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:rings}]
+(a) If there are at least two consecutive polygons, cut all of them. Use the gap at one of them. Go around the ring, applying (i) once, then (ii), and finally (iii) at the last piece, which ends at the gap. Each piece is connected inside in each row, rows $0$ and $1$ are connected at every cut, and row $2$ at every cut except one. So all rows are connected. Degrees are even and all sums are at most $2$ by the choice of the boundary values. If there is exactly one consecutive polygon, then $m\ge2$, and (iv) with normal $01$ at both ends closes the ring. If there is none, use (v) or (vi).
+
+(b) In a ring of polygons of size $z$ consecutive widths add up to $z$, so they alternate between $a$ and $z-a$. For squares, pentagons and hexagons all widths are at most $3$ and (a) applies, except for the alternations $1,4$ of pentagons and $1,5$ and $2,4$ of hexagons. In these three cases group the polygons into pairs along the wider seams. For $1,4$ and $1,5$ the ring is a cycle of the two-terminal pieces of \cref{lem:twoterm}. For $2,4$ it is a network as in \cref{thm:pairs}, whose underlying $4$-regular multigraph is a cycle with doubled edges.
+\end{proof}
+
+\subsection{Networks of polygon pairs}\label{sec:networks}
+\begin{theorem}\label{thm:pairs}
+Let $R$ be a connected $4$-regular multigraph, where loops are allowed and count twice. Replace each vertex $v$ by two polygons of the same size $z_v\in\{3,4,5,6\}$, choose two ports on each of them as \emph{terminals}, match the remaining $z_v-2$ ports of the first polygon with those of the second by any bijection, and connect the terminals according to the edges of $R$. If the resulting point is subtour feasible, it has a good law, and hence gap at most $\frac43$ for all lengths of the unit paths.
+\end{theorem}
+A perfect matching of a cubic graph obtained from $R$ decides which terminals are doubled. A finite lemma fills in each pair of polygons, possibly leaving one designated terminal unattached in one row, and an arborescence in $R$ shows that every such terminal is attached from its other side.
+
+\begin{finitelemma}\label{fl:modules}
+Consider a pair of polygons of size $z\in\{3,4,5,6\}$ with two terminals on each polygon and the other ports matched across. Give the four terminals colors $0$ and $1$, each twice, such that each polygon has one terminal of each color; if on neither polygon the two terminals are adjacent, also allow both terminals of one polygon to have color $0$ and those of the other color $1$, or conversely. Designate one of the four terminals. Then there are colors for the inner corners and three rows on the pair with even degrees (the corners at the terminals included), sums at most $2$ on every polygon edge, and the following connectivity, where corners at terminals are ignored. Each row is connected, except that in the row of its own color the designated terminal may lie in a different component. In that row the other three terminals lie in one component and every component contains a terminal.
+\end{finitelemma}
+Up to rotations and reflections of the polygons there are $249$ configurations, and $2{,}408$ explicit triples cover all colorings and designations.
+
+\begin{proof}[Proof of \cref{thm:pairs}]
+\emph{Designated terminals.} Orient an Eulerian circuit of $R$. Every vertex has in-degree two, and $R$ is strongly connected in this orientation, so it has a spanning out-arborescence. At every vertex designate an entering edge that is not in the arborescence, at its head. No edge is designated twice, and deleting all designated edges leaves $R$ connected.
+
+\emph{A cubic graph.} Split each vertex $v$ of $R$ into two nodes joined by a link, each node receiving the two edges at the terminals of one polygon. Edges of $R$ lie on cycles of the $2$-regular graph obtained by deleting the links, so only links can be bridges. An edge is a bridge if and only if it forms a one-edge bond, and the bonds of a contracted graph are the bonds of the original graph that avoid the contracted edges. So whether a link is a bridge does not change if all other links are contracted, and it does not depend on the choices at other vertices. Suppose the link at $v$ is a bridge. Consider one side of this bridge, that is, one node at $v$ and whole other vertices. In the point $x$ take all polygons of these other vertices, the two terminals of $v$ at this node, and the interiors of all unit paths between them, including the path of a loop at this node. No unit edge leaves this set. If the two terminals were adjacent on their polygon, only two edges of value $\frac12$ would leave it, a cut of value $1<2$. So the two terminals are not adjacent, and the same holds on the other side. In this case regroup the four edges at $v$ such that each new node gets one terminal of each polygon. Contract all other links; this does not affect whether the link at $v$ is a bridge. After deletion of this link the two old nodes lie in different components, and each component is a connected graph in which all degrees are even. So in each of them a cycle passes through the old node, and either its two edges there are joined by a path that avoids the node, or they are one loop, which joins the two new nodes directly. In both cases the two new nodes are joined without the new link. After regrouping at all such vertices the graph is cubic, connected and bridgeless, and it has no loop, since a loop at a cubic node forces a bridge.
+
+\emph{Coupling.} By Edmonds' theorem~\cite{EdmondsPM} the cubic graph has a random perfect matching with marginals $\frac13$. Double the corners that correspond to its edges of $R$. At a vertex $v$ either the link is chosen, with probability $\frac13$, and no terminal is doubled, or exactly one terminal at each of the two nodes. Let $\pi_{ij}$ be the unconditional probability that the link is not chosen and that the $i$-th terminal of the first node and the $j$-th of the second are chosen; the four numbers add up to $\frac23$. All rows and columns of this $2\times2$ table sum to $\frac13$, so $\pi_{11}=\pi_{22}$ and $\pi_{12}=\pi_{21}$. Hence the law of the doubled terminals at $v$ is a mixture of two experiments. Each fixes a pairing of the terminals across the two nodes and doubles the first pair, the second pair or nothing, with probability $\frac13$ each. This is the law of the doubled terminals in the three rows of \cref{fl:modules} for a coloring that gives the two pairs the colors $0$ and $1$. If the nodes are the original ones, each pair has one terminal on each polygon. If they were regrouped, both kinds of coloring can occur, and they are allowed because the terminals are not adjacent. Given the matching, sample the experiment and the row at each vertex according to their conditional probabilities, and use the filling with the designated terminal chosen above. Averaged over the matching this gives the unconditional means of \cref{fl:modules} at each vertex, and the multiplicities of the corners agree at both ends.
+
+\emph{Connectivity.} At each vertex the component containing the undesignated terminals is joined to those of the other vertices along the arborescence. Any other component contains the designated terminal, and the corner there leads to an undesignated terminal, since no edge is designated at both ends. So every outcome is connected.
+\end{proof}
+
+\subsection{Series insertion}\label{sec:series}
+\begin{lemma}[Series pairs, computer-assisted]\label{lem:twoterm}
+Consider two polygons of equal size $z\in\{3,4,5,6\}$ with one terminal on each and the other ports matched across by any bijection. There are three rows on this piece with even degrees, sums at most $2$ on every polygon edge, each row connected, and both terminals doubled in the same row. Consequently, if a point has a good law, so does the point obtained by inserting such a piece into any corner. This can be iterated, and a cycle of such pieces also has a good law.
+\end{lemma}
+\begin{proof}
+The first statement is a finite check, with $152$ explicit triples, over the $2!+3!+4!+5!=152$ bijections. For the insertion replace the corner by two corners of the same multiplicity as before. If this multiplicity is $2$, use the row in which both terminals are doubled, otherwise one of the other two rows, chosen by a fair coin. The row has the right marginal law, the piece is connected and replaces the old connection, and all means are preserved. For a cycle of pieces first permute the rows so that both terminals are doubled in row $2$ in every piece, and then let all pieces use the same row.
+\end{proof}
+For pentagons this insertion is due to Roberts~\cite{Roberts}.
+
+\begin{corollary}\label{cor:series}
+Let $x'$ arise from a point $x$ as in \cref{thm:short} by any number of successive insertions of pairs of polygons of equal size $z\in\{3,4,5,6\}$ into unit paths, with any bijections. Then $x'$ has gap at most $\frac43$, and for rational $c\ge0$ a connected spanning even multigraph of cost at most $\frac43\,c\cdot x'$ is found in deterministic polynomial time. The history of the insertions need not be part of the input.
+\end{corollary}
+\begin{proof}
+The law in \cref{thm:short} depends on the prices, because the ends of the squares and the rotation of the pentagons do, and an end edge of a square can have mean above $\frac23$. So it need not be a good law, and we argue with total prices. Run the construction for $x$, where each corner is charged the sum of the prices of the unit paths of $x'$ that replace it outside the inserted polygons and the corners inside the pairs are left out. The expected price of the old polygons and these paths is at most $\frac43$ times their contribution to $c\cdot x'$.
+
+Every corner has multiplicity $2$ with probability exactly $\frac13$. In an inserted piece use the common row if the multiplicity is $2$ and otherwise one of the two other rows, chosen by a coin that is shared by all pieces. So each of the three rows has probability $\frac13$. By \cref{lem:twoterm} the new polygon edges have mean at most $\frac23$ and the corners inside the piece have mean $\frac43$. Each corner inside the piece is doubled in exactly one row. A further piece inserted into such a corner uses a fixed permutation of the three rows of its parent, one that carries the unique row in which this corner is doubled to the common doubling row of the new piece. So its row is determined by the row of the parent, each row has probability $\frac13$ again, and no new coin is used. (Using the shared coin again conditionally at every depth, without such a permutation, could bias the rows.) The coin at most doubles the support of the law. If $x$ has no half-edges, start instead from the unit cycle, used once with probability $\frac23$ and twice with probability $\frac13$.
+
+\emph{Recognition.} Suppose that only $x'$ is given. Suppress the unit paths. Call the points in \cref{thm:short}, including the unit cycle, \emph{base instances}, and call two polygons of equal size $z$ with exactly $z-1$ mutual corners an \emph{available pair}. A polygon belongs to at most one available pair, because $2(z-1)>z$. A \emph{reduction} deletes an available pair, joins its two external corners to one, and records the wiring; it reverses an insertion. Cuts lift: place the deleted pair on the side of an endpoint of the new corner. So reductions preserve subtour feasibility. While the instance is not a base instance, reduce any available pair. Besides base instances there is one other terminal case, a pair of polygons of equal size $z\in\{3,4,5,6\}$ with all $z$ ports matched across and nothing else. Reducing a base instance leaves a base instance.
+
+We claim that this ends in a base instance or in the terminal case, whichever pairs are chosen. Two different available pairs are disjoint. Their reductions commute unless both external corners of one pair lead to the other pair. In that case there are only these four polygons, by connectivity, and either reduction leaves the terminal case. Now use induction on the number of polygons. Let some sequence of reductions, starting with $\sigma$, lead from the instance to a base instance or the terminal case, and let $\varrho$ be the reduction that was chosen. We may assume $\varrho\ne\sigma$ and that the two commute. Then $\varrho$ is available after $\sigma$, so the instance after $\sigma$ is not the terminal case. If it is a base instance, it remains one after $\varrho$; otherwise the induction hypothesis applies to it. In both cases the common result of $\sigma$ and $\varrho$ can be reduced to a base instance or the terminal case, and hence so can the instance after $\varrho$.
+
+A sequence of insertions is thus found in polynomial time. In the terminal case start from the explicit triple in \cref{fl:rings}(vi), one row chosen uniformly. In it, too, every corner is doubled in exactly one row and every polygon edge has mean at most $\frac23$, so the recorded pairs are inserted as above.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main-poly}]
+Part (a) is \cref{thm:short}, part (b) is \cref{cor:series}, parts (c) and (d) are \cref{thm:rings}, and part (e) is \cref{thm:pairs}.
+\end{proof}
+
+\paragraph{Related work on longer half-cycles.} Roberts~\cite{Roberts} reports Lean proofs of $\frac43$ for two polygons of equal size with all ports matched, for expansions of highly connected regular graphs in which every site becomes a pentagon or hexagon, and for expansions of cubic graphs by bundles of paths, and a written proof for rings in which the paths to each neighbor occupy an interval of ports and have equal or reversed orders. He also gives sufficient conditions in terms of contractions of cyclic words that cover some of our rings and networks; we have not determined the exact overlap. In our rings the paths to the two neighbors may interleave and the wiring is arbitrary, and our networks need no connectivity beyond feasibility. We did not find these statements in this generality in the literature or in that library.
+
+General networks of hexagons, or of three or more pentagons with squares, are not covered by our results: an arbitrary matching of polygon ports has no interface of bounded size.

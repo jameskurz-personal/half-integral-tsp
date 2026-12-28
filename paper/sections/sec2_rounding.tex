@@ -1,0 +1,352 @@
+\section{Rounding every half-integral point}\label{sec:round}
+
+This section proves \cref{thm:main-round}. A spanning tree with a parity correction pays for parity after the fact. We proceed in the opposite order: we first draw a random \emph{even} edge set $X$, which has no parity to repair, and then join its components by doubled edges. The connecting edges are cheap if $X$ has few components on every quotient of the graph, and this happens when two edges at a vertex are more likely to disagree in $X$ than independent fair coins would be. \Cref{sec:criterion} says how much disagreement is needed. \Cref{sec:colorings,sec:links} construct a law with a bias towards disagreement. \Cref{sec:rank} bounds the number of components for the uniform law, and \cref{sec:closure} mixes the two laws. \Cref{sec:sampler} shows how to sample the mixture exactly when the state at one vertex is prescribed, which is what the recursion along $4$-edge cuts in \cref{sec:assembly} requires.
+
+\subsection{What the even set must satisfy}\label{sec:criterion}
+An edge set is \emph{even} if it has even degree at every vertex, and its \emph{state} at a vertex $v$ is the set of its edges at $v$. In a $4$-regular graph a state is empty, full, or one of six pairs. Two edges \emph{disagree} in $X$ if exactly one of them belongs to $X$. For a graph with a chosen root we call the edges at the root \emph{ports} and all other edges \emph{inner}.
+
+Fix $z\in(\frac12,\frac47]$ and put
+\begin{equation}\label{eq:params}
+a=\frac z4,\qquad o=\frac12-3a,\qquad\beta=\frac{1-z}4,\qquad\rho=2-z .
+\end{equation}
+The \emph{star law} with parameter $z$ gives probability $a$ to each of the six pairs and $o$ to each of the empty and the full state. Under it every edge is in the state with probability $\frac12$, and any two edges disagree with probability $4a=z$. Note that $\frac12+2\beta=\frac\rho2$.
+
+\begin{lemma}[Rooted cost criterion]\label{lem:rooted}
+Let $H$ be a connected graph with a root $r$ such that $H-r$ is connected, and let $X$ be a random even set. For a partition $P$ of $V(H)\setminus r$ let $m_P$ be the number of inner edges between different parts, and $c_P(X)$ the number of components after contracting the parts, using the inner edges of $X$. If
+\begin{equation}\label{eq:rooted}
+\E[c_P(X)-1]\le\beta\,m_P\qquad\text{for all }P,
+\end{equation}
+then for all inner prices $w\ge0$ a cheapest set $D$ of inner edges that connects $V(H)\setminus r$ together with the inner edges of $X$ has expected price at most $\beta\,w(E(H-r))$. If also every edge is in $X$ with probability $\frac12$, then using $X$ once and $D$ twice costs in expectation at most $\frac\rho2$ times the total inner price.
+\end{lemma}
+\begin{proof}
+For a threshold $t$ let $P(t)$ be the partition into components of the inner edges of price at most $t$. Kruskal's algorithm, started from $X$, buys exactly $c_{P(t)}(X)-1$ edges of price above $t$. So the expected price of $D$ is
+\[\int_0^\infty\E[c_{P(t)}(X)-1]\,dt\ \le\ \beta\int_0^\infty m_{P(t)}\,dt\ \le\ \beta\sum_ew_e,\]
+because an edge between different parts of $P(t)$ has price above $t$. The last claim follows from $\frac12+2\beta=\frac\rho2$.
+\end{proof}
+Call the set of inner edges of $X$ the inner restriction of $X$. The set $D$ is a minimum spanning tree of the graph obtained from $H-r$ by contracting the components of this inner restriction, so it is computed directly. The lemma bounds the expected \emph{total} price of a connector chosen for the given prices; the expected load of a single edge may be larger than $\frac\rho2$.
+
+\subsection{Two-factors whose cycles intersect robustly}\label{sec:colorings}
+The biased law comes from a decomposition of the graph into two $2$-factors. If we walk along a cycle of such a $2$-factor and change the status of the edges at most vertices, neighboring edges disagree often. The two cycles through a vertex must then change at the same time, and this is possible with high probability only if no small set of vertices ties the cycles together.
+
+Let $H$ be an atom. For an even set $Y$ call a vertex \emph{mixed} if it has degree $2$ in $Y$. We call a nonconstant $Y$, that is $\emptyset\ne Y\ne E(H)$, \emph{critical} if it has exactly three mixed vertices.
+
+\begin{lemma}\label{lem:critical}
+A nonconstant even set has at least three mixed vertices. If $Y$ is critical with mixed set $S$, then up to complement either $H-S$ is connected and $Y$ is a triangle on $S$, or $H-S$ has exactly two components, each vertex of $S$ sends two edges to each of them, $S$ is independent, and $Y$ consists of all edges meeting one component. Every separating set of three vertices is of the second form.
+\end{lemma}
+\begin{proof}
+Deleting one or two vertices leaves $H$ connected: a component would have at least two vertices by simplicity, hence at least six edges to the deleted vertices, and two components need $12>8$. All edges meeting $V(H)\setminus S$ in one component of $H-S$ have the same status in $Y$. With $|S|\le2$ this forces $Y$ to be constant, including a possible edge inside $S$. Let $|S|=3$. If $H-S$ is connected, up to complement $Y$ consists of edges inside $S$, and degree $2$ at each vertex of $S$ gives the triangle. If $H-S$ is disconnected, the twelve edge ends at $S$ are exhausted by two components with six edges each, and $S$ is independent. Moving a vertex of $S$ that sends $s$ edges to one component into that component gives a cut of size $6-s+(4-s)=10-2s\ge6$, so $s\le2$, for both components.
+\end{proof}
+
+A \emph{coloring} is a partition of $E(H)$ into a red and a blue $2$-factor. Its \emph{intersection graph} $\Gamma$ has the monochromatic cycles as vertices and, for each $v\in V(H)$, an edge joining the red and the blue cycle through $v$. It is a connected bipartite multigraph with $|V(H)|$ edges. A cut of $\Gamma$ with $j$ edges corresponds to a union of monochromatic cycles that is an even set with $j$ mixed vertices. By \cref{lem:critical}, $\Gamma$ has no cut with one or two edges, and its $3$-edge cuts are the critical sets that \emph{agree} with the coloring, meaning that at each mixed vertex the two edges of $Y$ have the same color.
+
+\begin{theorem}\label{thm:coloring}
+Every atom has a coloring whose intersection graph has no $3$-edge cut, and it can be found in polynomial time.
+\end{theorem}
+A monochromatic cycle of length $m$ is a vertex of degree $m$ in $\Gamma$. So with such a coloring $\Gamma$ has no cut with one, two or three edges, and all monochromatic cycles have length at least $4$; in particular length $3$ does not occur.
+
+We prove a rooted statement by induction. Let $T_0$ be a triangle of $H$ and $v_0\in T_0$. We say that a coloring \emph{respects} $(T_0,v_0)$ if $T_0$ is not monochromatic, its two edges at $v_0$ have the same color, and no critical set that is constant on $E(T_0)$ agrees with the coloring.
+
+\begin{proposition}\label{prop:coloring}
+Every atom has a coloring with which no critical set agrees, and for every triangle $T_0$ and $v_0\in T_0$ a coloring that respects $(T_0,v_0)$.
+\end{proposition}
+
+\Cref{thm:coloring} is the first statement. The proof is an induction in \cref{app:coloring}. An atom with a separating set of three vertices is split into two smaller atoms, each with a new triangle on this set, and the prescribed vertex $v_0$ makes the two colorings fit together. In the remaining atoms the critical sets are triangles and their complements, so one only has to avoid monochromatic triangles. This is done by choosing one pivot vertex in each isolated triangle with the help of a perfect matching, splitting the other vertices of the triangle, and alternating colors along Eulerian circuits.
+
+\subsection{Even sets with prescribed marginals}\label{sec:links}
+Given a coloring as in \cref{thm:coloring}, we prescribe the probability with which every single edge is chosen, and also the probability with which the status changes at every vertex. The marginals along a cycle are themselves random: two edges with different marginals must sometimes disagree, whatever their joint law is, and this gives disagreement even for edges that do not touch.
+
+\begin{lemma}\label{lem:evenpoly}
+Let $K$ be a connected loopless multigraph. The convex hull of its even edge sets is the set of all $y\in[0,1]^{E(K)}$ with
+\begin{equation}\label{eq:evenpoly}
+\sum_{e\in A}(1-y_e)+\sum_{e\in D\setminus A}y_e\ \ge1\qquad\text{for every cut }D\text{ and every }A\subseteq D\text{ with }|A|\text{ odd.}
+\end{equation}
+For a rational point $y$ of this polytope, a convex combination of at most $|E(K)|+1$ even sets with rational weights that equals $y$ in \emph{every} coordinate can be found in time polynomial in the encoding length of $y$.
+\end{lemma}
+\begin{proof}
+Even sets satisfy~\eqref{eq:evenpoly} by parity. Conversely, let prices $c$ be given, let $N$ be the set of edges of negative price and $T$ the set of vertices of odd degree in $N$. The map $Z\mapsto Z\,\triangle\,N$ takes even sets to $T$-joins and changes the price from $c$ to $|c|$ up to the constant $c(N)$. If $y$ satisfies~\eqref{eq:evenpoly}, replace $y_e$ by $1-y_e$ on $N$. By the inequality with $A=D\cap N$ the new vector has value at least $1$ on every cut that separates $T$ oddly, so by the theorem of Edmonds and Johnson~\cite{EdmondsJohnson} it dominates a convex combination of $T$-joins. Hence the minimum price over the polytope is attained at an even set, and it is found by a minimum-weight $T$-join computation.
+
+To separate, first check that $0\le y\le1$. Then orient every edge $e$ arbitrarily and subdivide it, giving the first half capacity $y_e$ and the second half capacity $1-y_e$. Let $T$ be the set of vertices of odd degree in the graph of all second halves. A cut that separates $T$ oddly contains an odd number of second halves. If its capacity is less than $1$, it contains at most one half of every edge, so it corresponds to a violated inequality~\eqref{eq:evenpoly}, where $A$ is the set of edges cut in their second half. Conversely every violated inequality arises in this way. So separation is a minimum odd cut computation, which Padberg and Rao~\cite{PadbergRao} solve in polynomial time. (Minimum odd cuts of $K$ itself with the capacities $y$ would not test the marked inequalities.) With separation and optimization available, the algorithmic form of Carath\'eodory's theorem of Gr\"otschel, Lov\'asz and Schrijver~\cite[Theorem~6.5.11]{GLS} gives the decomposition. Its weights form a basic solution of a system with $0,1$ columns and right side $(1,y)$, so by Cramer's rule and Hadamard's inequality they have polynomial length.
+\end{proof}
+
+\paragraph{The split graph.} Let $H$ be an atom on $h$ vertices with the coloring of \cref{thm:coloring} and intersection graph $\Gamma$. Split each vertex $v$ of $H$ into a red and a blue copy joined by a new edge, the \emph{link} of $v$, and attach the red edges to the red copies and the blue edges to the blue copies. The result $\widetilde H$ is cubic, with $2h$ cycle edges and $h$ links. Contracting all links gives $H$, and contracting all monochromatic cycles gives $\Gamma$. An even set of $H$ lifts to a unique even set of $\widetilde H$, which contains the link of $v$ if and only if the two red edges at $v$ disagree; then the two blue edges disagree as well. Conversely even sets of $\widetilde H$ project to even sets of $H$.
+
+\begin{lemma}\label{lem:prescribe}
+Give every link the marginal $\frac45$. On every monochromatic cycle whose length is not $5$ choose numbers $\chi_i\in\{-1,0,1\}$ for its edges, in cyclic order, with $|\chi_i+\chi_{i+1}|\le1$, and give the $i$-th edge the marginal $\frac12+\frac{\chi_i}5$. On cycles of length $5$ use the marginal $\frac12$. For every simultaneous choice there is a random even set of $\widetilde H$ with these marginals.
+\end{lemma}
+\begin{proof}
+Write $p$ for the vector of marginals. We check~\eqref{eq:evenpoly} for every cut $D$ of $\widetilde H$ and every $A\subseteq D$ of odd size. Each cycle edge contributes at least $\frac3{10}$, and each link $\frac15$ or $\frac45$. A cut contains an even number of edges of every monochromatic cycle.
+\begin{itemize}
+\item \emph{No cycle edge.} Then $D$ is a cut of $\Gamma$. If $|D|$ is odd it is at least $5$, and the sum is at least $5\cdot\frac15$. If $|D|$ is even, $A$ and $D\setminus A$ are nonempty, and the sum is at least $\frac15+\frac45$.
+\item \emph{At least four cycle edges.} The sum is at least $\frac{12}{10}$.
+\item \emph{Two cycle edges and at least two links.} The sum is at least $\frac6{10}+\frac25$.
+\item \emph{Two cycle edges and no link.} This would be a $2$-edge cut of $H$, which does not exist.
+\item \emph{Two cycle edges $e,f$ and the link of $v$.} Take the symmetric difference of $D$ with the three edges at the red copy of $v$. The link cancels, so $\{e,f\}\,\triangle\,\{r_1,r_2\}$ is a cut of $H$, where $r_1,r_2$ are the red edges at $v$. It has $0$, $2$ or $4$ edges. If it is empty, $\{e,f\}$ is the red pair at $v$. Two edges are impossible. A $4$-edge cut of an atom is a star, and since $H$ is simple $r_1$ and $r_2$ meet only in $v$, so the star is $\delta(v)$ and $\{e,f\}$ is the blue pair at $v$. So $e,f$ are consecutive on one cycle, and the four conditions reduce to $\frac45\le p_e+p_f\le\frac65$ and $|p_e-p_f|\le\frac45$. The first says $|\chi_e+\chi_f|\le1$, and the second holds since $|p_e-p_f|\le\frac25$.\qedhere
+\end{itemize}
+\end{proof}
+
+The proof uses no condition that couples words on different cycles, so the words can be chosen independently. The next lemma supplies them.
+\begin{finitelemma}[Cycle words]\label{lem:cyclewords2}
+For every $n\ge4$, $n\ne5$, there is a random word $\chi\in\{-1,0,1\}^n$ with $|\chi_i+\chi_{i+1}|\le1$ cyclically and
+\[
+\E|\chi_i-\chi_j|\ge\tfrac{12}{13}\qquad\text{for all }i,j\text{ whose cyclic distance is at least }2\text{ and different from }3 .
+\]
+\end{finitelemma}
+\begin{proof}
+\emph{Lengths up to $54$.} For each $n$ the certificate lists words with positive rational weights, cleared to integers for the check. For $n=4$ and $6\le n\le20$ they are the entries \src{skip3.mix} of \src{words/cycles.json}, and for $21\le n\le54$ those of \src{words/bridge.json}. The files use the digits $0,1,2$; subtract $1$ from each digit. (Length $5$ is excluded here; \cref{thm:bal} uses the zero word for it.) Choose a word according to the weights and rotate it uniformly. The conditions are checked directly, over all rotations. The minimum $\frac{12}{13}$ is attained for $n=13$, with the words $(-1,0,-1,1,-1,0,1,-1,1,0,1,-1,1)$ and $(-1,0,-1,1,0,-1,1,-1,0,1,-1,0,1)$ of weights $1$ and $2$. This is best possible for $n=13$: with $D_d=\sum_i|\chi_i-\chi_{i+d}|$, enumeration of the $94{,}641$ admissible labeled words gives $\max(D_2+D_5+2D_6)=48$. By averaging, for every random word one of the required expected values is at most $\frac{48}{4\cdot13}=\frac{12}{13}$.
+
+\emph{Lengths $n\ge55$.} Consider a Markov chain on the $24$ states $(i,j,b)$ with $0\le i\le4$, $0\le j<\min(3,5-i)$, $b\in\{0,1\}$, whose output is $0$ if $i=0$ and $(-1)^b$ otherwise. From a state with $i>0$ it moves to $(i-1,j,b')$, where $b'\ne b$ if and only if $i>1$. From $(0,j,b)$ it chooses a pair $(\ell,f)$ and moves to $(\ell,\min(2,4-\ell),b+f\bmod2)$. The probabilities of $(\ell,f)=(1,0),(1,1),(2,0),\dots,(4,1)$, in this order, are the entries of row $j$ of
+\[
+\frac1{10^4}\begin{pmatrix}
+0&0&0&0&856&7962&1182&0\\
+0&0&2448&2124&984&3630&634&180\\
+0&0&0&5354&2668&1235&0&743
+\end{pmatrix}.
+\]
+The rows sum to $1$. Every zero is followed by a run of at most four nonzero outputs with alternating signs, and the adjacency condition holds. Let $\Pi$ be the transition matrix. There is no closed state sequence of length $5$, for instance, but for $55\le n<220$ one computes $\tr(\Pi^n)>0$, and for larger $n$ this holds because all $24$ column minima of $\Pi^{110}$ are positive. Choose a closed state sequence of length $n$ with probability proportional to the product of its transition probabilities and let $\chi$ be its output. With $o_a$ the output of state $a$, summing over the two arcs between the positions gives
+\[
+\E|\chi_i-\chi_{i+d}|=\frac{\sum_{a,a'}|o_a-o_{a'}|\,(\Pi^d)_{aa'}(\Pi^{n-d})_{a'a}}{\tr(\Pi^n)} .
+\]
+For $55\le n<220$ and all required $d$ this is evaluated exactly and exceeds $\frac{12}{13}$. For larger $n$ let $l_{a}$ and $u_{a}$ be the smallest and the largest entry of $\Pi^{110}$ in column $a$. All entries in column $a$ of later powers lie in $[l_a,u_a]$, because multiplication by a stochastic matrix from the left averages rows. For $n\ge220$ and $d\le\frac n2$ the exponent $n-d$ is at least $110$. So the denominator is at most $\sum_au_a$, the second factor in the numerator is at least $l_a$, and the first factor is computed exactly for $d<110$ and bounded by $l_{a'}$ for $d\ge110$. The resulting $108$ inequalities hold.
+\end{proof}
+
+\begin{theorem}[Biased even sets]\label{thm:bal}
+Every atom $H$ has a random even set $L$, invariant in law under complement, in which any two edges at a common vertex disagree with probability exactly $\frac8{13}$ and any two disjoint edges with probability at least $\frac{24}{169}$.
+\end{theorem}
+\begin{proof}
+\emph{Construction.} For every monochromatic cycle draw a word from \cref{lem:cyclewords2}, independently of the others, with the zero word on cycles of length $5$. Given the tuple $w$ of all words, let $\nu_w$ be the convex combination of even sets of $\widetilde H$ that a fixed deterministic version of \cref{lem:evenpoly} returns for the marginals of \cref{lem:prescribe}, and draw $Z$ from $\nu_w$. Then complement $Z$ on each monochromatic cycle with probability $\frac12$, independently for all cycles; this changes no link and keeps the set even. Let $L'$ be the projection to $H$. Finally let $L$ be $L'$ with probability $\frac{10}{13}$, and the set of all red edges or of all blue edges with probability $\frac3{26}$ each.
+
+\emph{Edges with a common end.} In $L'$ two edges of equal color at $v$ disagree if and only if the link of $v$ is chosen, that is with probability $\frac45$, and two edges of different color lie on different cycles and disagree with probability $\frac12$. In $L$ the probabilities are $\frac{10}{13}\cdot\frac45=\frac8{13}$ and $\frac3{13}+\frac{10}{13}\cdot\frac12=\frac8{13}$.
+
+\emph{Disjoint edges on a common cycle.} Two edges of a monochromatic cycle are disjoint in $H$ exactly when they are not consecutive on the cycle, because every vertex lies on one red and one blue cycle. Condition on the words. Two bits with means $p,p'$ differ with probability at least $|p-p'|$, so edges at cyclic distance at least $2$ and different from $3$ disagree with probability at least $\frac15\cdot\frac{12}{13}=\frac{12}{65}$ after averaging over the word. Suppose that three links separate the two edges along one arc of the cycle. All three are chosen with probability at least $1-3\cdot\frac15=\frac25$, and then the two edges disagree by parity. This settles distance $3$, and also length $5$, where two nonconsecutive edges are separated by three links on one side. So the probability in $L$ is at least $\frac{10}{13}\cdot\frac{12}{65}=\frac{24}{169}$.
+
+\emph{Edges on different cycles} disagree in $L'$ with probability $\frac12$, and in $L$ with probability at least $\frac{10}{13}\cdot\frac12=\frac5{13}$.
+\end{proof}
+Nothing is assumed about $\nu_w$ beyond its marginals, and no independence of the links is used.
+
+\subsection{A rank bound for uniform even sets}\label{sec:rank}
+Let $X$ now be a uniformly random even set. On a quotient of the graph the number of components of $X$ is governed by the rank of a random set of edges. We compare this rank with the rank of a random principal compression of a projection matrix, whose moments can be computed because the signs of $X$ are almost independent.
+
+Let $H$ be an atom, $r$ a root, $P$ a partition of $V(H)\setminus r$ with $k+1\ge2$ parts, $t$ of them with at least two vertices, and $m_P=2k+b$. Adding up the cuts of the parts gives $2m_P+4\ge4(k+1)+2t$, so $b\ge t$. The same count for coarser partitions and the theorem of Tutte and Nash-Williams give two edge-disjoint spanning trees of the quotient $(V(H)\setminus r)/P$. Let $F$ be the union of two such trees, so $|F|=2k$. For $S=X\cap F$ let
+\[\ell(X)=\rk(S)+\rk(F\setminus S)-k,\]
+where $\rk$ is the rank in the graphic matroid of the quotient. If the law of $X$ is invariant under complement, then
+\begin{equation}\label{eq:deficit}
+\E[c_P(X)-1]\le k-\E\rk(S)=\tfrac12\bigl(k-\E\,\ell(X)\bigr).
+\end{equation}
+
+\paragraph{Balanced projections.} Let $B_F$ be the reduced incidence matrix of $F$. For a scaling $y\in\R^F$ let $K_F(y)$ be the orthogonal projection onto the row space of $B_F\operatorname{diag}(e^{y_i/2})$. The function $\log\det(B_F\operatorname{diag}(e^{y_i})B_F^T)-\frac12\sum y_i$ is convex, bounded below because $F$ contains two disjoint trees, and has gradient $K_F(y)_{ii}-\frac12$ and bounded second derivatives. Along a minimizing sequence the gradient tends to $0$, so a subsequence of the projections converges to a projection $K_F$ of rank $k$ with diagonal $\frac12$. The matrix $\Theta=I-2K_F$ is a symmetric orthogonal matrix with zero diagonal. Put $\theta_{ij}=\Theta_{ij}^2$, so $\sum_j\theta_{ij}=1$.
+
+Write $K_F=UU^T$ with $U^TU=I_k$, and let $U_S$ consist of the rows of $U$ in $S\subseteq F$. At a finite scaling the rank of the rows in $S$ is the graphic rank of $S$, and minors that vanish along the sequence vanish in the limit, so $\rk(U_S)\le\rk(S)$. The matrices $U_S^TU_S$ and $U_{F\setminus S}^TU_{F\setminus S}=I_k-U_S^TU_S$ have their eigenvalues in $[0,1]$. An eigenvalue of the first one in $(0,1)$ is counted in both ranks, and any other one in exactly one of them. Hence
+\[\rk(S)+\rk(F\setminus S)\ \ge\ \rk(U_S)+\rk(U_{F\setminus S})=k+\Lambda,\]
+where $\Lambda$ is the number of eigenvalues of $U_S^TU_S$ in $(0,1)$. Let $K_S=K_F[S,S]=U_SU_S^T$ and $V=4(K_S-K_S^2)$. Since $K_S$ has the same nonzero eigenvalues as $U_S^TU_S$, the eigenvalues of $V$ lie in $[0,1]$, exactly $\Lambda$ of them are positive, and
+\begin{equation}\label{eq:Lambda}
+\ell(X)\ge\Lambda=\#\{\text{positive eigenvalues of }V\},\qquad\tr V=\sum_{i\in S,\,j\notin S}\theta_{ij}.
+\end{equation}
+Let $D_*$ be the sum of $\theta_{ij}$ over ordered pairs of edges of $F$ that have no common end in $H$. The total over all ordered pairs is $2k$.
+
+\begin{lemma}[First trace]\label{lem:trace}
+If incident edges of $H$ disagree with probability $\zeta$ under $X$ and disjoint edges with probability at least $\frac{1-\eta}2$, then
+\[\E\,\ell(X)\ge\zeta k-\tfrac14(2\zeta-1+\eta)D_* .\]
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:Lambda}, $\ell\ge\tr V$, and each unordered pair contributes $\theta_{ij}$ times its probability of disagreement: $\E\tr V\ge\frac12\bigl[(2k-D_*)\zeta+D_*\frac{1-\eta}2\bigr]$.
+\end{proof}
+
+For the uniform even set all pairs disagree with probability $\frac12$, and this gives only $\E\ell\ge\frac k2$. The next theorem recovers part of the loss.
+
+\begin{theorem}\label{thm:uniform}
+Let $C=\frac{222911}{100000}$. For the uniform random even set, $\E\,\ell(X)\ge\frac k2+\frac C{16}(D_*+2-2t)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Moments of the uniform law.} The product of the signs $(-1)^{\ind[e\in X]}$ over a set of edges has mean $1$ if the set is a cut and $0$ otherwise. So any three bits are independent, and four are independent unless they form a $4$-edge cut, that is, a star $\delta(v)$, in which case their sum is even.
+
+\emph{Fourth moment.} Write $\Theta$ in block form with respect to $S$ and $F\setminus S$, with diagonal block $\Theta_S$ and off-diagonal block $\Theta'$. Then $\Theta'\Theta'^T=V$ and $\Theta_S^2=I-V$. Let $\Sigma$ be the diagonal matrix with entries $1$ on $S$ and $-1$ on $F\setminus S$. Both $\Sigma$ and $\Theta\Sigma\Theta$ are symmetric and orthogonal. Since $\Theta^2=I$, the off-diagonal block of $\Theta\Sigma\Theta$ is $2\Theta_S\Theta'$, and block multiplication gives
+\[\bigl\|[\Sigma,\Theta\Sigma\Theta]\bigr\|_F^2=8\,\|2\Theta_S\Theta'\|_F^2=32\tr(V-V^2)=2\bigl(2k-\tr((\Sigma\Theta)^4)\bigr).\]
+Expand the last trace in the signs of $\Sigma$. As $\Theta$ has zero diagonal, only the closed walks $i,j,i,j$ on two indices and the walks through the four distinct edges of a star survive averaging. This gives $16\,\E\tr(V-V^2)=W^+$, where
+\[W^+=2k-\sum_{i,j}\theta_{ij}^2-\sum_vP_v,\]
+the last sum is over vertices $v$ with $\delta(v)\subseteq F$, and $P_v$ is the sum of $\Theta_{ij}\Theta_{jl}\Theta_{lm}\Theta_{mi}$ over the $24$ orderings of $\delta(v)$.
+
+\emph{A variational bound for the rank.} Let $G_0=\Lambda-\tr V-\tr(V-V^2)=\sum_{\nu>0}(1-\nu)^2$, summed over the positive eigenvalues $\nu$ of $V$. For every real matrix $T$ of the shape of $\Theta'$,
+\begin{equation}\label{eq:var}
+G_0\ge2\langle\Theta_S^2\Theta',T\rangle-\|T\|^2+\|\Theta_ST\|^2 .
+\end{equation}
+In an eigenbasis of $V$ the row of $\Theta'$ with eigenvalue $\nu$ has squared norm $\nu$, and the right side contributes $2(1-\nu)\langle\Theta'_\nu,T_\nu\rangle-\nu\|T_\nu\|^2\le(1-\nu)^2$ if $\nu>0$ and at most $0$ if $\nu=0$.
+
+\emph{Conditioning on two bits.} For $i\ne j$ put
+\[g_{ij}=\Theta_{ij}(1-\theta_{ij})-\sum\Theta_{ia}\Theta_{ab}\Theta_{bj},\]
+summed over ordered pairs $(a,b)$ such that $\{i,a,b,j\}$ is a star contained in $F$; there is at most one such star. We claim
+\begin{equation}\label{eq:cond}
+\E\bigl[(\Theta_S^2\Theta')_{ij}\,\big|\,i\in S,\ j\notin S\bigr]=\tfrac14g_{ij}.
+\end{equation}
+The entry is $\sum_{a,b\in S}\Theta_{ia}\Theta_{ab}\Theta_{bj}$. Terms with $b=i$ contribute $\frac12\Theta_{ij}(1-\theta_{ij})$. The sum of all products with $i,a,b,j$ distinct is $-\Theta_{ij}(1-\theta_{ij})$, by $\Theta^3=\Theta$ and removing the terms $a=j$ and $b=i$. Each such term has $a,b\in S$ with conditional probability $\frac14$, except that in a star exactly one of $a,b$ is in $S$, so the probability is $0$. This proves~\eqref{eq:cond}.
+
+\emph{Recovering the variance.} Apply~\eqref{eq:var} with $T_{aj}=t_{aj}$ deterministic. If $a,j$ share an end $v$, let $x_a=\sum_{i\in\delta(v)\cap F}\theta_{ai}$ and $q_{aj}=\frac14(1-x_a)$; otherwise let $q_{aj}=0$. Given $i\in S$, $j\notin S$, the entry $(\Theta_ST)_{ij}$ is a sum of the terms $\Theta_{ia}t_{aj}\ind[a\in S]$, whose indicators have variance $\frac14$ and are uncorrelated except for at most one pair completing a star. The covariance matrix is therefore a multiple of the identity apart from one $2\times2$ block for this pair. That block is positive semidefinite, so we may discard its whole quadratic form. Dropping also the squared mean, and keeping for incident $a,j$ only the $i$ outside their star,
+\[\E\|\Theta_ST\|^2\ge\tfrac14\sum_{a\ne j}q_{aj}t_{aj}^2 .\]
+With~\eqref{eq:cond}, taking expectations in~\eqref{eq:var} and optimizing $t_{aj}=\frac{g_{aj}}{4(1-q_{aj})}$ gives
+\begin{equation}\label{eq:G0}
+16\,\E G_0\ge\tfrac14\sum_{a\ne j}\frac{g_{aj}^2}{1-q_{aj}}\ \ge\ \tfrac14\sum_{a\ne j}g_{aj}^2\,\bigl(1+\tfrac{24}{25}q_{aj}+\tfrac{36}{25}q_{aj}^2\bigr),
+\end{equation}
+where the last step uses
+\[\frac1{1-q}=1+\tfrac{24}{25}q+\tfrac{36}{25}q^2+\frac{q(6q-1)^2}{25(1-q)} .\]
+Since $\E\tr V=\frac k2$, we have $16(\E\Lambda-\frac k2)\ge W^++16\,\E G_0$.
+
+\emph{Allocation to stars.} We distribute $W^++16\,\E G_0$ to the parts of $P$ that consist of a single vertex. Let
+\[W(x)=x(1-x),\qquad H(x)=W(x)\Bigl[1+(1-2x)\Bigl(\tfrac{885}{1000}+\tfrac{23873}{10000}\,W(x)\Bigr)\Bigr] .\]
+Fix an edge $i\in F$ and let $A,A'$ be the sums of $\theta_{ij}$ over the edges $j$ that share its first, respectively second, end, and $d=1-A-A'$. In $2k-\sum\theta_{ij}^2$ the edge $i$ accounts for the products of neighbors in different groups, at least $1-A^2-A'^2-d^2$. The disjoint pairs in~\eqref{eq:G0} contribute at least $\frac14d(1-d)^2$. These cover $H(A)+H(A')$:
+\begin{equation}\label{eq:row}
+1-A^2-A'^2-d^2+\tfrac14d(1-d)^2-H(A)-H(A')\ge0 .
+\end{equation}
+To see this, put $s=A+A'$ and $\nu=A-A'$, and let $s,d>0$; the boundary cases follow by continuity. The left side times $80000/d$ is a polynomial that is even in $\nu$ and concave as a quadratic function of $\nu^2$, so it is smallest at $\nu=0$ or $\nu=s$. At these two points, after division by $s$ and $8s$ respectively, substitution of $s=\frac y{1+y}$ and multiplication by $(1+y)^3$, it equals
+\[
+40727y^3+42908y^2-12492y+9200\qquad\text{and}\qquad21350y^3+67723y^2-223y+1150 ,
+\]
+and both are positive for $y\ge0$ because the last three terms have negative discriminant. In the same way $10^4\frac{H(x)}{W(x)}(1+y)^3=1150y^3-2723y^2+62723y+18850>0$ for $x=\frac y{1+y}$, so $H\ge0$.
+
+What remains at a single vertex $v$ are the products $\theta_{ij}\theta_{jl}$ with \emph{distinct} $i,j,l\in\delta(v)$, minus $P_v$, the terms of~\eqref{eq:G0} for pairs in $\delta(v)$, and the credits $H$. All of these depend only on the $4\times4$ matrix $\Theta[\delta(v)\cap F]$, padded by zeros. Terms at vertices inside larger parts are discarded; they are nonnegative, because $P_v$ is at most the corresponding sum of products $\theta_{ij}\theta_{jl}$ by the arithmetic-geometric mean inequality.
+
+\emph{Reduction to positive degrees.} Let $\{v\}$ be a part of $P$ and call the edges in $\delta(v)\cap F$ \emph{retained}. Orient them away from $v$, changing the signs of the corresponding rows and columns of $\Theta$ together. This changes no term above. Let $M=-\Theta[\delta(v)\cap F]$, so $M_{ii}=0$. At a finite scaling the off-diagonal entries of the projection on these edges are positive multiples of voltage drops away from $v$, for a unit current that enters at $v$ and leaves at a neighbor. By the maximum principle for the weighted Laplacian the voltage is largest at $v$. So in the limit $M\ge0$ entrywise. Normalize the row of $v$ in the scaled incidence matrix, or the negative sum of the other rows if $v$ is the vertex whose row was deleted. This is a nonnegative unit vector in the row space, supported on the retained edges. Pass to a further subsequence along which it converges to a vector $e\ge0$ of norm one. Then $K_Fe=e$, hence $Me=e$.
+
+The vector $e$ may have zeros. Let $I=\{i:e_i>0\}$ and $w_{ij}=M_{ij}e_ie_j$ for $i,j\in I$. Then $d_i:=\sum_{j\in I}w_{ij}=e_i^2$, so $M_{ij}=w_{ij}/\sqrt{d_id_j}$ on $I$. For $i\notin I$ the equation $0=\sum_jM_{ij}e_j$ gives $M_{ij}=0$ for all $j\in I$. Since $M_{ii}=0$, $|I|\ge2$, and the block of $M$ outside $I$ has size at most two. Setting this block to zero drops only nonnegative terms from the inequality below, once $C\sum_ix_i$ has been moved to its left side: every product of three or four entries that meets both $I$ and its complement contains a zero entry, so no term inside $I$ changes. Finally attach each slot outside $I$ to one fixed slot of $I$ by a weight $\epsilon>0$. All degrees are then positive, and as $\epsilon\to0$ the normalized matrix tends to $M$ on $I$, padded by zeros. So it suffices to prove the inequality for matrices $M_{ij}=w_{ij}/\sqrt{d_id_j}$, where $w_{ij}=w_{ji}\ge0$ are weights on the pairs of a $4$-element set with all degrees $d_i=\sum_jw_{ij}$ positive.
+
+\Cref{fl:star2} below gives for each single-vertex part a surplus of at least $C(2-\sum_ix_i)$, where $x_i=\sum_jM_{ij}^2$. There are $k+1-t$ such parts and the sum of all $x_i$ over them is at most $2k-D_*$. Hence
+\[16\bigl(\E\Lambda-\tfrac k2\bigr)\ge C\bigl(2(k+1-t)-2k+D_*\bigr)=C(D_*+2-2t).\]
+\end{proof}
+
+\begin{finitelemma}[Star inequality]\label{fl:star2}
+Let $w_{ij}=w_{ji}\ge0$ for $1\le i<j\le4$, $w_{ii}=0$, with $d_i=\sum_jw_{ij}>0$ for all $i$. Let $M_{ij}=w_{ij}/\sqrt{d_id_j}$, $x_i=\sum_jM_{ij}^2$, let $L_0$ be the sum over the $24$ orderings $(i,j,k,l)$ of $M_{ij}^2M_{jk}^2-M_{ij}M_{jk}M_{kl}M_{li}$, and
+\[b_{ij}=M_{ij}(1-M_{ij}^2)-M_{kl}(M_{ik}M_{jl}+M_{il}M_{jk}),\qquad\{k,l\}=\{1,2,3,4\}\setminus\{i,j\}.\]
+Then
+\[
+L_0+\sum_iH(x_i)+\frac14\sum_{i\ne j}\Bigl(1+\frac{6(1-x_i)}{25}+\frac{9(1-x_i)^2}{100}\Bigr)b_{ij}^2\ \ge\ \frac{222911}{100000}\Bigl(2-\sum_ix_i\Bigr).
+\]
+\end{finitelemma}
+\begin{proof}[How the finite check proves this]
+Clearing denominators gives a homogeneous polynomial in the six weights with $27{,}810$ integer coefficients. For each of the $720$ orders of the weights, represented by $30$ up to symmetry, substitute partial sums of six nonnegative variables. A cone is accepted if all coefficients become nonnegative after finitely many replacements $\mu\mathbf x^m+\nu\mathbf x^n\ge\tau\mathbf x^q$ with $\mu,\nu,\tau\ge0$, $m+n=2q$ and $4\mu\nu\ge\tau^2$, where $\mu$ and $\nu$ are debited from positive coefficients that are still available; otherwise it is divided by comparing two variables. The first certificate uses $905$ cones, a second one, written independently, $1{,}139$. At equal weights the ratio of the two sides, without the constant, is $\frac{112849}{50625}\approx2.229116$, so the constant is within $10^{-5}$ of the best possible for this function $H$.
+\end{proof}
+
+\begin{remark}[A shorter certificate]\label{rem:short}
+The theorem holds with the smaller constant $C=\frac{11}5$ by a much shorter computation. This is not a formal consequence of the larger constant, because $D_*+2-2t$ can be negative, so it has its own certificate. Use $\frac1{1-q}\ge1+q+q^2$ in~\eqref{eq:G0} and replace $\frac{885}{1000}$, $\frac{23873}{10000}$ in the definition of $H$ by $\frac{49}{50}$, $\frac95$. We repeat the row calculation for this allocation. The left side of~\eqref{eq:row}, divided by $d$, is a polynomial in $\nu^2$ of degree two with leading coefficient $-\frac98$, so it is again smallest at $\nu=0$ or $\nu=s$. At these two points, after division by $s$, substitution of $s=\frac y{1+y}$ and multiplication by $(1+y)^3$, it equals
+\[
+\tfrac1{200}\bigl(107y^3+128y^2-20y+4\bigr)\qquad\text{and}\qquad\tfrac1{100}\bigl(223y^3+628y^2+47y+2\bigr),
+\]
+and both are positive for $y\ge0$. Moreover $\frac{H(x)}{W(x)}(1+y)^3=\frac1{50}(y^3+11y^2+289y+99)>0$ for $x=\frac y{1+y}$. The star inequality, with the coefficients $1+\frac{1-x_i}4+\frac{(1-x_i)^2}{16}$, becomes a polynomial of degree $20$ that is certified with $238$ cones. This is the constant behind the factor $\frac{7374}{5059}$. In the archive the derivation is in \src{star1/REPORT.md}, Section~8.2, which builds on \src{star1-base/REPORT.md}, Section~6; the certificate is \src{star1/star.py}, and a second one is \src{star1-check/a4c\_cone\_cert.py}.
+\end{remark}
+
+\subsection{Mixing the two laws}\label{sec:closure}
+The biased law controls edges at a common vertex, and the uniform law controls disjoint edges. In a suitable mixture the unknown quantity $D_*$ cancels.
+
+\begin{proposition}\label{prop:closure}
+Let $C=\frac{222911}{100000}$, or $C=\frac{11}5$ as in \cref{rem:short}, and let $H$ be an atom with a complement-invariant random even set $L$ in which incident edges disagree with probability $\zeta>\frac12$ and disjoint edges with probability at least $\frac{1-\eta}2$, where $0\le\eta\le1$. Let $X$ be $L$ with probability $\theta$ and uniform otherwise, where
+\[\theta=\frac C{C+4(2\zeta-1+\eta)},\qquad z=\tfrac12+\theta\bigl(\zeta-\tfrac12\bigr),\qquad g=\frac{(1-\theta)C}{16}.\]
+If $z\le\frac47$ and $\beta=\frac{1-z}4\ge g$, then $X$ satisfies~\eqref{eq:rooted} for every root, and every star has the star law with parameter $z$.
+\end{proposition}
+\begin{proof}
+For a pair at a vertex the disagreement probability is $\theta\zeta+(1-\theta)\frac12=z$. The three pairings have equal disagreement probability, so with complement invariance each pair state has probability $\frac z4$ and the empty and full states are equally likely. For~\eqref{eq:rooted} let $P$ have $k+1$ parts, $t$ of them with at least two vertices. For $k=0$ there is nothing to prove. By \cref{lem:trace,thm:uniform} the terms in $D_*$ cancel, since $\frac\theta4(2\zeta-1+\eta)=\frac{(1-\theta)C}{16}$, and $\E\ell\ge zk+2g(1-t)$. By~\eqref{eq:deficit},
+\[\beta m_P-\E[c_P(X)-1]\ge\beta(2k+b)-\tfrac12(1-z)k+g(1-t)=\beta b+g(1-t)\ge g+(\beta-g)b\ge0,\]
+using $b\ge t$.
+\end{proof}
+
+\Cref{tab:constants} lists the three cases that we use. In each of them $z\le\frac47$, $\beta\ge g$, $a\le2o$, $a+o=2\beta$, $\frac o2\le\beta$ and $\frac{1+o}2\le\frac\rho2-\frac18$. The first two rows take $L$ from \cref{thm:bal}, so $\zeta=\frac8{13}$ and $\eta=1-2\cdot\frac{24}{169}=\frac{121}{169}$. The third row belongs to bipartite atoms and is explained in \cref{sec:bipleaves}.
+
+\begin{table}[ht]
+\centering\small\renewcommand{\arraystretch}{1.35}
+\caption{The parameters of \cref{prop:closure}, all exact.}\label{tab:constants}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & $C$ & $\theta$ & $z$ & $a$ & $o$ & $\beta$ & $\rho$\\\midrule
+general & $\frac{222911}{100000}$ & $\frac{37671959}{101671959}$ & $\frac{18394248}{33890653}$ & $\frac{4598562}{33890653}$ & $\frac{6299281}{67781306}$ & $\frac{15496405}{135562612}$ & $\mathbf{\frac{49387058}{33890653}}$\\
+general, short & $\frac{11}5$ & $\frac{1859}{5059}$ & $\frac{2744}{5059}$ & $\frac{686}{5059}$ & $\frac{943}{10118}$ & $\frac{2315}{20236}$ & $\mathbf{\frac{7374}{5059}}$\\
+bipartite & $\frac{222911}{100000}$ & $\frac{222911}{622911}$ & $\frac{1045822}{1868733}$ & $\frac{522911}{3737466}$ & $\frac{50000}{622911}$ & $\frac{822911}{7474932}$ & $\mathbf{\frac{2691644}{1868733}}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact sampling with a prescribed state}\label{sec:sampler}
+The recursion along $4$-edge cuts needs the law of $X$ conditioned on its state at one vertex. The biased law involves exponentially many tuples of words, so one cannot list the terms of its mixture. This does no harm, because the state at a vertex turns out to be independent of the words.
+
+\begin{proposition}[Conditional sampler]\label{prop:sampler}
+Let $H$ be an atom, let $X$ be the mixture of \cref{prop:closure} with $L$ from \cref{thm:bal}, realized as in its proof, let $v$ be a vertex, and let $s$ be a state at $v$. Then $X$, conditioned on having state $s$ at $v$, can be sampled exactly in expected polynomial time.
+\end{proposition}
+\begin{proof}
+Let $S$ be the state of $X$ at $v$, let $r_1,r_2$ be the red and $b_1,b_2$ the blue edges at $v$. For a state $s$ let $d(s)\in\{0,1\}$ be $1$ if exactly one of $r_1,r_2$ belongs to $s$; since $s$ is even, the same then holds for $b_1,b_2$. The law of $X$ is a mixture of three rows: a uniform even set (row U), one of the two color classes (row C), and the set $L'$ (row Y).
+
+\emph{1. In row Y the state is independent of the words.} Fix the words $w$ and a set $Z$ in the support of $\nu_w$, and let $\ell_v(Z)$ indicate whether $Z$ contains the link of $v$. The two monochromatic cycles through $v$ are different, because they have different colors. Their two flips act freely and transitively on the four states with $d(s)=\ell_v(Z)$. Hence
+\begin{equation}\label{eq:rootlaw}
+\Pr[S=s\mid w,Z,\mathrm Y]=\tfrac14\,\ind[\ell_v(Z)=d(s)] .
+\end{equation}
+The link has marginal $\frac45$ for \emph{every} tuple $w$. Put $p_1=\frac45$ and $p_0=\frac15$. Averaging over $Z$ gives $\Pr[S=s\mid w,\mathrm Y]=\frac14p_{d(s)}$, which does not depend on $w$. So given row Y the words and the state are independent. (The set $Z$ and the state are not.)
+
+\emph{2. The row.} Choose the row with probability proportional to its prior times the likelihood of $s$:
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Row & Prior & Likelihood of $s$\\\midrule
+U & $1-\theta$ & $\frac18$\\[1pt]
+C & $\frac{3\theta}{13}$ & $\frac12$ if $s$ is $\{r_1,r_2\}$ or $\{b_1,b_2\}$, otherwise $0$\\[1pt]
+Y & $\frac{10\theta}{13}$ & $\frac14p_{d(s)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For row U note that $H-v$ is connected, so every even subset of $\delta(v)$ extends to an even set, and all eight states have the same number of extensions. The unnormalized posterior weights add up to $a$ for a pair and to $o$ for the empty and the full state, which are positive.
+
+\emph{3. Rows U and C.} In row U prescribe the four bits at $v$ and sample a uniform solution of the linear system over $\mathbb F_2$. In row C the state determines the color.
+
+\emph{4. The words in row Y.} By step 1 draw them from their \emph{unconditional} law. For length at most $54$ use the finite tables and a uniform rotation. For length $m\ge55$ work with the integer matrix $\widehat\Pi=10^4\,\Pi$. Compute $\widehat\Pi^0,\dots,\widehat\Pi^m$, whose entries have $O(m)$ bits. Choose the initial state $i_0$ with weights $(\widehat\Pi^m)_{ii}$, whose sum $\tr(\widehat\Pi^m)$ is positive. With $k$ transitions left at state $i$, move to $j$ with weight $\widehat\Pi_{ij}(\widehat\Pi^{k-1})_{ji_0}$; these weights sum to $(\widehat\Pi^k)_{ii_0}$. The product telescopes, so every closed state sequence $i_0,i_1,\dots,i_m=i_0$ is obtained with probability $\prod_t\widehat\Pi_{i_ti_{t+1}}/\tr(\widehat\Pi^m)$, as required in \cref{lem:cyclewords2}.
+
+\emph{5. The even set in row Y.} Let $h=|V(H)|$. Compute the list $\nu_w$ of at most $3h+1$ even sets by \cref{lem:evenpoly}, applied to all $3h$ coordinates of $\widetilde H$, links included. Keep the members of the list with $\ell_v(Z)=d(s)$; their total weight is $p_{d(s)}>0$. Draw $Z$ from them with renormalized weights. The state $s$ now determines the flips of the two cycles through $v$. Flip every other cycle with probability $\frac12$.
+
+This is the conditional law: if there are $q$ monochromatic cycles and $f$ is a vector of flips compatible with $s$, then by~\eqref{eq:rootlaw}
+\[
+\Pr[w,Z,f\mid S=s,\mathrm Y]=\frac{\Pr[w]\,\nu_w(Z)\,2^{-q}}{p_{d(s)}/4}=\Pr[w]\cdot\frac{\nu_w(Z)}{p_{d(s)}}\cdot2^{-(q-2)} .
+\]
+All weights are rationals with polynomially many bits. To choose among integer weights with sum $D$ draw $\lceil\log_2D\rceil$ fair bits until they encode a number below $D$; every attempt succeeds with probability at least $\frac12$.
+\end{proof}
+The proposition samples one realization of the law, the one fixed by the deterministic choices of the coloring and of $\nu_w$. The same choices must be used for all states $s$. In step 5 a decomposition of the $2h$ marginals of the edges of $H$ alone would not suffice, since it would leave the probabilities of the links open.
+
+\subsection{Assembling the pieces}\label{sec:assembly}
+Call a set $S$ with $|\delta(S)|=4$ \emph{tight}. Splitting a graph along a $4$-edge cut $\delta(S)$ means contracting $S$ in one copy and the other shore in a second copy.
+
+\begin{lemma}[Crossing cuts and the order of splits]\label{lem:splitorder}
+Let $G$ be a loopless $4$-regular $4$-edge-connected multigraph on at least three vertices.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\delta(S)$ and $\delta(T)$ are crossing $4$-edge cuts, then contracting each of the four regions $S\cap T$, $S\setminus T$, $V(G)\setminus(S\cup T)$, $T\setminus S$ gives a doubled $4$-cycle, in this cyclic order.
+\item Split $G$ along nontrivial $4$-edge cuts as long as there are any. The atoms obtained, up to isomorphism and counted with multiplicity, do not depend on the choice and the order of the cuts.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $A,B,C,D$ be the regions in the given order, and let $e(\cdot,\cdot)$ count the edges between two of them. Every region has at least four leaving edges. Counting edges gives $|\delta(A)|+|\delta(C)|+2e(B,D)=|\delta(S)|+|\delta(T)|=8$ and likewise $|\delta(B)|+|\delta(D)|+2e(A,C)=8$. So every region has exactly four leaving edges and $e(A,C)=e(B,D)=0$. Now $e(A,B)+e(A,D)=4=e(A,B)+e(B,C)$ and $e(A,D)+e(B,C)=|\delta(S)|=4$ give $e(A,D)=e(B,C)=2$, and then $e(A,B)=e(C,D)=2$.
+
+(b) We use induction on $|V(G)|$ and compare two different first cuts $\delta(S)$ and $\delta(T)$. By induction the two parts of the first split may be split further in any order. If the cuts do not cross, we may assume $T\subset S$ after taking complements. After either first cut use the other one next; both orders give the same three graphs. If the cuts cross, continue after either first cut by splitting off every region with at least two vertices. By (a) both orders give the same graphs, namely one for each of these regions, with its complement contracted, and two doubled triangles.
+\end{proof}
+So the hypothesis of \cref{thm:main-round}(b) does not depend on the decomposition. Splitting along the cuts of the minimum-cut hierarchy leaves doubled cycles and atoms (\cref{sec:interface}), and a doubled cycle splits further into doubled triangles. Hence the atoms of the hierarchy are the atoms of \cref{lem:splitorder} for every root.
+
+\begin{proof}[Proof of \cref{thm:main-round}\textup{(a)}]
+Let $N\ge3$ be the number of vertices of $G=G_x$, let $\rho$ be the constant in the first row of \cref{tab:constants}, and use the corresponding values of $a$, $o$, $\beta$. Give each copy of $uv$ in $G$ the price $c_{uv}$; the sum of all copy prices is $2\,c\cdot x$. Edges of contracted graphs keep their prices.
+
+\emph{Atoms.} By \cref{thm:bal,prop:closure} every atom on at least six vertices has an even set $X$ with the star law of parameter $z$ at every vertex that satisfies~\eqref{eq:rooted} for every root. \Cref{prop:sampler} samples it given the state at the root, and \cref{lem:rooted}, applied with the given prices, connects it.
+
+\emph{Two small pieces.} For $K_5$ take the empty and the full set with probability $o$ each, and otherwise a uniformly random Hamilton cycle. Every pair at a vertex then has probability $\frac{1-2o}6=a$. Without the root the set is connected unless it is empty; in that case double a uniform spanning tree of the inner $K_4$. Each inner edge is bought with probability $\frac o2\le\beta$. For the doubled triangle with root $r$ and children $v_1,v_2$ proceed according to the state at $r$. If it is a pair with one edge to each child, use one of the two inner copies, chosen by a fair coin. If it is a pair at one child, is empty, or is full, use both inner copies once with probability $\frac12$, $\frac a{2o}$, $1-\frac a{2o}$ respectively, and otherwise double one inner copy chosen by a fair coin. This is possible since $a\le2o$. Each child has the star law: each of the four pairs with one inner edge has probability $a$; the pair of the two ports has probability $\frac a2+\frac a2=a$, from the pair state at this child and the full state, and so has the pair of the two inner copies, from the pair state at the other child and the empty state. Every inner copy is used once with probability $2a+a+o=\frac12$, and a purchase occurs with probability $a+o=2\beta$. In both cases conditional sampling uses a fixed finite table.
+
+\emph{Recursion.} If $G$ has a nontrivial $4$-edge cut, let $S$ be the shore without the root. Contract $S$ in one copy of $G$ and $V(G)\setminus S$ in another. Both graphs are $4$-regular and $4$-edge-connected, and the second has the contracted outside as its root. Such cuts are found by minimum cut computations. Repeating this we obtain at most $N-2$ pieces without nontrivial $4$-edge cuts; each is an atom or a doubled triangle, since a piece on two vertices cannot arise from a nontrivial cut of a graph on at least three vertices. By \cref{lem:splitorder} the atoms among them do not depend on the cuts found. Fix all pieces and all deterministic choices first. Then draw the state at the top root from its star law. Sample the pieces from the top down, each conditioned on the state at its root, which has been drawn for the top piece and has been determined by the piece above for every other one. The top piece then has its unconditional law. If the piece above has its unconditional law, the state it hands down has the star law, so averaged over this state the lower piece has its unconditional law. By induction this holds for all pieces. We claim no independence between pieces.
+
+Parities agree along each cut, inner connectors use no ports, and replacing a contracted vertex by a connected shore preserves connectivity. So on expansion every nonroot vertex has even degree, and deleting the top root leaves a connected spanning graph on the remaining vertices. Let $I_i$ be the set of original copies that are inner edges of the $i$-th piece, where they are charged. The sets $I_i$ partition the copies outside the star of the top root $r$. Each piece has its unconditional law after averaging over the incoming state. By \cref{lem:rooted} and the two small-piece calculations, its expected total charge is at most $\frac\rho2\,c(I_i)$. Summing over all pieces gives at most $\frac\rho2\,c(E(G)\setminus\delta(r))$.
+
+\emph{The top root.} Use the edges of $X$ at the top root once, and if this state is empty, double one of the four edges, chosen uniformly. The expected load of each is $\frac{1+o}2\le\frac\rho2-\frac18$. Now the multigraph is connected, spanning and even. Together with the bound for the other copies its expected cost is at most $\frac\rho2\cdot2\,c\cdot x=\rho\,c\cdot x$. Shortcutting an Eulerian circuit gives a tour of no larger cost. All choices are exact, and all computations take expected polynomial time. This proves the first statement.
+
+\emph{Worst-case time.} Choose the top root as a vertex with maximum total price of its four copies. The incident prices sum to $4\,c\cdot x$ over all vertices, so the root carries at least $\frac4N\,c\cdot x$, and the bound above has a slack of at least $\frac18\cdot\frac4N\,c\cdot x=\frac{c\cdot x}{2N}$. Let $M$ be a polynomial upper bound for the number of random choices, not counting repeated attempts. Stop each choice after $\lceil\log_2(8NM)\rceil+1$ attempts. If some choice fails, return a shortcut of an Eulerian circuit of $G$, which costs at most $2\,c\cdot x$. Couple this with the exact algorithm up to the first failure. The failure probability is at most $M\cdot\frac1{16NM}=\frac1{16N}$, so the expected cost grows by at most $\frac{c\cdot x}{8N}$, which is at most the slack, also when $c\cdot x=0$. The capped algorithm runs in polynomial time in the worst case. Its output need not have exactly the same law.
+\end{proof}
+
+The second row of \cref{tab:constants} gives the factor $\frac{7374}{5059}<1.457601$ in the same way. It rests on the shorter certificate of \cref{rem:short}.
+
+\subsection{Bipartite atoms}\label{sec:bipleaves}
+\begin{proof}[Proof of \cref{thm:main-round}\textup{(b)}]
+Let $H$ be a bipartite atom. Draw a uniformly random even set $E_1$ and let $E_2$ be its complement. In each nonempty component of $E_1$ and of $E_2$ color the edges alternately red and blue along an Eulerian circuit, with an independent fair starting color. All closed walks have even length, so this is well defined, and each visit to a vertex uses one red and one blue edge. So every vertex has two red and two blue edges. Every monochromatic cycle is even. Hence, in the notation of \cref{sec:links}, there is an even set of $\widetilde H$ that contains \emph{all} links: change the status at every vertex of every cycle. Choose the phases of the cycles by independent fair coins and call this row A. Let $L$ be row A with probability $\frac23$ and all red or all blue edges with probability $\frac16$ each. For every coloring two edges at a vertex disagree with probability $\frac23$: edges of equal color disagree always in row A and never in the other row, and edges of different color with probability $\frac12$ and $1$ respectively.
+
+Two edges of different color disagree with probability at least $\frac13+\frac23\cdot\frac12=\frac23$, whether or not they share a vertex. Two distinct edges lie in different sets $E_1,E_2$ with probability $\frac12$, because $H$ has no $2$-edge cut, and then their colors are independent. So any two edges have different colors with probability at least $\frac14$, and disagree with probability at least $\frac14\cdot\frac23=\frac16$. Thus $\zeta=\frac23$ and $\eta=\frac23$ in \cref{prop:closure}, which gives the third row of \cref{tab:constants}.
+
+For sampling, draw the coloring first, unconditionally. Every coloring gives the same star law, so the state at the root is independent of it. Then choose the row by its posterior: the prior weights are $1-\theta$, $\frac\theta3$, $\frac{2\theta}3$ for a uniform even set, a color class and row A, and the likelihoods are $\frac18$, $\frac12$ on the two monochromatic pairs, and $\frac14$ on the four other pairs. In row A the state fixes the phases of the two cycles at the root. No words are needed. The pieces $K_5$ and doubled triangle, the recursion, the top root and the cap on the running time are treated as in part (a) with the new parameters.
+\end{proof}
+
+\begin{remark}[Nearby constants]\label{rem:constants}
+With the trivial bound $\eta=1$ for disjoint edges and $C=\frac{11}5$ the argument already gives $\frac{678}{463}<1.464363$. This needs neither words nor the split graph: apply \cref{lem:evenpoly} directly to the constant vector $\frac45$ on $\Gamma$, and change the status along the monochromatic cycles at the selected links, with independent fair initial phases. In the other direction, a sharper star certificate, a polynomial of degree $24$, allows $C=\frac{8917}{4000}$ and lowers the general factor to $\frac{5926578}{4066973}<1.457246$. The gain is below $2\cdot10^{-6}$, and we do not use it (files \src{multifac/UNIVERSAL.md}, \src{multifac/strong.py}, \src{multifac/row.py}, with the log \src{multifac/star.log}). \Cref{prop:g5} shows that mixing over several admissible colorings (those whose intersection graph has no $3$-edge cut) cannot raise the uniform guarantee $\frac{24}{169}$ of the three-value score $\bigl(\frac8{13},\frac5{13},\frac{24}{169}\bigr)$ defined there.
+\end{remark}
