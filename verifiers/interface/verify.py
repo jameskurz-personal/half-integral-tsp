@@ -95,10 +95,10 @@ def box(E,I,r,t,L):
     return max(check(E,I,r,t,l,x) for x,l in L)
 def main(sh):
     fix={(g,r,t):(a,L) for g,r,t,a,L in map(json.loads,gzip.open('cert/fix%d.gz'%sh))}
-    todo={(d['g6'],r) for i,d in enumerate(map(json.loads,open('data/all.jsonl'))) if i%10==sh for r in d['roots']}
+    unprocessed={(d['g6'],r) for i,d in enumerate(map(json.loads,open('data/all.jsonl'))) if i%10==sh for r in d['roots']}
     C=collections.Counter()
     for g,r,P,L in map(json.loads,gzip.open('cert/base%d.gz'%sh)):
-        todo.remove((g,r));E=graph(g);I=incidence(E);n=len(I);allp=None
+        unprocessed.remove((g,r));E=graph(g);I=incidence(E);n=len(I);allp=None
         assert len(P)==(8 if n<12 else 0) and len(L)==4
         def prove(t,a):
             nonlocal allp
@@ -116,7 +116,7 @@ def main(sh):
                 assert z
             elif n==12:C[n,t,'yes']+=1
             mx=box(E,I,r,t,z);C[n,t,'box'+str(len(z))+'d'+str(mx)]+=1
-    assert not todo and not fix
+    assert not unprocessed and not fix
     assert sum(value for (n,t,key),value in C.items() if key.startswith("box")) > 0
     print(json.dumps([[*k,v] for k,v in sorted(C.items())]))
 if __name__=='__main__':main(int(sys.argv[1]))

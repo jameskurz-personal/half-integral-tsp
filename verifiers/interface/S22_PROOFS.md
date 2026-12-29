@@ -47,9 +47,9 @@ Give the top cut V∖{r} the law U. Unused edges at r get multiplicity 0. Work d
 - *Degree cut of type (i).* Set j_c = e(c) for children that are cycle cuts and choose j_c arbitrarily otherwise. Apply (T). Children satisfy the invariant.
 - *Universal cut.* R′ is balanced, so an interior kernel exists and fills in everything below. The recursion stops here.
 
-Each step is a kernel depending only on the pattern at the cut, so only that marginal matters and the steps compose. Doubled boundary edges are already paid for one level up. Inside every cut the restriction is connected, by induction from the leaves. Finally r has two single edges under U. All degrees are even. ∎
+Each step is a kernel determined solely by the pattern at the cut, so only that marginal matters and the steps compose. Doubled boundary edges are already paid for one level up. Inside every cut the restriction is connected, by induction from the leaves. Finally r has two single edges under U. All degrees are even. ∎
 
-**Where JKW §4's wording matters.** Their sentence asks that a law in the region on the parent induces laws *on the children* in the region, with loads ≤ 2/3. P18-OPUS §4.2/§6 quoted this as "loads ≤ 2/3 on every non-root edge" only. That is not sufficient: by Lemma 3a below, a cycle-cut child c whose law has m_{e(c)} + s > 1/3 cannot be completed at loads ≤ 2/3. The load-only version suffices exactly where the children are universal.
+**Where JKW §4's wording matters.** Their sentence asks that a law in the region on the parent induces laws *on the children* in the region, with loads ≤ 2/3. An earlier draft quoted this as "loads ≤ 2/3 on every non-root edge" only. That is not sufficient: by Lemma 3a below, a cycle-cut child c whose law has m_{e(c)} + s > 1/3 cannot be completed at loads ≤ 2/3. The load-only version suffices exactly where the children are universal.
 
 ## 3. The corner v₁ is impossible, so R′ is the right region
 

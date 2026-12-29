@@ -1,6 +1,6 @@
 # From the paper to this repository
 
-The paper gives SHA-256 prefixes for files in the research archive. The table maps those names to the public replay bundle. Full repository digests are in [SHA256SUMS](../SHA256SUMS). A different prefix identifies a port or a narrower input file. The [chain stream manifest](chains/STREAMS.sha256) covers the 72 external witnesses.
+The table maps the Version 1 research archive to the corresponding files in this release. Table 4 in Version 2 uses the release digests. Full repository digests are in [SHA256SUMS](../SHA256SUMS). Digests can differ after porting, reformatting JSON or recompressing data. The [chain stream manifest](chains/STREAMS.sha256) covers the 72 external witnesses.
 
 | Archive name | Repository file | Archive SHA-256 | Repository SHA-256 |
 |---|---|---|---|
@@ -10,7 +10,7 @@ The paper gives SHA-256 prefixes for files in the research archive. The table ma
 | `words/bridge.json` | [rounding/bridge.json](rounding/bridge.json) | `95e042f5f53e` | `95e042f5f53e` |
 | `words/verify.py` | [rounding/verify.py](rounding/verify.py) | `49c15a1af224` | `49c15a1af224` |
 | `words/tail.py` | [rounding/tail.py](rounding/tail.py) | `31cf5efd3b62` | `31cf5efd3b62` |
-| `check27/exact.py` | [rounding/exact.py](rounding/exact.py) | `4c3966ea0962` | `8d8a5e4ea89d` |
+| `check27/exact.py` | [rounding/exact.py](rounding/exact.py) | `4c3966ea0962` | `f676d818e67e` |
 | `k5/k5_laws.json` | [interface/k5_laws.json](interface/k5_laws.json) | `a3557fbca496` | `a3557fbca496` |
 | `k5/check_k5.py` | [interface/check_k5.py](interface/check_k5.py) | `bd454ff7b497` | `bd454ff7b497` |
 | `census/check_certificates.cpp` | [census/check_certificates.cpp](census/check_certificates.cpp) | `28c7cfda3fc1` | `c2b93547daaf` |
@@ -39,8 +39,8 @@ The paper gives SHA-256 prefixes for files in the research archive. The table ma
 | `polygons/verify_modules.py` | [polygons/verify_modules.py](polygons/verify_modules.py) | `a0858f2106a0` | `a0858f2106a0` |
 | `check25/b2_modules.py` | [polygons/b2_modules.py](polygons/b2_modules.py) | `3208bea039f7` | `3208bea039f7` |
 | `polygons/two.json` | [polygons/two.json](polygons/two.json) | `16a73364cb6c` | `16a73364cb6c` |
-| `check27/exact.py` | [rounding/exact.py](rounding/exact.py) | `4c3966ea0962` | `8d8a5e4ea89d` |
-| `interface/verify.py` | [interface/verify.py](interface/verify.py) | `dd6351e3fca8` | `d9c9f6a68330` |
+| `check27/exact.py` | [rounding/exact.py](rounding/exact.py) | `4c3966ea0962` | `f676d818e67e` |
+| `interface/verify.py` | [interface/verify.py](interface/verify.py) | `dd6351e3fca8` | `8f7d5bbf6b75` |
 | `check26/b1_census.py` | [interface/b1_census.py](interface/b1_census.py) | `b56b127472d6` | `298299f9b7a5` |
 | `interface-k5/k5_simple_farkas.py` | [interface/k5_simple_farkas.py](interface/k5_simple_farkas.py) | `177a7e1e88b8` | `e628c0cebeeb` |
 | `cell120-data/cert_C2_S.json` | [obstructions/cell120/cert_C2_S.json](obstructions/cell120/cert_C2_S.json) | `d0c57c3b0f9c` | `d0c57c3b0f9c` |
@@ -56,20 +56,20 @@ The paper gives SHA-256 prefixes for files in the research archive. The table ma
 | `multifac/star.log` | [rounding/star3/star.log](rounding/star3/star.log) | `2012b6aa4865` | `2012b6aa4865` |
 | `multifac/UNIVERSAL.md` | [rounding/star3/UNIVERSAL.md](rounding/star3/UNIVERSAL.md) | `31feb9bbe8dc` | `b1b0ac5f6b88` |
 | `words/game_g5.json` | [rounding/game_g5.json](rounding/game_g5.json) | `37a7149bfc69` | `37a7149bfc69` |
-| `words/games.py` | [rounding/games.py](rounding/games.py) | `d9b2e6a8d282` | `bf89ebf3e886` |
+| `words/games.py` | [rounding/games.py](rounding/games.py) | `d9b2e6a8d282` | `4bab31bc1f52` |
 | `words/atoms.in` | [rounding/atoms.in](rounding/atoms.in) | `1c8cec64dcf2` | `9d037770c7dd` |
 | `words/GAMES.md` | [rounding/GAMES.md](rounding/GAMES.md) | `6c50549876a2` | `8cc8fbf962c5` |
 | `nodes/quot12.txt` | [chains/quot12.txt](chains/quot12.txt) | `b13eb63d2108` | `b13eb63d2108` |
 | `polygons/short.py` | [polygons/short.py](polygons/short.py) | `ac952de1845a` | `f00e5e4296ba` |
-| `interface/data/all.jsonl` | [interface/data/all.jsonl](interface/data/all.jsonl) | `1b5772b71a9b` | `1b5772b71a9b` |
+| `interface/data/all.jsonl` | [interface/data/all.jsonl](interface/data/all.jsonl) | `1b5772b71a9b` | `e081e09721e4` |
 | `interface/cert/base0.gz` | [interface/cert/base0.gz](interface/cert/base0.gz) | `57aa130eb646` | `57aa130eb646` |
 | `interface/cert/base1.gz` | [interface/cert/base1.gz](interface/cert/base1.gz) | `e270facda651` | `e270facda651` |
-| `interface/cert/base2.gz` | [interface/cert/base2.gz](interface/cert/base2.gz) | `b89a366d3097` | `b89a366d3097` |
+| `interface/cert/base2.gz` | [interface/cert/base2.gz](interface/cert/base2.gz) | `b89a366d3097` | `229255dac71c` |
 | `interface/cert/base3.gz` | [interface/cert/base3.gz](interface/cert/base3.gz) | `c6161a60e03c` | `c6161a60e03c` |
-| `interface/cert/base4.gz` | [interface/cert/base4.gz](interface/cert/base4.gz) | `56b07297748d` | `56b07297748d` |
+| `interface/cert/base4.gz` | [interface/cert/base4.gz](interface/cert/base4.gz) | `56b07297748d` | `8c30612a4e78` |
 | `interface/cert/base5.gz` | [interface/cert/base5.gz](interface/cert/base5.gz) | `77909510406f` | `77909510406f` |
 | `interface/cert/base6.gz` | [interface/cert/base6.gz](interface/cert/base6.gz) | `39d89e504c28` | `39d89e504c28` |
-| `interface/cert/base7.gz` | [interface/cert/base7.gz](interface/cert/base7.gz) | `00a951750d58` | `00a951750d58` |
+| `interface/cert/base7.gz` | [interface/cert/base7.gz](interface/cert/base7.gz) | `00a951750d58` | `85b4aea08909` |
 | `interface/cert/base8.gz` | [interface/cert/base8.gz](interface/cert/base8.gz) | `0e45c3d938ed` | `0e45c3d938ed` |
 | `interface/cert/base9.gz` | [interface/cert/base9.gz](interface/cert/base9.gz) | `0e66164e63b9` | `0e66164e63b9` |
 | `interface/cert/fix0.gz` | [interface/cert/fix0.gz](interface/cert/fix0.gz) | `b6467ff28bd6` | `b6467ff28bd6` |
@@ -82,7 +82,7 @@ The paper gives SHA-256 prefixes for files in the research archive. The table ma
 | `interface/cert/fix7.gz` | [interface/cert/fix7.gz](interface/cert/fix7.gz) | `a16c77c404ca` | `a16c77c404ca` |
 | `interface/cert/fix8.gz` | [interface/cert/fix8.gz](interface/cert/fix8.gz) | `2728da94cac2` | `2728da94cac2` |
 | `interface/cert/fix9.gz` | [interface/cert/fix9.gz](interface/cert/fix9.gz) | `362ac51e6440` | `362ac51e6440` |
-| `interface-base/PROOFS.md` | [interface/S22_PROOFS.md](interface/S22_PROOFS.md) | `e01b1b67dee1` | `baf2b2e1abe5` |
+| `interface-base/PROOFS.md` | [interface/S22_PROOFS.md](interface/S22_PROOFS.md) | `e01b1b67dee1` | `d818ae2958b0` |
 | `interface/PROOFS.md` | [interface/S25_PROOFS.md](interface/S25_PROOFS.md) | `298f0c9835d9` | `3734ca9c9628` |
 | `cell120-data/cell120_quotients.json` | [obstructions/cell120/cell120_quotients.json](obstructions/cell120/cell120_quotients.json) | `722acd4da016` | `722acd4da016` |
 | `cell120/cell120.py` | [obstructions/cell120/cell120.py](obstructions/cell120/cell120.py) | `3a0592724dc4` | `1225c3e8e4eb` |
@@ -100,6 +100,10 @@ The paper gives SHA-256 prefixes for files in the research archive. The table ma
 | `census-check-data/n16_sha.txt` | [census/archive/W3_CEN/receipts/n16_sha.txt](census/archive/W3_CEN/receipts/n16_sha.txt) | `8fb043248079` | `8fb043248079` |
 | `census-check-data/n16_ver.txt` | [census/archive/W3_CEN/receipts/n16_ver.txt](census/archive/W3_CEN/receipts/n16_ver.txt) | `6fb01b8cbb1c` | `6fb01b8cbb1c` |
 
+## Added in Version 2
+
+The rounding certificate is in [rounding/star4](rounding/star4/). It replaces the one in `rounding/star2`, which is kept for comparison with Version 1. The other additions are [census17](census17/), [orientation](orientation/), [doubled_cycles.py](doubled_cycles.py), [ex6.py](ex6.py), [check_noadjhex.py](check_noadjhex.py), [verify_wk4_infinite_family.py](verify_wk4_infinite_family.py) and the mixed modules in [polygons](polygons/).
+
 ## What changed for replay
 
 * The census checker validates the graph6 length before copying, and the runner tests rejection of an oversized input. Census scripts use this directory layout.
@@ -108,4 +112,4 @@ The paper gives SHA-256 prefixes for files in the research archive. The table ma
 * The flow check includes the automorphism routine. The bridge verifier reads the supplied matchings and checks the switched matching. The cut program restricts its search to the relevant base graph.
 * The constants checker reports a failed inequality through its exit status. The supplementary proofs clarify the support of the star inequality, total prices, auxiliary graphs, and the exceptional component count.
 
-Some independent checks and discovery programs in the research archive are outside the scope of this compact bundle. The runner lists the checks it actually performs.
+Some independent checks and discovery programs in the research archive are outside the scope of this bundle. The runner lists the checks it actually performs.

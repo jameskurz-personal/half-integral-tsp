@@ -86,6 +86,6 @@ if __name__=='__main__':
     for row in z:print('CERTIFIED',*row)
     for j in [3,4,5]:
         h=max(r[j] for r in z)
-        g=F(222911,100000);a=F(3,13)
+        g=F(4479,2000);a=F(3,13)
         t=min(F(1,7),g*a/(4*(a+h)+g))
         print('CERTIFIED max b, rho',h,(3-t)/2)

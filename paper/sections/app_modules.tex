@@ -1,0 +1,55 @@
+\section{Polygon routes and module tables}\label{app:modules}
+The labels, colors and row indices refer to the local order at each polygon in \cref{sec:poly}.
+\begin{table}[!ht]
+\centering\small
+\caption{Routes in a pentagon. The case of the right arm is the mirror image ($L\leftrightarrow R$, $y\leftrightarrow z$).}\label{tab:pent}
+\begin{tabular}{@{}l l p{5.3cm} l@{}}
+\toprule
+Edge of $P$ & Edges used once & End edge at an active end & Price bound\\
+\midrule
+center corner & $y,z$ & once if the D corner is at $1$ or $4$, otherwise omitted & $L+R+y+z$\\
+left arm, not in $\Phi$ & $L,y$ & $R$ once if the D corner is at $4$ & $R+(L+y)$\\
+left arm, in $\Phi$ & $b,z$ & $R$ once if the D corner is at $3$ & $R+(b+z)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[!ht]
+\centering\small
+\caption{Boundary multiplicities for a consecutive polygon in \cref{sec:rings}.}\label{tab:boundary}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Boundary choice & Row 0 & Row 1 & Row 2\\\midrule
+normal $01$ & $1,0$ & $0,1$ & $1,1$\\
+normal $10$ & $0,1$ & $1,0$ & $1,1$\\
+gap & $1,0$ & $1,0$ & $0,0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[!ht]
+\centering\small
+\caption{Hexagon rows for \cref{thm:class1-c4c6}. Simultaneously rotate the bits, the rows and the port pairs to recover all eight cases.}\label{tab:seams}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$(b_0,b_1,b_2)$ & Row $0$ ($01\dots50$) & Row $1$ & Row $2$ & Row $0$ components\\\midrule
+$(1,1,1)$ & $(0,1,1,0,1,1)$ & $(1,1,0,1,1,0)$ & $(1,0,1,1,0,1)$ & $\{1,2,3\},\{4,5,0\}$\\
+$(0,1,1)$ & $(2,1,1,0,1,1)$ & $(0,1,0,1,1,0)$ & $(0,0,1,1,0,1)$ & $\{0,1,2,3,4,5\}$\\
+$(1,0,0)$ & $(0,1,0,0,0,1)$ & $(1,1,2,1,0,0)$ & $(1,0,0,1,2,1)$ & $\{1,2\},\{0,5\},\{3\},\{4\}$\\
+$(0,0,0)$ & $(2,1,0,0,0,1)$ & $(0,1,2,1,0,0)$ & $(0,0,0,1,2,1)$ & $\{0,1,2,5\},\{3\},\{4\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[!ht]
+\centering\small
+\caption{Four-terminal fillings in \cref{fl:modules,thm:hex-modules}. A triple gives all three rows for a fixed terminal coloring and designation.}\label{tab:modules}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Module & Configurations & Triples\\\midrule
+Equal polygons & 249 & 2,408\\
+Opposite chord in a hexagon & 1 & 8\\
+Square and hexagon, terminals $0\mid4,6,8$ & 6 & 72\\
+Square and hexagon, terminals $0\mid4,5,7$ & 6 & 48\\
+Two terminals on each, cross colors & 44 & 352\\
+\quad Additional same-polygon colors & 12 of 44 & 48\\\bottomrule
+\end{tabular}
+\end{table}
+\par In the mixed modules the square ports are $0,\ldots,3$ and the hexagon ports $4,\ldots,9$. For two terminals on each, normalize their sets to $\{0,i\}$ and $\{4,j\}$ with $i=1,2$ and $j=5,6,7$. The exact list of chords and bijections is in \src{hex\_4term\_modules\_cert.json}. For the $1+3$ case with adjacent ports, group $4,5$ together and $0,7$ together. The adjacent pair precludes a bridge. With alternating ports all three color pairings are available.

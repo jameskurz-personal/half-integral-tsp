@@ -11,7 +11,7 @@ assert __debug__
 N=Path(__file__).resolve().parents[1]
 tables=json.loads((N/'rounding/cycles.json').read_text())
 rng=random.Random(270501)
-theta=F(37671959,101671959)
+theta=F(756951,2036951)
 U,C,Y=1-theta,3*theta/13,10*theta/13
 def rotations(k):
     words=tables[str(k)]['skip3']['mix'] if k!=5 else {'11111':'1'}

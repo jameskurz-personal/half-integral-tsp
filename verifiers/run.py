@@ -91,10 +91,17 @@ def star_check(filename, leaves, transfers):
     return replay
 
 
+def star_shards(cwd):
+    with ThreadPoolExecutor(4) as pool:
+        texts = pool.map(lambda i: subprocess.check_output(py("star.py", str(i)), cwd=cwd, text=True), range(4))
+        rows = [r.split() for t in texts for r in t.splitlines() if r.startswith("CERTIFIED (")]
+    assert (len(rows), sum(int(r[-4]) for r in rows), sum(int(r[-1]) for r in rows)) == (30, 347, 22572)
+
+
 def suite():
     if FULL:
         add("Star 8917/4000", "rounding/star3", star_check("strong.py", 552, 32905))
-        add("Star 222911/100000", "rounding/star2", star_check("star.py", 905, 41375))
+        add("Version 1 star 222911/100000", "rounding/star2", star_check("star.py", 905, 41375))
         add("Independent T census", "interface", *[py("b1_census.py", ".", str(i)) for i in range(10)])
         if os.environ.get("CHAIN_STREAMS"):
             add("Archived chain laws", "chains", chain_laws)
@@ -102,6 +109,8 @@ def suite():
     if not FAST:
         add("Census companion (16 scripts)", "census", ["bash", "run_all.sh"])
 
+        add("Star 4479/2000", "rounding/star4", star_shards)
+        add("Star 4479/2000, second program", "rounding/star4", py("check_star.py"))
         add("Star 11/5", "rounding/star1", py("star.py", "220", "100"))
         add("Cycle word enumeration", "rounding", build("words"), py("verify.py"))
         add("Condition T (10 shards)", "interface", *[py("verify.py", str(i)) for i in range(10)])
@@ -153,7 +162,7 @@ if __name__ == "__main__":
         print(f"\n{name}\n{error}", file=sys.stderr)
     print(f"\n{len(jobs)-len(failed)}/{len(jobs)} groups passed in {monotonic()-start:.1f}s")
     if not FULL:
-        print("Use --full for both larger star proofs and the independent interface census.")
+        print("Use --full for the two earlier star certificates and the independent interface census.")
     print("Census stream digests are compared with records. Large streams are not regenerated.")
     if not (FULL and os.environ.get("CHAIN_STREAMS")):
         print("Chain nodes only. Set CHAIN_STREAMS and use --full to replay the external laws.")

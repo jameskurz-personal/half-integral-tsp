@@ -7,23 +7,23 @@ This paper is about \emph{half-integral} points, those with $2x$ integral. Schal
 
 A cut of $G_x$ is \emph{nontrivial} if both shores have at least two vertices. An \emph{atom} is a simple $4$-regular $4$-edge-connected graph without nontrivial $4$-edge cuts; since all cuts are even, its nontrivial cuts have at least six edges. The smallest atoms are $K_5$ and the octahedron. Splitting $G_x$ along nontrivial $4$-edge cuts, as long as there are any, leaves doubled triangles and atoms, and the atoms do not depend on the choice and order of the cuts (\cref{lem:splitorder}).
 
-We prove three kinds of results: a rounding theorem for every half-integral point, with a factor above $\frac43$; the bound $\frac43$ for points assembled from known pieces with arbitrary nesting, and what this says about a counterexample; and the bound $\frac43$ for points whose half-edges form short cycles arranged in rings and networks. We do not prove the bound $\frac43$ for all half-integral points.
+Our first result rounds every half-integral point. The next two results give the conjectured factor for two kinds of structure, one defined by minimum cuts and the other by the cycles of half-edges. The general four-thirds conjecture remains open.
 
 \subsection{Rounding every half-integral point}
 \begin{theorem}\label{thm:main-round}
 Let $x\in\SEP(n)$ be half-integral and let $c$ be a rational metric.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item There is a distribution on tours with expected cost at most $\rho\,c\cdot x$, where
-\[\rho=\frac{49387058}{33890653}<1.457248 ,\]
+\[\rho=\frac{2968086}{2036951}<1.457122 ,\]
 that can be sampled exactly in expected polynomial time. There is also a randomized algorithm, with polynomial running time in the worst case, that returns a tour of expected cost at most $\rho\,c\cdot x$.
-\item If every atom with at least six vertices in a decomposition of $G_x$ along nontrivial $4$-edge cuts is bipartite, both statements hold with $\rho=\frac{2691644}{1868733}<1.440358$.
+\item If every atom with at least six vertices in a decomposition of $G_x$ along nontrivial $4$-edge cuts is bipartite, both statements hold with $\rho=\frac{17972}{12479}<1.440180$.
 \end{enumerate}
 In particular $x$ has gap at most $\rho$.
 \end{theorem}
 
 The bounds compare the tour with the given point $x$. They bound the ratio to the optimum of the relaxation whenever $x$ is optimal. The guarantee concerns the expected cost and not every single outcome. The proof uses certified finite computations: a polynomial inequality in six variables and a table of cyclic words. A shorter chain of certificates gives the factor $\frac{7374}{5059}<1.457601$ in (a).
 
-Christofides' algorithm gives $\frac32$. For half-integral points there has been a line of work since 2020. Klein and Taziki prove an expected factor of $1.49776$ when the supplied half-integral solution is LP-optimal~\cite{KleinTaziki}, and preprints claim $\frac{143}{96}\approx1.48958$ in expected polynomial time~\cite{WuPengA}. The step here comes from a different random object. We sample a random \emph{even} edge set, taken from a red/blue decomposition into two $2$-factors, and then connect its components. We do not start from a random spanning tree and repair its parity.
+Christofides' algorithm gives $\frac32$. For half-integral points there has been a line of work since 2020. Klein and Taziki prove an expected factor of $1.49776$ when the supplied half-integral solution is LP-optimal~\cite{KleinTaziki}, and preprints claim $\frac{143}{96}\approx1.48958$ in expected polynomial time~\cite{WuPengA}. The step here comes from a different random object. We sample a random \emph{even} edge set, taken from a red/blue decomposition into two $2$-factors, and then connect its components.
 
 The cycles of the two $2$-factors meet so that their intersection graph has no $3$-edge cut. Two edges at a common vertex can then disagree with probability $\frac8{13}$ instead of $\frac12$, and two disjoint edges with probability at least $\frac{24}{169}$. The cost of the connecting edges is read off the rank of a random compression of a projection matrix. The state at a vertex is independent of the auxiliary words in the construction, so the law can be sampled exactly while moving down the minimum-cut hierarchy.
 
@@ -35,48 +35,49 @@ Two vertex sets $S,T$ \emph{cross} if $S\cap T$, $S\setminus T$, $T\setminus S$ 
 \begin{theorem}[Four-thirds for nested pieces]\label{thm:M}
 Let $x\in\SEP(n)$ be half-integral. Suppose that for some root every quotient in the minimum-cut hierarchy of $G_x$ is a doubled cycle or an atom $H$ with at least one of the following properties.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $H$ has at most $16$ vertices.
+\item $H$ has at most $17$ vertices.
 \item $H$ is the line graph of a simple graph.
 \item $H$ is a Cayley graph of a finite abelian group.
-\item $\lambda(H)\ge14$.
-\item $\kappa(H)\ge20$ and $H$ has at least $22$ vertices.
+\item $\lambda(H)\ge14$; or $\lambda(H)\ge12$ and $H$ has at most $51$ vertices; or $H$ is edge-transitive with $\lambda(H)\ge12$ and admits a perfect matching whose complement is $3$-edge-connected. This includes $W(K_4)\bmod 2k$ for every $k\ge1$.
+\item $\kappa(H)\ge20$ and $H$ has at least $22$ vertices; or $H$ has no two hexagons sharing an edge and satisfies one of: $H$ is bipartite with $\kappa(H)\ge16$; $H$ is $4$-edge-colorable with $\lambda(H)\ge12$ and $\kappa(H)\ge14$; or $\lambda(H)\ge12$, $\kappa(H)\ge18$, and no $6$-cycle shares an edge with a $7$-cycle.
 \item $H$ is a certified chain: it is joined by $6$-sums, blob to blob in a chain, from the $1{,}670$ nodes described in \cref{sec:finite}.
-\item $H$ is Robertson's graph or the incidence graph of points and lines of $\mathrm{PG}(2,3)$.
+\item $H$ is Robertson's graph, the incidence graph of $\mathrm{PG}(2,3)$, or the $300$-vertex antipodal quotient of the $120$-cell.
 \end{enumerate}
 Then $x$ has gap at most $\frac43$. Pieces of different kinds may be mixed and nested to any depth.
 \end{theorem}
-Items (i), (vi) and (vii) are computer-assisted. Item (i) covers $8{,}484{,}000$ atoms. The other items are proved by hand, apart from $567$ exact laws for $K_5$ in item (iv).
+Items (i), (vi), (vii), the Coxeter family in \cref{thm:tower} and the bounded-order case of (iv) use finite computations. Item (i) covers $91{,}182{,}184$ atoms. The proof for $\lambda\ge14$ uses a separate check of $567$ laws on $K_5$.
 
 The theorem rests on a property $\PP$ of a single atom, which asks, for each specified root demand, for laws whose states avoid an arbitrary prescribed pairing of the four edges at each nonroot vertex. If all atoms have this property, laws for the pieces can be glued without any further compatibility condition. We know no atom without property $\PP$. Every counterexample to the bound $\frac43$ contains, for every root, an atom outside these classes.
 
 \begin{corollary}[Anatomy of a counterexample]\label{cor:universal}
-Let $x$ be a half-integral point that does not have gap at most $\frac43$. Then for every root the minimum-cut hierarchy of $G_x$ contains an atom $H$ with all of the following properties: $H$ has at least $17$ vertices; $\lambda(H)\le12$; $\kappa(H)\le18$ if $H$ has at least $22$ vertices; $H$ contains an induced claw; $H$ is neither a Cayley graph of an abelian group nor a certified chain.
+Let $x$ be a half-integral point that does not have gap at most $\frac43$. Then for every root the minimum-cut hierarchy of $G_x$ contains an atom $H$ with all of the following properties: $H$ has at least $18$ vertices; $\lambda(H)\le12$, and either $\lambda(H)\le10$ or $H$ has at least $52$ vertices; $\kappa(H)\le18$ if $H$ has at least $22$ vertices; $H$ contains an induced claw; $H$ is neither a Cayley graph of an abelian group nor a certified chain.
 \end{corollary}
 This holds for every counterexample, not only for a smallest one.
 
 \subsection{Short half-cycles, rings and networks}
-Suppose now that all positive entries of $x$ are $\frac12$ or $1$ and that the edges of value $\frac12$ form disjoint cycles, called \emph{polygons}. The unit edges form \emph{unit paths} between them. If there are no half-edges, the point is a Hamilton cycle. By \cref{thm:A} this case, with bipartite cubic support and unit paths of length one, is as hard as the general half-integral problem.
+Suppose now that all positive entries of $x$ are $\frac12$ or $1$ and that the edges of value $\frac12$ form disjoint cycles, called \emph{polygons}. The unit edges form \emph{unit paths} between them. Without half-edges the point is a Hamilton cycle. When polygons are present, even the case of bipartite cubic support with unit paths of length one is as hard as the general half-integral problem by \cref{thm:A}.
 
 \begin{theorem}[Polygons]\label{thm:main-poly}
 Such a point $x\in\SEP(n)$ has gap at most $\frac43$ in each of the following cases, for all lengths of the unit paths.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item The polygons are triangles, squares and at most two pentagons.
-\item $x$ arises from a point as in \textup{(a)} by inserting, any number of times, a pair of polygons of equal size $z\in\{3,4,5,6\}$ into a unit path: one vertex of each polygon is attached to the path, and the other vertices of the two polygons are joined by unit paths according to any bijection.
+\item The polygons are triangles, squares and at most two pentagons; or triangles and at most three pentagons without a $2$-corner cut separating two pentagons from one; or triangles, squares and at most three pentagons (or triangles and at most four pentagons) whose truncation $J$ has no $2$-corner cut (or only $(3,0)$ $2$-corner cuts) and laminar nontrivial $4$-corner cuts.
+\item $x$ arises from a point as in the first case of \textup{(a)} by inserting, any number of times, a pair of polygons of equal size $z\in\{3,4,5,6\}$ into a unit path: one vertex of each polygon is attached to the path, and the other vertices of the two polygons are joined by unit paths according to any bijection.
 \item The polygons are all pentagons, or all hexagons, and at least three of them form a ring: unit paths join only neighboring polygons, with at least one path between any two neighbors.
 \item There are at least three polygons, of sizes $3,4,5,6$ in any mixture, and they form a ring in which between one and three paths join any two neighbors.
-\item The support arises from a connected $4$-regular multigraph by replacing every vertex with a pair of polygons of equal size $z\in\{3,4,5,6\}$, where $z$ may vary and loops of the multigraph are allowed and counted twice. Two vertices on each polygon receive the four edges at the vertex, and the other vertices are joined across the pair according to any bijection.
+\item The support arises from a connected $4$-regular multigraph by replacing every vertex with a pair of polygons of equal size $z\in\{3,4,5,6\}$, where $z$ may vary, a single hexagon with an opposite chord, or an admissible mixed $C_4+C_6$ module (\cref{thm:hex-modules}), where loops of the multigraph are allowed and counted twice.
+\item The support arises from any connected $3$-edge-colorable cubic multigraph $H$ by replacing each vertex with a single hexagon, each edge with a planar $2$-corner seam, and subdividing each edge in series with any nonnegative number of squares (\cref{thm:class1-c4c6}); in particular, every bridgeless planar cubic graph qualifies.
 \end{enumerate}
-In \textup{(a)} and \textup{(b)} a tour of cost at most $\frac43\,c\cdot x$ is found in deterministic polynomial time for every rational metric $c$; in \textup{(b)} the history of the insertions need not be supplied.
+In \textup{(a)} and \textup{(b)} a tour of cost at most $\frac43\,c\cdot x$ is found in deterministic polynomial time for every rational metric $c$; in \textup{(b)} the history of the insertions need not be supplied. In \textup{(f)} an explicit $3$-row good law is constructed in linear time given a $3$-edge-coloring of $H$, without search.
 \end{theorem}
-In (c) and (d) the cyclic order in which the paths to the two neighbors leave a polygon and the wiring between neighbors are arbitrary. Parts (b) to (e) are computer-assisted. In (a) the bound itself is due to Roberts~\cite{Roberts} for most mixtures; \cref{sec:prior} gives details.
+In (c) and (d) the cyclic order in which the paths to the two neighbors leave a polygon and the wiring between neighbors are arbitrary. Parts (b) to (e) are computer-assisted; parts (a) and (f) are proved completely by hand. In (a) the bound itself is due to Roberts~\cite{Roberts} for most mixtures with at most two pentagons; \cref{sec:prior} gives details.
 
 \subsection{Where the methods stop}
 \begin{theorem}[Sharp obstructions]\label{thm:main-limits}
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item For odd $k\ge5$ there are a ring of $k$ hexagons and nonnegative prices on the support for which every rule that doubles the unit paths according to a perfect matching of the natural truncation, a star for each hexagon, costs at least $2-\frac2k$ times $c\cdot x$. For $k=3$ this value is $\frac43$.
 \item There is an atom on $8$ vertices with two disjoint edges that have the same color in every decomposition into a red and a blue $2$-factor, and that lie on a common cycle whenever the intersection graph has no $3$-edge cut. Give a pair of disjoint edges the score $\frac8{13}$, $\frac5{13}$ or $\frac{24}{169}$ if the two edges have different colors, lie on different cycles of one color, or lie on a common cycle. Mixing over decompositions whose intersection graph has no $3$-edge cut cannot raise the guarantee $\frac{24}{169}$ of this three-value score, which is the one behind \cref{thm:main-round}\textup{(a)}, for all atoms.
-\item The count of components behind \cref{thm:M}\textup{(iv)}, which uses only the marginals of a law, is valid at the ideal rate for $\lambda\ge12$ and fails for an atom with $300$ vertices and $\lambda=10$.
-\item For packings of edge sets with connected complement, inclusion probabilities at least $\frac13$ on every copy imply the bound $\frac43$, and no larger common probability can be guaranteed: for prisms whose rungs are paths of $L$ doubled edges the best common marginal is exactly $\frac{L+3}{3(L+2)}$.
+\item The count of components behind \cref{thm:M}\textup{(iv)}, which uses only the marginals of a law, is valid at the ideal rate for $\lambda\ge12$ and fails for the $300$-vertex antipodal $120$-cell quotient ($\lambda=10$). Yet that quotient itself has property $\PP$.
+\item For packings of edge sets with connected complement, inclusion probabilities at least $\frac13$ on every copy imply the bound $\frac43$, and no larger common probability can be guaranteed: for prisms whose rungs are paths of $L$ doubled edges the best common marginal is exactly $\frac{L+3}{3(L+2)}$. For a fixed Eulerian orientation the directed analogue first fails on a simple graph of order $16$. An atom requiring doubling in property $\PP$ exists at every odd order $n\ge5$.
 \item There is a point with nine squares for which two natural packing strengthenings of \cref{lem:trilaw} fail.
 \end{enumerate}
 \end{theorem}
@@ -96,13 +97,13 @@ Gupta et al.~\cite{GuptaEtAl} & $1.4983$ & all half-integral & refereed, dispute
 Klein, Taziki~\cite{KleinTaziki} & $1.49776$ & all half-integral, $x$ optimal & refereed\\
 Kurz~\cite{KurzGeneral} & $\frac{1145}{768}\approx1.49089$ & all half-integral & preprint\\
 Wu, Peng~\cite{WuPengA} & $\frac{143}{96}\approx1.48958$ & all half-integral, expected time & preprint\\
-\textbf{\Cref{thm:main-round}(a)} & $\mathbf{<1.457248}$ & all half-integral & this paper\\
+\textbf{\Cref{thm:main-round}(a)} & $\mathbf{<1.457122}$ & all half-integral & this paper\\
 \midrule
 Klein, Taziki~\cite{KleinTaziki} & $1.4671$ & no nontrivial minimum cut, $x$ optimal$^{\,2}$ & arXiv version\\
 Kurz~\cite{KurzHalf} & $\frac{187}{128}\approx1.46094$ & no nontrivial minimum cut & preprint\\
 Wu, Peng~\cite{WuPengA} & $\frac{5841}{4000}=1.46025$ & no nontrivial minimum cut & preprint\\
 Wu, Peng~\cite{WuPengA} & $\frac{13}9\approx1.44444$ & the same, bipartite & preprint\\
-\textbf{\Cref{thm:main-round}(b)} & $\mathbf{<1.440358}$ & each atom of order at least six is bipartite & this paper\\
+\textbf{\Cref{thm:main-round}(b)} & $\mathbf{<1.440180}$ & each atom of order at least six is bipartite & this paper\\
 \midrule
 Boyd, Carr~\cite{BoydCarr} & $\frac43$ & half-triangles & refereed\\
 Boyd, Seb\H{o}~\cite{BoydSebo} & $\frac{10}7\approx1.42857$ & square points & refereed\\
@@ -121,12 +122,14 @@ Roberts~\cite{Roberts} & $\frac43-\frac2{3n}$ & quotients with two suitable Hami
 \parbox{15.6cm}{\footnotesize $^1$\,The proceedings version of~\cite{KleinTaziki} reports a small issue in the proof of~\cite{GuptaEtAl} and says that a repair appears to give $1.4990$. $^2$\,For even $n$; for odd $n$ there is an additional term $O(1/n)$.}
 \end{table}
 
-\paragraph{The library of Roberts.} Raymond Roberts has developed a public Lean~4 library~\cite{Roberts} on this problem. We read it at commit \texttt{7f369886}, made on 28 December 2026 at 18:28 UTC, and we did not compile it, so we write that it reports a result. That commit was the head of the public repository at the time of reading. The files cited below for polygons, nested cuts and degree cuts date from 18 to 26 December 2026. The same commit contains later work, including a fractional cover of a $4$-regular graph by removable cycles, added on 28 December (\src{RemovableCycles/README.md}). That cover bounds joint weights and does not give a uniform deletion probability of $\frac13$. We do not use it. The library precedes this paper on several points.
+\paragraph{The library of Roberts.} We compared the statements below with Raymond Roberts' Lean~4 repository~\cite{Roberts} at its 28 December 2026 head, \texttt{7f369886} (18:28 UTC). We read the sources without compiling them. In particular, \src{RemovableCycles/README.md} reports a fractional cover of quartic graphs of minimum cut four by cycles with connected complement. Each edge has weight one and each distinct pair has joint weight at most $1/3$. These weights need not sum to one over cycles, so the result does not give the deletion probabilities in \cref{sec:prism}.
 \begin{itemize}
 \item \emph{Polygons.} \src{SquareFourThirds.lean} reports a proof of $\frac43$ for all square points (19 December), and \src{MixedFourThirds.lean} one for mixtures of triangles and squares (the same day), later extended to one pentagon and to triangles with two pentagons. There are also results on pentagon and hexagon expansions and on rings in which the paths between neighbors occupy intervals. New here are the case of triangles, at least two squares and exactly two pentagons, a deterministic polynomial-time algorithm, rings and networks with arbitrary interleaving and wiring, and the insertion of pairs of other sizes than five.
 \item \emph{Nested cuts.} \src{RootDivisions.md} reports a nested theorem for atoms that have, at the root, two Hamilton decompositions dividing the four edges in different ways. We checked by a computer search with a single program that all atoms on at most $12$ vertices and Robertson's graph satisfy this, and his results also cover some cubic line graphs. For these atoms the bound itself follows from his work. New here are property $\PP$, which needs neither a Hamilton decomposition nor bipartiteness, the free mixing of all classes in \cref{thm:M}, and \cref{cor:universal}.
 \item \emph{Degree cuts.} \src{DegreeCuts.md} reports that the interface suggested in~\cite{JKW} fails at $K_5$, and \src{UniformBound.lean} reports a reduction of the half-integral problem to bipartite $4$-regular supports. We return to these in \cref{sec:jkw,sec:bip}.
 \end{itemize}
+
+\paragraph{Subgraphs without doubled edges.} The companion paper \emph{Below Three-Halves for Half-Integral Weighted 2-Edge-Connected Spanning Subgraphs} (Kurz, 2026; DOI~\href{https://doi.org/10.5281/zenodo.25736458}{10.5281/zenodo.25736458}) rounds half-integral points to $2$-edge-connected spanning subgraphs that use each edge at most once.
 
 \paragraph{Further related work.} Haddadan and Newman~\cite{HaddadanNewmanESA,HaddadanNewman} glue convex combinations of tours across $3$-edge cuts. Jin, Klein and Williamson show, separately, that the maximum entropy algorithm has factor $\frac{10}7$ on half-integral cycle-cut instances~\cite{JKWmaxent}. A single atom that has a Hamilton cycle has gap at most $\frac43$ by a short averaging argument~\cite{BoydSebo,HaddadanNewman}. For a random $4$-regular graph the ratio tends to $1$, because such a graph decomposes into two Hamilton cycles with high probability~\cite{KimWormald}. The content of \cref{thm:M} is that its pieces can be nested. Cook, Hougardy and Petrich~\cite{CookHP} computed the gap for all half-integral extreme points on at most $18$ vertices and found no value above $\frac43$. Their result concerns the order of $x$, whereas \cref{thm:M}(i) concerns the order of each piece. Villa, Vercesi, Barta and Mastrolilli~\cite{Villa} prove $\frac43$, half-integral or not, when some optimal solution has at most $n+6$ positive entries.
 
@@ -143,4 +146,15 @@ Conversely let $c\ge0$ be any price vector on $E(G)$, and let $\bar c$ be the sh
 \end{proof}
 We use the last argument repeatedly: if for every nonnegative price vector some outcome of a finite family is cheap enough, then one distribution on the family satisfies all bounds on the means at once. We refer to it as \emph{separation}.
 
-A \emph{Finite Lemma} is a statement whose proof rests on finitely many exact checks, in integers or rationals, by a program named in \cref{sec:verify}. \Cref{lem:cyclewords2,fl:rings} concern words and rings of every length; there the checks are combined with a tail estimate and with an induction, both given in the text. All other conclusions about infinite classes are drawn from these lemmas by hand. No floating-point computation and no failed search is used as evidence for a theorem. A reader who wishes to check the main results with minimal computation can verify the polynomial-time rounding bound $\frac{7374}{5059}<1.457601$ in \cref{sec:round} using only the $238$-cone star certificate of \cref{rem:short} and the word table of \cref{lem:cyclewords2}, and can verify the four infinite hand-proved families of \cref{thm:M} (items \textup{(ii)}--\textup{(v)}) directly on paper apart from the $567$ exact laws on $K_5$. \Cref{sec:round} proves the rounding theorem and can be read on its own. \Cref{sec:conn} treats nested cuts, with long case analyses in the appendices. \Cref{sec:poly} treats polygons and is independent of \cref{sec:round,sec:conn}. \Cref{sec:limits} contains the obstructions, the verification data and open problems.
+A \emph{Finite Lemma} relies on exact checks listed in \cref{sec:verify}. For words and rings of unbounded length we also give a tail bound and an induction, respectively. The shorter rounding proof uses just the $238$ cones of \cref{rem:short} and the word table of \cref{lem:cyclewords2}. \Cref{sec:round,sec:conn,sec:poly} can be read independently.
+
+\subsection*{Changes since Version 1}
+Every theorem of Version~1 is retained, and both rounding factors are smaller.
+
+\emph{Rounding.} The general factor drops from $1.457248$ to $1.457122$ and the bipartite factor from $1.440358$ to $1.440180$. The new proof of \cref{thm:uniform} keeps a covariance term at each vertex that Version~1 discarded. Two programs without common code check the resulting inequality. The sampler and the shorter proof of the factor $\frac{7374}{5059}$ are unchanged.
+
+\emph{Nested cuts.} The census now reaches order $17$, so the lower bound on the largest atom in a counterexample rises from $17$ to $18$. At cyclic connectivity $12$ the bound $\frac43$ holds through order $51$. We add a matching criterion for edge-transitive atoms, its application to all even moduli in the Coxeter family, three classes with no adjacent hexagons, and the antipodal quotient of the $120$-cell. \Cref{prop:triangle} shows that no family of port laws that is symmetric in the four edges closes under a doubled triangle or a longer odd doubled cycle, although a single uniform law closes under every even one. A tree packing off the root gives the uniform demand in the second interface.
+
+\emph{Polygons.} We add matchings that avoid laminar four-edge cuts and the resulting cases with three or four pentagons. The network results now include hexagons on edge-colored cubic graphs, opposite chords and mixed square--hexagon modules. \Cref{app:modules} collects the route, boundary and module tables.
+
+\emph{Obstructions and verification.} We show that forbidding doubled edges fails at every odd order, and we report an exact census without doubling for orders $8$ through $14$. \Cref{sec:oriented} treats fixed orientations. \Cref{tab:finite} lists the new certificates and their second checks.

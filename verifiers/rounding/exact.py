@@ -13,7 +13,7 @@ C=N/'census'
 W=C/'archive'
 def read(p):return p.read_text().splitlines()
 def check_engine(zet,h,target,limit):
-    gamma=Q(222911,100000)
+    gamma=Q(4479,2000)
     # Equivalent Engine 3 scalar parametrization. In the bipartite case
     # p is an effective floor, not a within-cycle lower bound.
     r,p=(Q(4,5),Q(12,65)) if zet==Q(8,13) else (Q(1),Q(1,4))
@@ -54,8 +54,8 @@ def check_engine(zet,h,target,limit):
         assert d['inner',i]==Q(1,2)
     assert d['buy']==2*beta
     print('triangle OK, beta-g',beta-g,'root saving per copy',rho/2-(1+o)/2)
-check_engine(Q(8,13),1-2*Q(10,13)*Q(12,65),Q(49387058,33890653),'1.457248')
-check_engine(Q(2,3),1-2*Q(1,4)*Q(2,3),Q(2691644,1868733),'1.440358')
+check_engine(Q(8,13),1-2*Q(10,13)*Q(12,65),Q(2968086,2036951),'1.457122')
+check_engine(Q(2,3),1-2*Q(1,4)*Q(2,3),Q(17972,12479),'1.440180')
 def words():
     A=json.loads((S/'cycles.json').read_text())
     B=json.loads((S/'bridge.json').read_text())

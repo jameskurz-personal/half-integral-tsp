@@ -5,10 +5,11 @@
 
 \paragraph{Use of AI systems.} James Kurz chose the problem and its subgoals, directed and coordinated the work, and decided which results to present. Under his direction, AI systems developed and drafted most of the mathematical arguments, wrote the programs, and prepared the text. AI systems are not authors. The author takes full responsibility for the content.
 
-Astra 6.3 (OpenAI) produced the biased and uniform laws behind \cref{thm:main-round}, together with their certificates; the extension to triangles and pentagons; the ring and network theorems; the result for $\lambda\ge24$ in \cref{rem:T}; and the short proof of \cref{lem:clawfree}. Claude Opus 5.6 (Anthropic) produced the interface of \cref{sec:interface}; the six classes of \cref{thm:M} other than the named graphs; the conditional sampler; the normal form; the argument for squares; and the interface of \cref{sec:jkw}, together with the obstructions of \cref{sec:obl,sec:prism,sec:theta}, apart from the $992$-vertex example and the exact value in \cref{thm:prism}, which are due to Astra. Each system checked the results of the other. Claude Opus 5.6 wrote this manuscript from the sources. Grok 4.7 (xAI) carried out literature searches and, on 28 December 2026, also proposed prose edits, most of which were adopted under the author's direction.
-
-\paragraph{What has and has not been checked.} \Cref{sec:verify} describes the cross-checks between the two model families. They are not a substitute for human peer review, which has not taken place, and nothing here has been verified by a proof assistant.
+The programs and mathematical arguments were checked in part by independent implementations and by AI systems from different model families. \Cref{sec:verify} describes the scope of these checks. The paper has not undergone human peer review or proof-assistant verification.
 
 \paragraph{Prior and concurrent work.} The library of Roberts~\cite{Roberts} reports earlier proofs of several statements treated here, as described in \cref{sec:prior,sec:jkw,sec:poly}. We claim no priority for these. Dates given for that library are commit dates in UTC.
 
-\paragraph{Data and code.} The archive contains the certificates, verifiers and source reports listed in the manifest \src{receipts.tsv}, with SHA-256 digests. Archive: \ZenodoDOI. Code: \PublicRepoURL.
+\paragraph{Data and code.} The release manifest \src{SHA256SUMS} identifies the supplied sources, checkers and data. The Version~2 DOI identifies this release, and the concept DOI covers all versions.\par
+\noindent Version~2 DOI: \ZenodoVTwoDOI\par
+\noindent Concept DOI: \ZenodoDOI\par
+\noindent\PublicRepoURL

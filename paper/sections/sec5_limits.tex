@@ -1,5 +1,5 @@
 \section{Sharp obstructions, verification and open problems}\label{sec:limits}
-Each of the first four subsections shows that a natural strengthening of one of our tools is false. Together with \cref{thm:starobst} they prove \cref{thm:main-limits}. None of them is a counterexample to the bound $\frac43$.
+The following examples limit particular constructions. None violates the four-thirds bound.
 
 \subsection{Mixing over two-factorizations}\label{sec:g5}
 The bound $\frac{24}{169}$ in \cref{thm:bal} comes from pairs of edges on a common monochromatic cycle; pairs of different colors disagree with probability at least $\frac8{13}$. One could hope to draw the coloring itself at random, so that every pair of disjoint edges has different colors with some positive probability. For bipartite atoms this works (\cref{sec:bipleaves}). In general it does not.
@@ -10,7 +10,7 @@ Let $H_8$ be obtained from $K_{4,4}$ with classes $\{0,1,2,3\}$ and $\{4,5,6,7\}
 \begin{proof}
 That $H_8$ is an atom is checked by inspecting its cuts. Suppose that the red $2$-factor has $m$ edges between the two classes. The red degrees add up to $8$ in each class, so $8=m+2\cdot\ind[03\text{ is red}]=m+2\cdot\ind[47\text{ is red}]$. Hence the two edges have the same color. If they were on different cycles, each of these cycles would contain exactly one edge inside a class and so would be odd. Monochromatic triangles are excluded by the remark after \cref{thm:coloring}, so both cycles would have at least five vertices, but $H_8$ has only eight.
 \end{proof}
-The obstruction concerns this coarse score and not the law itself. On $H_8$ the monochromatic cycles of an admissible coloring have length $4$ or $8$. For these lengths the words of \cref{lem:cyclewords2} have $\E|\chi_i-\chi_j|=1$ at distances $2$ and $4$, so together with the parity bound at distance $3$ the actual estimate is at least $\frac{10}{13}\cdot\frac15=\frac2{13}>\frac{24}{169}$ on this graph. One can also choose the link sets directly. A mixture over admissible colorings with optimized even link sets of conditional link marginal $\frac45$ reaches disagreement $\frac{40}{91}$ for all disjoint pairs of $H_8$, and this is the optimum of the corresponding finite game (\src{words/GAMES.md}, \src{words/games.py}, \src{words/game\_g5.json}). This is a different construction from the word sampler of \cref{thm:bal}.
+The obstruction concerns this coarse score and not the law itself. On $H_8$ the monochromatic cycles of an admissible coloring have length $4$ or $8$. For these lengths the words of \cref{lem:cyclewords2} have $\E|\chi_i-\chi_j|=1$ at distances $2$ and $4$, so together with the parity bound at distance $3$ the actual estimate is at least $\frac{10}{13}\cdot\frac15=\frac2{13}>\frac{24}{169}$ on this graph. One can also choose the link sets directly. A mixture over admissible colorings with optimized even link sets of conditional link marginal $\frac45$ reaches disagreement $\frac{40}{91}$ for all disjoint pairs of $H_8$, and this is the optimum of the corresponding finite game (\src{GAMES.md}, \src{games.py}, \src{game\_g5.json}). This is a different construction from the word sampler of \cref{thm:bal}.
 
 \subsection{Connectivity twelve for arbitrary laws}\label{sec:obl}
 \Cref{thm:obliv} says that at the ideal rate $a=\frac14$ every law with the right local marginals can be connected within budget when $\lambda\ge12$. No other property of the law is used. In this form the result is best possible.
@@ -33,7 +33,7 @@ $\TT$ & $12$ sets & $58$ & $\frac{593}{12}\approx49.42$\\
 \emph{The laws.} $Q$ splits into $60$ disjoint pentagons in many ways, and a mixture of such splittings has the required state laws away from the root. Near the root the laws are corrected; the two explicit rational laws are verified from the definitions. The reason for the violation is a count: $\frac n5$ components against a budget of about $\frac n6$.
 \end{proof}
 
-The theorem concerns particular laws on $Q$. It does not show that $Q$ lacks property $\PP$. A related obstruction concerns the first layer. There is a non-bipartite atom with $992$ vertices and $\lambda=12$, and a law on its perfect matchings that uses every edge with probability exactly $\frac14$, such that the complement of every matching in the law has a bridge. So quarter marginals and large connectivity alone do not give good matchings, and the repair in \cref{thm:layer1}, which lowers the rate, cannot simply be omitted. The graph is a ring of $16$ copies of a $62$-vertex atom, and the eight matchings are certified in the archive (\cref{tab:finite}).
+The theorem concerns particular laws on $Q$. In fact $Q$ itself satisfies full property $\PP$ by \cref{fl:named}(b) (certified via three base laws at root $0$ and $324$ verified automorphisms). A related obstruction concerns the first layer. There is a non-bipartite atom with $992$ vertices and $\lambda=12$, and a law on its perfect matchings that uses every edge with probability exactly $\frac14$, such that the complement of every matching in the law has a bridge. So quarter marginals and large connectivity alone do not give good matchings, and the repair in \cref{thm:layer1}, which lowers the rate, cannot simply be omitted. The graph is a ring of $16$ copies of a $62$-vertex atom, and the eight matchings are certified in the archive (\cref{tab:finite}).
 
 \subsection{Packings with connected complement}\label{sec:prism}
 The tours in the proof of \cref{thm:M} use some edges twice. It would be simpler to use every edge copy at most once. For a $4$-regular $4$-edge-connected multigraph $G$ let $\FF(G)$ be the set of $\Psi\subseteq E(G)$ such that all degrees in $\Psi$ are $0$ or $2$ and $E(G)\setminus\Psi$ is connected and spanning. The complement of such a $\Psi$ is a tour. Let $\alpha(G)$ be the maximum over laws on $\FF(G)$ of $\min_e\Pr[e\in\Psi]$. If $\alpha(G_x)\ge\frac13$, then $x$ has gap at most $\frac43$. It is open whether $\alpha\ge\frac13$ always holds, but there is no room to spare.
@@ -65,53 +65,88 @@ The resulting point is feasible. Consider a cut of value less than $2$. It uses 
 For any tour write $u_s$ for its total side multiplicity on band $s$. The rings strictly between any two bands on one branch give a cut of their four sides, so the two counts have positive even sum. Hence the parity of $u_s$ is constant along each branch, and each branch has at most one band with $u_s=0$. At a branch vertex the ring cut forces an even number of odd branches, so there are at most two. An odd branch contributes at least $3$ and an even one at least $4$. Thus $\sum_su_s\ge3+3+4=10$. In a packing tour each side is used at most once, so $(\star)$ permits at most $\frac{18}2=9$ in expectation. Mixing the two packings of $(\star\star)$ equally would give $(\star)$.
 \end{proof}
 
+\subsection{Directed packings and the cost of forbidding doubling}\label{sec:oriented}
+Fix an Eulerian orientation $D$ of a quartic, $4$-edge-connected graph $Q$. In its bipartite split graph $K(D)$ a spoke joins the incoming and outgoing halves at each vertex. Perfect matchings $P_i$ correspond to vertex-disjoint directed cycle packings $R_i=P_i\cap A(D)$. Call a proper three-edge-coloring \emph{good} if every $Q-R_i$ is connected. Let $t^*(D)$ be the largest common lower bound on arc probabilities in a random packing with connected complement. The proofs and tables for the next result are in \src{verifiers/orientation/}.
+
+\begin{theorem}[Directed packings, computer-assisted]\label{thm:oriented}
+On simple graphs $t^*\ge1/3$ through order $15$ ($904{,}627$ graphs, $917{,}650{,}253$ reversal classes). An orientation of order $16$ has $t^*=5/16$, and failures occur at every larger order. The infimum is zero even for planar graphs, bipartite graphs of arbitrarily large girth, or graphs with Hamilton decompositions. One simple graph of order $135$ has $t^*\le78/235$ in every orientation but admits an undirected three-cover. In cyclic layers of three vertices labeled by $\mathbb Z_3$, join $x$ to each $y\ne x$ in the next layer and twist the final targets by a transposition. For $\ell\ge3$ layers this atom has $t^*=1/3$, an exact rooted law and a good coloring. Its cyclic connectivity is six for $\ell=3$ and eight thereafter. In contrast, replacing each vertex of a directed odd cycle of length $k\ge3$ by a pair and every arc by all four forward arcs gives an atom with $t^*=1/2$ and no good coloring, of cyclic connectivity six for $k=3$ and eight otherwise.
+\end{theorem}
+\begin{theorem}[Single-cycle criterion]\label{thm:scac}
+For an atom $Q$, suppose a simple directed cycle $C$ leaves $Q-E(C)$ connected and $D-V(C)$ acyclic. Color $C$ and the spokes outside it with color three. Every proper two-coloring of the remaining edges of $K(D)$ completes a good coloring. If $r\notin V(C)$ and $(Q-E(C))-r$ is connected, the uniform law on the three complements realizes $\ZZ_p\in\side(\alpha_D(r))$ for one $p\ne\alpha_D(r)$, with the incoming/outgoing marking $\alpha_D$.
+\end{theorem}
+\begin{proof}
+In $Q-R_1$ the outgoing arcs of $R_2$ outside $C$ lead to $C$ by acyclicity, and conversely for $Q-R_2$. Both remain connected after deleting the degree-two root by parity. The third does so by hypothesis. The first two root pairs are complementary, each with one incoming edge, and the third state is full.
+\end{proof}
+
+\begin{theorem}[Odd-order obstruction to zero-doubling property $\PP$]\label{thm:zd-odd}
+For every integer $k\ge2$, there is an explicit simple atom $O_k$ on $2k+1$ vertices (hence at every odd order $n\ge5$) with a root $r$, a marking $\mu$, and the left-versus-right root pairing $\alpha_{\mathrm{LR}}$ such that no zero-doubling node law ($D=\emptyset$) avoiding $\mu$ has root law in $\side(\alpha_{\mathrm{LR}})$ (in particular, neither cross-pair thirds law $\ZZ_p$ is achievable without doubled edges).
+\end{theorem}
+\begin{proof}
+Take a root $r$ and $k\ge2$ disjoint vertex pairs $L_1,\dots,L_k$. Join consecutive pairs $L_i,L_{i+1}$ by all four edges of a $K_{2,2}$ (a \emph{link}), add the internal edge inside $L_1$ and inside $L_k$, and join $r$ to all four vertices of $L_1\cup L_k$. Then $O_k$ is simple, connected and $4$-regular on $2k+1$ vertices.
+
+\emph{Atomicity.} Consider a cut with at least two vertices on each side, and call a layer $L_i$ \emph{split} if its two vertices are separated. Each link touching a split layer contributes $2$ crossing edges; a link between unsplit layers contributes $4$ if they lie on opposite sides and $0$ otherwise; each split end contributes $2$ from its internal edge and root edges; an unsplit end opposite $r$ contributes $2$. With $0$ split layers, any side change costs $4$ and either a second change or an unsplit end opposite $r$ adds at least $2$ (no change isolates $r$). With $1$ split layer, incident links and end contribution cost $4$, and unless the cut isolates a single vertex at least $2$ further edges cross. With at least $2$ split layers, the touched links and split ends mark at least $3$ distinct positions along the chain, each costing $2$. Hence every nontrivial cut has size at least $6$.
+
+\emph{Parity score.} Let $\alpha_{\mathrm{LR}}$ pair the two ports to $L_1$ against the two ports to $L_k$. Mark each interior vertex ($L_2,\dots,L_{k-1}$) by its two edges to the preceding layer against its two edges to the next; mark each end vertex ($L_1,L_k$) by its root port and same-layer edge against its two edges to the adjacent layer. For any zero-doubling outcome $(s,J,\emptyset)$, let $X=J\cup s$, and score $1$ at a nonroot vertex $v$ if $X$ meets either block of $\mu(v)$ in odd size (both blocks have the same parity). Avoiding $\mu(v)$ requires $P_\beta+P_\gamma=\frac23$, so every nonroot vertex must score with probability $\frac23$, forcing $\E[\mathrm{score}]=\frac{4k}3$.
+
+In any cross-pair root state $s$ (one port into $L_1$ and one into $L_k$), summing parities on $L_1$ forces the link $L_1$--$L_2$ to carry an odd number of edges of $X$; inductively every link carries an odd number, so every layer $L_i$ has exactly one scoring vertex, giving total score $k$. In the full root state $s=F$, every link carries an even number of edges of $X$, so each layer scores $0$ or $2$. If every vertex scored, each nonroot vertex would use one edge from each marked block and thus have degree $2$ in $X$; deleting the full root $r$ would then leave four vertices of degree $1$ and $2k-4$ of degree $2$, totaling $2k-2$ edges on $2k$ vertices, contradicting connectivity of $J$ on $V(O_k)\setminus r$. Thus the full-state score is at most $2k-2$. Every root law in $\side(\alpha_{\mathrm{LR}})$ puts probability $\frac23$ on cross-pairs and $\frac13$ on $F$, giving
+\[
+\E[\mathrm{score}]\ \le\ \tfrac23\,k+\tfrac13(2k-2)=\frac{4k-2}3<\frac{4k}3.\qedhere
+\]
+\end{proof}
+An exhaustive zero-doubling census across all $92{,}676$ atoms of orders $n=8$--$14$ (\src{verify\_zero.py}, $8{,}988{,}399$ cases) certifies that $O_4,O_5,O_6$ are the \emph{unique} failing atoms at $n=9,11,13$ (exact $2$ failing cross-pair laws each, $6$ disproved cases total, also verified by sparse Farkas certificates in \src{farkas.json}), while \emph{every} one of the $82{,}713$ even-order atoms of orders $n=8,10,12,14$ ($8{,}085{,}336$ cases) satisfies zero-doubling property $\PP$ with $0$ failures.
+
 \begin{proof}[Proof of \cref{thm:main-limits}]
-The parts are \cref{thm:starobst} with \cref{rem:star}, \cref{prop:g5}, \cref{thm:obliv,thm:120}, \cref{thm:prism} and \cref{prop:sq43theta}.
+The parts are \cref{thm:starobst} with \cref{rem:star}, \cref{prop:g5}, \cref{thm:obliv,thm:120,fl:named}, \cref{thm:prism,thm:oriented,thm:zd-odd} and \cref{prop:sq43theta}.
 \end{proof}
 
 \subsection{Verification}\label{sec:verify}
-Most arguments in this paper were developed with AI systems, see the declarations below. Cross-checks were performed on the source reports, by an AI system from a different model family than the one that produced them. \Cref{tab:finite} records the checks for each finite result, including reruns and computations with only one implementation. Such checks can share errors. The final compressed proofs have not undergone human peer review, and no part has been formalized in a proof assistant.
+\Cref{tab:finite} identifies the main finite checks. The final column gives SHA-256 prefixes for selected certificates or checkers. The full manifest is \src{SHA256SUMS}. A search may use floating point, but acceptance of a witness uses integers or rationals. Graph enumeration relies on \src{geng}~\cite{McKayPiperno}. The second checks concern the underlying computations, not a formal verification of this text.
 
-\Cref{tab:finite} lists every computation on which a statement depends. All verifications are exact. Searches that found certificates may have used floating point, but the verifiers test explicit witnesses from the definitions. The enumerations of graphs rely on \src{geng}~\cite{McKayPiperno} for completeness. The last column gives the first twelve hexadecimal digits of the SHA-256 digest of the main certificate or, if certificates are regenerated, of the verifier. For \cref{fl:chains} it is the digest of the list of node identifiers; the witnesses are separate files. The manifest \src{receipts.tsv} in the archive identifies the files listed there, with full digests.
-
-\begin{table}[!ht]
-\centering\footnotesize\renewcommand{\arraystretch}{1.15}
-\caption{Finite computations. The second check used a separately written program unless noted.}\label{tab:finite}
+\begin{table}[!t]
+\centering\footnotesize\renewcommand{\arraystretch}{1.08}
+\caption{Finite computations. Digest prefixes identify files in the release.}\label{tab:finite}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.1cm}>{\ttfamily}l@{}}
 \toprule
 Statement & Exact scope & Verifier & Second check & \textrm{SHA-256}\\\midrule
 \cref{rem:short} & degree $20$, $720$ orders; $238$ cones, $3{,}665$ replacements & \src{star1/star.py} & $1{,}392$ cones & 4deb96783fee\\
-\cref{fl:star2} & $905$ cones, $41{,}375$ replacements & \src{star2/star.py} & $1{,}139$ cones & 97214e2d8a34\\
-\cref{lem:cyclewords2} & words for $n\le54$; chain with $24$ states: all $(n,d)$ with $55\le n<220$, and $108$ tail bounds & \src{words/verify.py}, \src{words/tail.py} & two programs & e8d9c4b66f79\\
-\cref{fl:k5} & $81$ markings, $7$ demands: $567$ laws & \src{k5/check\_k5.py} & new certificate & a3557fbca496\\
-\cref{thm:census} & $8{,}484{,}000$ atoms, $943{,}526{,}913$ cases & \src{census/\allowbreak check\_\allowbreak certificates.cpp} & see text & 28c7cfda3fc1\\
-\cref{fl:named} & $133$ and $182$ cases & the same & yes & 8b4112998f40\\
+\cref{fl:star2} & degree $20$, $720$ orders; $347$ cones, $22{,}572$ replacements & \src{star4/star.py} & two programs, no shared code & f1fd83f06e70\\
+\cref{lem:cyclewords2} & words for $n\le54$; chain with $24$ states: all $(n,d)$ with $55\le n<220$, and $108$ tail bounds & \src{verify.py}, \src{tail.py} & two programs & e8d9c4b66f79\\
+\cref{fl:k5} & $81$ markings, $7$ demands: $567$ laws & \src{check\_k5.py} & new certificate & a3557fbca496\\
+\cref{thm:census} & $91{,}182{,}184$ atoms ($n\le17$), $10{,}784{,}610{,}809$ cases & \src{census/\allowbreak check\_\allowbreak certificates.cpp}, \src{verify17.py} & see text & ce6e882db3ae\\
+\cref{fl:ex6} & $m\le13$, girth at least six & \src{ex6.py} & enumeration & c180072bce7e\\
+\cref{fl:named} & $315$ cases and three laws on the $300$-vertex quotient & \src{extra.py}, \src{verify.py} & independent & a0fabb78b511\\
+\cref{thm:tower} & $16{,}110$ pairs, $240$ edges & \src{verify\_wk4\_\allowbreak infinite\_family.py} & independent & 3ad7d14f701e\\
 \cref{fl:chains} & $1{,}670$ nodes, $2{,}400{,}913$ laws & \src{chains/\allowbreak verify\_\allowbreak class8.py} & yes & a9eb250699f5\\
-\cref{thm:kappa20} & displayed constants, all pairs of lengths & \src{chains/\allowbreak constants8.py} & yes & 8176b04c4fbb\\
+\cref{thm:kappa20} & Length pairs for $B=20$ & \src{constants8.py} & yes & 8907e2823227\\
+\cref{thm:no-adj-hex} & $B=14,16,18$, both demands & \src{check\_\allowbreak noadjhex.py} & independent & b3a566490379\\
 \cref{fl:rings} & $282$ nodes, $4{,}284$ arcs, $296$ closing conditions; $17{,}696$ triples & \src{polygons/\allowbreak verify\_ring.py} & $1{,}491$ nodes, $24{,}855$ arcs & afd177cfa55b\\
-\cref{fl:modules} & $249$ configurations, $2{,}408$ triples & \src{polygons/\allowbreak verify\_\allowbreak modules.py} & $114{,}112$ raw cases & ad33e41bcb4e\\
-\cref{lem:twoterm} & $152$ triples & the same & yes & 16a73364cb6c\\
+\cref{fl:modules} & $249$ pairs, $2{,}408$ triples & \src{verify\_modules.py} & yes & ad33e41bcb4e\\
+\cref{thm:hex-modules} & $528$ triples and $62$ tours & \src{mixed.py} & exact rows & f4d133439374\\
+\cref{lem:twoterm} & $152$ triples & \src{verify\_modules.py} & yes & 16a73364cb6c\\
 \cref{thm:120} & laws with $16$ and $12$ sets; $344$ maximum flows & \src{cell120/\allowbreak verify\_certs.py} & yes & d0c57c3b0f9c\\
+\cref{thm:oriented} & $917{,}650{,}253$ orientations up to reversal, two witnesses & \src{verify.py}, \src{replay.py} & replay & e41cac1675d4\\
+\cref{thm:zd-odd} & $92{,}676$ atoms ($n=8$--$14$): $8{,}988{,}393$ pass, $6$ Farkas failures & \src{verify\_zero.py}, \src{farkas.json} & two checkers & 6420f9f969af\\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Used only in remarks}}\\
-\cref{rem:T}(a) & $1{,}653$ atoms, $60{,}356$ inputs & \src{interface/verify.py} & yes & dd6351e3fca8\\
-\cref{rem:T}(b) & Farkas certificate $\frac59$, $18$ columns & \src{interface-k5/\allowbreak k5\_\allowbreak simple\_farkas.py} & rerun only & 177a7e1e88b8\\
+\cref{rem:T}(a) & $1{,}653$ atoms, $60{,}356$ inputs & \src{interface/verify.py} & yes & 8f7d5bbf6b75\\
+\cref{rem:T}(b) & Farkas certificate $\frac59$, $18$ columns & \src{k5\_\allowbreak simple\_farkas.py} & rerun only & e628c0cebeeb\\
 $992$ vertices, \cref{sec:obl} & eight perfect matchings & \src{bridges/ring.py} & yes & 0b465efdfa19\\
-\cref{rem:constants} & degree $24$, $C=\frac{8917}{4000}$; $552$ cones, $32{,}905$ replacements & \src{multifac/strong.py} & polynomial only & 98237bb0f7c6\\
-Link game on $H_8$, \cref{sec:g5} & exact primal and dual, value $\frac{40}{91}$ & \src{words/games.py} & yes & 37a7149bfc69\\
-Hamilton decompositions, \cref{sec:prior} & $1{,}653$ atoms and Robertson's graph & \src{k5/\allowbreak check\_\allowbreak divisions.py} & none & 9c62041d6051\\
+\cref{rem:constants} & $C=\frac{222911}{100000}$; $905$ cones, $41{,}375$ replacements & \src{star2/star.py} & $1{,}139$ cones & 97214e2d8a34\\
+\cref{rem:constants} & degree $24$, $C=\frac{8917}{4000}$; $552$ cones, $32{,}905$ replacements & \src{star3/strong.py} & polynomial only & 11c6699583e8\\
+Link game on $H_8$, \cref{sec:g5} & exact primal and dual, value $\frac{40}{91}$ & \src{games.py} & yes & 37a7149bfc69\\
+Hamilton decompositions, \cref{sec:prior} & $1{,}653$ atoms and Robertson's graph & \src{check\_\allowbreak divisions.py} & none & 2fb5578803dd\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Files needed for a replay.} The manifest also lists the inputs that the verifiers read. The chain verifier needs the node list \src{nodes/quot12.txt}, the types \src{chains-data/types.json} without the entry named Q3, and the witnesses \src{leafcert\_*.jsonl} and \src{cert\_*.jsonl.gz} in \src{chains-data}. The ring verifier imports \src{polygons/short.py}, which enumerates the base cases. Condition \textup{(T)} for order at most $12$ uses \src{interface/data/all.jsonl} and the files \src{base*.gz} and \src{fix*.gz} in \src{interface/cert}. The flow computation for \cref{thm:120} is \src{cell120/lam10.py}; it uses \src{cell120-data/cell120\_quotients.json}, built by \src{cell120/cell120.py}, and one function of \src{cell120/cg2.py}. The example with $992$ vertices starts from \src{bridges/badround.json}, with its cut check in \src{bridges/cuts.py} and the proof in \src{bridges/BRIDGES.md}. The proofs behind \cref{rem:T}(c) and (d) are in \src{interface-base/PROOFS.md} and \src{interface/PROOFS.md}.
-
-\paragraph{The census of order at most $16$.} The certificate streams for orders $14$ to $16$ are regenerated from fixed seeds and not stored. For this paper the runs for all orders up to $15$ were repeated in full. At order $16$ we repeated $12$ of the $240$ pieces, with $411{,}224$ atoms and $46{,}057{,}088$ cases, among them the six pieces that contain all eight exceptional cases. The pieces are the residue classes $0,\dots,239$ of the generator \src{geng}. We repeated the pieces $49$, $65$, $103$, $113$, $120$, $122$, without exceptional cases, and $142$, $157$, $191$, $20$, $206$, $208$, with $2,1,1,1,1,2$ of them. (In the archived checker log the lines follow the lexicographic order of these numbers.) The other $228$ pieces rely on an archived complete run. The archive holds the digests of all $246$ first-stage streams of orders $14$ to $16$ from two runs with separately written verifiers, and all of them agree; the receipts of the second run are in \src{census-check-data}. Later stages, which retry the cases left open by the first stage and close the last $98$ by rational laws, have no stream digest and are checked directly. Both runs used the same graph generator and the same certificate streams. So they are independent checks of the witnesses, but not two independent enumerations.
+\paragraph{Census replay.}
+In Version~1 all orders through $15$ were repeated, along with $12$ of the $240$ pieces at order $16$, including those with all eight exceptional cases. At order $17$ an independent atom filter and certificate checker replayed all $1{,}200$ pieces. The filter excluded $3{,}523{,}450$ graphs. The first pass checked $15{,}464{,}540{,}467$ certificates and left $19{,}873$ cases. The second checked $163{,}948$ certificates and closed $19{,}763$ of them. Rational laws closed the last $110$. All $7{,}200/7{,}200$ piece digests matched, six per piece (graphs, atoms, first pass, uncovered cases, residual cases and second pass). The full first-pass streams must be regenerated. The release includes their digests, the two-lift certificates and the rational laws. The separate census without doubling checked $14{,}711{,}481$ certificates.
 
 \subsection{Open problems}
 \begin{enumerate}[label=\textup{\arabic*.}]
-\item \emph{All atoms.} Does every atom have property $\PP$, or satisfy condition \textup{(T)} of \cref{conj:T}? Either statement would prove the bound $\frac43$ for all half-integral points. By \cref{thm:M,lem:clawfree} any unresolved atom for property $\PP$ has at least $17$ vertices, an induced claw, and $\lambda\le12$.
-\item \emph{Long half-cycles.} Prove $\frac43$ when the half-edges form arbitrary disjoint pentagons, or arbitrary disjoint hexagons. By \cref{thm:starobst} the number of doubled corners at a hexagon must vary, for rules using every corner once or twice.
-\item \emph{Rounding.} Improve the factor in \cref{thm:main-round}\textup{(a)} below $1.45$, or to $\frac{10}7$. In view of \cref{prop:g5}, two possible routes are a better use of the actual joint law of the links and a new source of disagreement between disjoint edges. A better estimate of the rank in \cref{sec:rank} is another.
+\item \emph{All atoms.} Does every atom have property $\PP$, or satisfy condition \textup{(T)} of \cref{conj:T}? Either statement would prove the bound $\frac43$ for all half-integral points. By \cref{thm:M,cor:universal} any unresolved atom for property $\PP$ has at least $18$ vertices, an induced claw, $\kappa\le18$ (if $n\ge22$), and either $\lambda\le10$ or $n\ge52$. Does every atom of even order $n\ge8$ have property $\PP$ without doubled edges? This holds for $n\le14$, while \cref{thm:zd-odd} rules it out at odd orders.
+\item Does $t^*(D)\ge1/3$ hold for every Eulerian orientation of an atom? For $\lambda\ge10$, is there always a good coloring of the split graph?
+\item \emph{Long half-cycles.} Prove $\frac43$ for arbitrary-wiring hexagon networks (in particular Class-$2$ cubic networks beyond Petersen $P_{10}(C_6)$), for $C_3+C_4+\le3\,C_5$ with crossing $4$-corner cuts, or for arbitrary networks of pentagons. By \cref{thm:starobst} the number of doubled corners at a hexagon must vary.
+\item \emph{Rounding.} Improve the factor in \cref{thm:main-round}\textup{(a)} below $1.45$, or to $\frac{10}7$. By \cref{rem:constants}, crossing $\frac{10}7$ requires leaving the symmetric star-law assembly, and by \cref{prop:g5} raising the disjoint-pair bound requires either using the joint link law or a new source of disagreement.
 \item \emph{Algorithms at $\frac43$.} \Cref{thm:M} uses separation at every atom and gives no running time. Is there a polynomial-time algorithm for the classes in that theorem?
 \end{enumerate}

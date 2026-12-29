@@ -1,4 +1,4 @@
-# Tested with CPython 3.9 on macOS. Pip selects compatible wheels on newer Python.
+# Python 3.10 or later. Tested with 3.12.
 numpy>=1.26.4,<3
 scipy>=1.13.1,<2
 networkx>=3.2.1,<4

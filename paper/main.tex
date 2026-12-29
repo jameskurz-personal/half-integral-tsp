@@ -1,6 +1,8 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \documentclass[11pt,a4paper]{article}
 \PassOptionsToPackage{hyphens}{url}
-\usepackage[a4paper,hmargin=0.97in,top=0.92in,bottom=0.88in]{geometry}
+\usepackage[a4paper,hmargin=0.82in,top=0.82in,bottom=0.80in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,longtable}
 \usepackage{enumitem}
@@ -10,10 +12,9 @@
 \usepackage[nameinlink,noabbrev,capitalise]{cleveref}
 \def\UrlBreaks{\do\/\do-\do_}
 
-% ---- Publication links (Zenodo DOI and public GitHub repository) -----------
 \newcommand{\PublicRepoURL}{\url{https://github.com/jameskurz-personal/half-integral-tsp}}
-\newcommand{\ZenodoDOI}{\url{https://doi.org/10.5281/zenodo.25729513}}
-% ----------------------------------------------------------------------------
+\newcommand{\ZenodoDOI}{\url{https://doi.org/10.5281/zenodo.25729512}}
+\newcommand{\ZenodoVTwoDOI}{\url{https://doi.org/10.5281/zenodo.25736459}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -25,6 +26,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \crefname{finitelemma}{Finite Lemma}{Finite Lemmas}
+\crefname{conjecture}{Conjecture}{Conjectures}
 \crefname{appendix}{Appendix}{Appendices}
 \numberwithin{equation}{section}
 
@@ -42,7 +44,7 @@
 \newcommand{\RR}{\mathcal R}
 \newcommand{\MM}{\mathcal M}
 \newcommand{\FF}{\mathcal F}
-\newcommand{\PP}{\mathsf P}
+\newcommand{\PP}{\mathcal P}
 \newcommand{\third}{\tfrac13}
 \newcommand{\twothirds}{\tfrac23}
 \newcommand{\pr}[2]{\{#1\mid #2\}}
@@ -52,7 +54,12 @@
 \newcommand{\clp}{\pi_{\mathrm{cl}}}
 \newcommand{\Gpl}{G_{\mathrm{plane}}}
 
-\setlist{itemsep=1pt,topsep=3pt}
+\setlist{itemsep=0pt,topsep=2pt,parsep=1pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\belowcaptionskip}{4pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}}
 \emergencystretch=2.5em
 \raggedbottom
 \allowdisplaybreaks
@@ -73,7 +80,11 @@
 \author{James Kurz\\[2pt]
  {\normalsize Independent Researcher}\\
  {\normalsize\texttt{james.kurz@gmail.com}\quad ORCID: \href{https://orcid.org/0009-0005-1784-7675}{0009-0005-1784-7675}}}
-\date{28 December 2026}
+\date{\textbf{Version 2}\quad 28 December 2026\\[3pt]
+\small Version 2\quad\texttt{hexagon:2612.10617v2}\quad
+\href{https://doi.org/10.5281/zenodo.25736459}{10.5281/zenodo.25736459}\\[2pt]
+\small Version 1\quad\texttt{hexagon:2612.10617v1}\quad
+\href{https://doi.org/10.5281/zenodo.25729513}{10.5281/zenodo.25729513}}
 \hypersetup{pdfauthor={James Kurz},
  pdftitle={Half-Integral Points of the Subtour Polytope: Rounding, Nested Minimum Cuts, and the Four-Thirds Conjecture}}
 
@@ -92,10 +103,15 @@
 {\small
 \input{sections/app_coloring}
 \input{sections/app_kappa}
+\input{sections/app_lambda12}
 \input{sections/app_line}
 \input{sections/app_cayley}
 \input{sections/app_chains}
 \input{sections/app_pent}
+\input{sections/app_modules}
 }
-\input{sections/references}
+\begingroup\footnotesize
+\bibliographystyle{monograph}
+\bibliography{references}
+\endgroup
 \end{document}

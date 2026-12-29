@@ -1,0 +1,87 @@
+{
+  "cal17": {
+    "quartic": 189230,
+    "atoms": 186682,
+    "nonatoms": 2548,
+    "labelled_quartic": 62922852253733472000,
+    "labelled_atoms": 62335870533256320000,
+    "real": 238.842,
+    "user": 299.134,
+    "sys": 5.285,
+    "graphs": 186682,
+    "certs": 34909387,
+    "cases_covered": 22215011,
+    "uncovered": 147,
+    "label_mismatch": 0,
+    "brute_audited": 0
+  },
+  "cal18": {
+    "quartic": 979017,
+    "atoms": 951723,
+    "nonatoms": 27294,
+    "labelled_quartic": 5950438932431657664000,
+    "labelled_atoms": 5820517913692914432000,
+    "real": 185.531,
+    "user": 326.084,
+    "sys": 0.378
+  },
+  "complete18": {
+    "quartic": 1016737,
+    "atoms": 986930,
+    "nonatoms": 29807,
+    "labelled_quartic": 6172239699288831168000,
+    "labelled_atoms": 6031847464971584256000,
+    "geng_user": 209.39,
+    "geng_sys": 0.0,
+    "filter_user": 6.06,
+    "filter_sys": 0.0,
+    "real": 8.652,
+    "user": 8.609,
+    "sys": 0.161,
+    "graphs": 5000,
+    "certs": 900000,
+    "cases_covered": 630000,
+    "uncovered": 0,
+    "label_mismatch": 0,
+    "brute_audited": 0
+  },
+  "baseline_atoms_per_cpu_s": 613.2403036604153,
+  "baseline_minutes": 37.459569504255015,
+  "n18_raw_graphs": 1016737000,
+  "n18_raw_atoms": 986930000,
+  "n18_labelled": 5993001571565164940784000,
+  "n18_scale": 970.9606015877318,
+  "n18_graphs": 987211569.1765057,
+  "n18_atoms": 958270146.5249802,
+  "n18_graph_filter_cpu_s": 209193.46161207682,
+  "n18_first_pass_cpu_s": 1680805.8370048152,
+  "n18_hours_60": [
+    0.9684882482040593,
+    8.749996752855981
+  ],
+  "n18_hours_100": [
+    0.5810929489224356,
+    5.249998051713589
+  ],
+  "n18_hours_120": [
+    0.48424412410202966,
+    4.374998376427991
+  ],
+  "n18_fast": {
+    "graphs": 19744,
+    "certs": 3553920,
+    "cases_covered": 2487744,
+    "uncovered": 0,
+    "label_mismatch": 0,
+    "brute_audited": 0,
+    "real": 11.782,
+    "user": 11.995,
+    "sys": 0.53
+  },
+  "n18_fast_cpu_s": 607897.7707265689,
+  "n18_fast_hours": {
+    "60": 3.7828297793455823,
+    "100": 2.2696978676073494,
+    "120": 1.8914148896727911
+  }
+}

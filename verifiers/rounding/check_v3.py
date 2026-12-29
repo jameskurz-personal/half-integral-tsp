@@ -13,16 +13,18 @@ def close(C, zeta, eta):
     th = C/(C+4*(2*zeta-1+eta)); z = F(1,2)+th*(zeta-F(1,2)); g = (1-th)*C/16; b = (1-z)/4; a = z/4; o = F(1,2)-3*a; rho = 2-z
     assert F(1,2) < z <= F(4,7) and b >= g > 0 and a <= 2*o and a+o == 2*b and o/2 <= b and (1+o)/2 <= rho/2-F(1,8) and rho == 1+4*b
     return th, z, a, o, b, rho
-G = F(222911,100000)
+G, OLD = F(4479,2000), F(222911,100000)
 rows = {
- "general": (G, F(8,13), 1-2*F(24,169), "37671959/101671959 18394248/33890653 4598562/33890653 6299281/67781306 15496405/135562612 49387058/33890653", F(1457248,10**6)),
+ "general": (G, F(8,13), 1-2*F(24,169), "756951/2036951 1105816/2036951 276454/2036951 378227/4073902 931135/8147804 2968086/2036951", F(1457122,10**6)),
  "short": (F(11,5), F(8,13), 1-2*F(24,169), "1859/5059 2744/5059 686/5059 943/10118 2315/20236 7374/5059", F(1457601,10**6)),
- "bipartite": (G, F(2,3), 1-2*F(1,6), "222911/622911 1045822/1868733 522911/3737466 50000/622911 822911/7474932 2691644/1868733", F(1440358,10**6))}
+ "bipartite": (G, F(2,3), 1-2*F(1,6), "4479/12479 6986/12479 3493/24958 1000/12479 5493/49916 17972/12479", F(1440180,10**6))}
 for name, (C, ze, eta, s, dec) in rows.items():
     v = close(C, ze, eta)
     ok(f"parameters, {name}: rho = {v[5]} = {float(v[5]):.9f}", v == tuple(map(F, s.split())) and v[5] < dec)
 ok("678/463 with eta = 1 and 5926578/4066973 at C = 8917/4000", close(F(11,5),F(8,13),F(1))[5] == F(678,463) < F(1464363,10**6)
    and close(F(8917,4000),F(8,13),F(121,169))[5] == F(5926578,4066973) < F(1457246,10**6))
+ok("Version 1 factors at C = 222911/100000", close(OLD,F(8,13),F(121,169))[5] == F(49387058,33890653) < F(1457248,10**6)
+   and close(OLD,F(2,3),F(2,3))[5] == F(2691644,1868733) < F(1440358,10**6))
 for name in ("general", "short"):
     th, z, a, o, *_ = close(*rows[name][:3]); U, C_, Y = 1-th, 3*th/13, 10*th/13
     ok(f"posterior sums, {name}", U/8+Y*F(4,5)/4 == a == U/8+C_/2+Y*F(1,5)/4 and U/8+Y*F(1,5)/4 == o)
@@ -30,26 +32,31 @@ th, z, a, o, *_ = close(*rows["bipartite"][:3])
 ok("posterior sums, bipartite", (1-th)/8+th*F(2,3)/4 == a == (1-th)/8+th/3/2 and (1-th)/8 == o)
 
 # 2. Row inequality and H >= 0 for the allocation in the main text; equal-weight star ratios
-c0, c1 = F(885,1000), F(23873,10000)
-def H(x, c0=c0, c1=c1): W = x*(1-x); return W*(1+(1-2*x)*(c0+c1*W))
-def slack(A, B): d = 1-A-B; return 1-A*A-B*B-d*d+d*(1-d)**2/4-H(A)-H(B)
-def ends(y):
-    s = y/(1+y); d = 1-s
-    return slack(s/2, s/2)*80000/d/s*(1+y)**3, slack(s, F(0))*80000/d/(8*s)*(1+y)**3
-ok("row inequality, end point cubics", all(ends(F(y)) == (40727*y**3+42908*y*y-12492*y+9200, 21350*y**3+67723*y*y-223*y+1150) for y in range(1,9))
-   and 12492**2 < 4*42908*9200 and 223**2 < 4*67723*1150)
-ok("H >= 0", all(10**4*(1+(1-2*F(y,1+y))*(c0+c1*F(y,(1+y)**2)))*(1+y)**3 == 1150*y**3-2723*y*y+62723*y+18850 for y in range(9)) and 2723**2 < 4*1150*62723)
-ok("minorant identity", all(1/(1-q) == 1+F(24,25)*q+F(36,25)*q*q+q*(6*q-1)**2/(25*(1-q)) for q in [F(i,40) for i in range(11)]))
-def star(c0, c1, f): x = F(1,3); b = x*(1-x*x)-2*x**3; return (4*H(x,c0,c1)+3*f(x)*b*b)/(2-4*x)
-ok("star ratio at equal weights", star(c0, c1, lambda x: 1+6*(1-x)/25+9*(1-x)**2/100) == F(112849,50625) > G
-   and star(F(49,50), F(9,5), lambda x: 1+(1-x)/4+(1-x)**2/16) == F(8959,4050) > F(11,5))
+# A nonzero polynomial of degree at most n is identified by its values at n+1 points.
+a0, b0 = F(91,100), F(1191,500)
+def H(x, c0=a0, c1=b0): W = x*(1-x); return W*(1+(1-2*x)*(c0+c1*W))
+def slack(A, B): s = A+B; d = 1-s; return 1-A*A-B*B-d*d+d*s*s/(4-s)-H(A)-H(B)
+def nu4(s, f):  # fourth difference in nu; for c4 nu^4 + c2 nu^2 + c0 it equals 24 c4
+    return sum((-1)**i*c*f((s+i-2)/2,(s-i+2)/2) for i, c in enumerate((1,4,6,4,1)))/24
+grid = [F(i,40) for i in range(1,40)]
+ok("H >= 0", all((1-2*t)*(a0+b0*t-b0*t*t) == a0+(b0-2*a0)*t-2*b0*t*t-b0*t*t*(1-2*t) for t in grid)
+   and (b0-2*a0)**2 == F(78961,250000) < F(10719,6250) == 8*b0*(1-a0))
+ok("row: fourth coefficient in nu, even and quartic", all(nu4(s, slack) == -F(5,8)*b0*(1-s) for s in grid)
+   and all(slack((s+v)/2,(s-v)/2) == slack((s-v)/2,(s+v)/2) for s in grid for v in grid[::7]))
+ok("row at nu = 0", all(slack(x,x) == 2*x*(1-2*x)*(1-x)*(1/((1-x)*(1-x/2))-a0-b0*x*(1-x)) for x in grid if x != F(1,2))
+   and all(1/((1-x)*(1-x/2))-(1+F(3,2)*x+F(7,4)*x*x) == x**3*(15-7*x)/(4*(2-x)*(1-x)) for x in grid)
+   and (b0-F(3,2))**2 < 4*(1-a0)*(b0+F(7,4)))
+ok("row at nu = s", all(slack(s,F(0)) == s*(1-s)*(1/(1-s/4)-(1-2*s)*(a0+b0*s*(1-s))) for s in grid)
+   and all((1-s)*(1-s/2)-(1-2*s)*(1-s/4) == F(3,4)*s for s in grid))
+ok("pair terms", all(2*F(3,10)-4*(1-(1-x)/4)*F(9,100) == (33-9*x)/100 and (1-x)**2*x/(3+x) == x*(1-x)**2/(4*(1-(1-x)/4)) for x in grid))
+def star(c0, c1, f): x = F(1,3); b = x*(1-x*x)-2*x**3; return (4*H(x,c0,c1)+12*f(x)*b*b)/(2-4*x)
+ok("star ratio at equal weights", star(a0, b0, lambda x: (33-9*x)/100) == F(7559,3375) > G and F(7559,3375)-G < F(21,10**5)
+   and star(F(49,50), F(9,5), lambda x: (1+(1-x)/4+(1-x)**2/16)/4) == F(8959,4050) > F(11,5))
 
 def slack2(A, B): d = 1-A-B; k = (F(49,50), F(9,5)); return 1-A*A-B*B-d*d+d*(1-d)**2/4-H(A,*k)-H(B,*k)
 def ends2(y): s = y/(1+y); d = 1-s; return [slack2(*p)/d/s*(1+y)**3 for p in ((s/2,s/2),(s,F(0)))]
 ok("row for C = 11/5: end point cubics", all(ends2(F(y)) == [F(107*y**3+128*y*y-20*y+4,200), F(223*y**3+628*y*y+47*y+2,100)] for y in range(1,9)) and 20**2 < 4*128*4)
-def nu4(s, f):  # fourth difference in nu of slack/d; for a polynomial c4 nu^4 + c2 nu^2 + c0 it equals 24 c4
-    return sum((-1)**i*c*f((s+i-2)/2,(s-i+2)/2) for i, c in enumerate((1,4,6,4,1)))/(1-s)/24
-ok("row for C = 11/5: leading coefficient -9/8, and H >= 0", all(nu4(F(k,10), slack2) == F(-9,8) for k in range(1,9))
+ok("row for C = 11/5: leading coefficient -9/8, and H >= 0", all(nu4(F(k,10), slack2) == -F(9,8)*(1-F(k,10)) for k in range(1,9))
    and all(50*(1+(1-2*F(y,1+y))*(F(49,50)+F(9,5)*F(y,(1+y)**2)))*(1+y)**3 == y**3+11*y*y+289*y+99 for y in range(9)))
 
 # 3. Cycle words: the chain with 24 states

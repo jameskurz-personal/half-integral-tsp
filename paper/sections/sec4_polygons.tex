@@ -78,19 +78,6 @@ Indeed, list the prices cyclically as $c_0,\dots,c_4$, starting at a candidate f
 
 A perfect matching $P$ of $J$ contains at each pentagon exactly one of the center corner and the two arms. \Cref{tab:pent} lists the edges used, where an \emph{end edge} is $L$ at $h_L$ and $R$ at $h_R$; an end is \emph{active} if one of its two corners is D.
 
-\begin{table}[ht]
-\centering\small
-\caption{Routes in a pentagon. The case of the right arm is the mirror image ($L\leftrightarrow R$, $y\leftrightarrow z$).}\label{tab:pent}
-\begin{tabular}{@{}l l p{5.3cm} l@{}}
-\toprule
-Edge of $P$ & Edges used once & End edge at an active end & Price bound\\
-\midrule
-center corner & $y,z$ & once if the D corner is at $1$ or $4$, otherwise omitted & $L+R+y+z$\\
-left arm, not in $\Phi$ & $L,y$ & $R$ once if the D corner is at $4$ & $R+(L+y)$\\
-left arm, in $\Phi$ & $b,z$ & $R$ once if the D corner is at $3$ & $R+(b+z)$\\
-\bottomrule
-\end{tabular}
-\end{table}
 
 If the end edge is omitted, exactly the vertex of the D corner is missed. It can be repaired by using the end edge twice. In every row all degrees are even, vertex $5$ is covered, and the S corners are linked in pairs: for the center corner the two S corners are linked; for the left arm outside $\Phi$ the corners at $1,2$ are linked, and the center with the S corner on the right; for the left arm in $\Phi$ the center is linked to $1$, and $2$ to the S corner on the right. So putting an arm into $\Phi$ exchanges the ends of two links, as for a band.
 
@@ -120,7 +107,52 @@ If $x$ is integral, return the unit cycle. Otherwise apply \cref{lem:trilaw} wit
 \end{enumerate}
 Finally return a cheapest multigraph in the support of the law.
 \end{proof}
-The bound $\frac43$ for triangles and squares with one pentagon, and for triangles with two pentagons, is due to Roberts~\cite{Roberts} (19 and 26 December 2026). For triangles, at least two squares and exactly two pentagons that library lists it as open in general (file \src{SquarePoints.md}, at the cited commit). With three or more pentagons our argument needs a hypothesis, because more than two corners may have to be excluded from the trees.
+The bound $\frac43$ for triangles and squares with one pentagon, and for triangles with two pentagons, is due to Roberts~\cite{Roberts} (19 and 26 December 2026). For triangles, at least two squares and exactly two pentagons that library lists it as open in general (file \src{SquarePoints.md}, at the cited commit).
+
+\paragraph{Three and four pentagons via missed-endpoint capacity and laminar $4$-cut avoidance.}
+In \cref{lem:trilaw,lem:pentlaw}, every non-collision D corner $e\in E(W)$ was capped at $\Pr[e\in Y]\le\frac12$. Keeping track of the number $m(e)\in\{0,1,2\}$ of \emph{missed endpoints} of $e$ (each end is missed if it is a missed active end of a pentagon in \cref{tab:pent}, or a mismatched head of an active band) sharpens this capacity: a zero-miss corner ($m(e)=0$) doubles no half-edge at either end, so it supports spanning-tree marginal up to $u(e)=1$; a single-miss corner ($m(e)=1$) supports $u(e)=\frac12$; and a collision ($m(e)=2$) requires $u(e)=0$. Hence $2u(e)=2-m(e)\in\{0,1,2\}$.
+
+\begin{lemma}[Missed-endpoint capacity]\label{lem:miss-cap}
+Let $W_u$ be obtained from $W$ by replacing each edge $e\in E(W)$ with $2-m(e)$ parallel copies. Then $W$ admits a distribution on spanning trees $Y$ with $\Pr[e\in Y]\le u(e)$ for all $e\in E(W)$ (in fact a fair coin between two edge-disjoint spanning trees of $W_u$) if and only if for every $k$-partition $\mathcal P$ of $V(W)$ ($k\ge2$),
+\[
+2\,|\delta_W(\mathcal P)|-\sum_{e\in\delta_W(\mathcal P)}m(e)\ \ge\ 2(k-1).
+\]
+\end{lemma}
+\begin{proof}
+For necessity, every spanning tree crosses any $k$-partition $\mathcal P$ at least $k-1$ times; taking expectations, bounding by $\sum_{e\in\delta_W(\mathcal P)}u(e)$ and multiplying by $2$ yields the inequality. For sufficiency, this is the Nash-Williams--Tutte criterion~\cite{NashWilliams,Tutte} applied to $W_u$: two edge-disjoint spanning trees of $W_u$ exist if and only if every $k$-partition crosses at least $2(k-1)$ copies, and choosing one of the two uniformly uses $e$ with probability at most $(2-m(e))/2=u(e)$. They are found in deterministic polynomial time by matroid union.
+\end{proof}
+
+Without squares, the only missed ends are active ends of pentagons (at most two per pentagon), so $\sum m(e)\le2p$ for $p$ pentagons. On a $4$-edge-connected $W$ (no $2$-corner cut), $4k-6\ge2k-2$ for all $k\ge2$, immediately settling $C_3+\le3\,C_5$ whenever $J$ has no $2$-corner cut separating two pentagons from one (any $(3,0)$ $2$-corner cut reduces inductively via \cref{lem:trilaw}). Similarly, if $W$ is $5$-edge-connected, $2\lceil5k/2\rceil-8\ge2k-2$ for all $k\ge2$, settling $C_3+\le4\,C_5$.
+
+To make $W$ $5$-edge-connected in the presence of arbitrary squares, we need the uniform-$\frac13$ matching law on $J$ to avoid taking all four edges of nontrivial $4$-corner cuts. Kaiser and \v{S}krekovski~\cite{KaiserSkrekovski} proved that every bridgeless cubic graph has a $2$-factor meeting every $3$- and $4$-edge cut, i.e.\ a single perfect matching $P$ with $|P\cap C|\le2$ on every $4$-edge cut $C$, and Boyd, Iwata and Takazawa~\cite{BoydIwataTakazawa} gave a polynomial-time algorithm and polyhedral characterization for such $2$-factors. Decomposing the uniform vector $\frac13\ind$ into such matchings cannot hold for all $4$-edge cuts simultaneously when they cross (banning saturation of all $4$-cuts fails on $12$ of $24$ wirings of two copies of $K_{3,3}-2e$), but it holds unconditionally for every laminar family of $4$-edge cuts.
+
+\begin{theorem}[Laminar $4$-cut avoidance]\label{thm:laminar4}
+Let $J$ be a bridgeless cubic multigraph and let $\mathcal L$ be a laminar family of $4$-edge cuts of $J$ whose shores are all connected. Then
+\[
+\tfrac13\ind\ \in\ \conv\bigl\{\ind_P : P\in\mathcal{PM}(J),\ |P\cap C|\le2\text{ for every }C\in\mathcal L\bigr\},
+\]
+and a polynomial-support rational convex combination realizing $\frac13\ind$ can be computed in deterministic polynomial time.
+\end{theorem}
+\begin{proof}
+Discard any cut with a $2$-vertex shore (a single edge, where every matching already meets the cut in $0$ or $2$ edges); every remaining cut in $\mathcal L$ has even shores of size at least $4$. Induct on $|\mathcal L|$, the base case $\mathcal L=\emptyset$ being Edmonds' theorem~\cite{EdmondsPM}. Pick $C=\{e_1,e_2,e_3,e_4\}=\delta_J(A)\in\mathcal L$ with connected shores $A$ and $B=V(J)\setminus A$, and partition $\mathcal L\setminus\{C\}$ into $\mathcal L_A$ inside $A$ and $\mathcal L_B$ inside $B$. Form three smaller cubic closures $J_A^{(1)},J_A^{(2)},J_A^{(3)}$ by replacing $B$ with a new edge $f=b_1b_2$ attaching $\{e_1,e_2\},\{e_1,e_3\},\{e_1,e_4\}$ respectively at $b_1$ and the complementary pair at $b_2$. Each $J_A^{(i)}$ is bridgeless (a bridge at $f$ would disconnect $A$) and preserves connected shores for $\mathcal L_A$.
+
+Let $\mathcal F_A$ be the set of boundary distributions of $P\cap C$ (with $|P\cap C|\in\{0,2\}$) induced by $\mathcal L_A$-avoiding convex combinations of partial matchings on $A$ with marginals $\frac13$ on $E(A)\cup C$. Writing $x_{ij}=\Pr[P\cap C=\{e_i,e_j\}]$, the four equations $\sum_{j\ne i}x_{ij}=\frac13$ force $x_{12}=x_{34}=p_1$, $x_{13}=x_{24}=p_2$, $x_{14}=x_{23}=p_3$ with $p_1+p_2+p_3=\frac13$ and $\Pr[P\cap C=\emptyset]=\frac13$. Thus $\mathcal F_A$ and $\mathcal F_B$ are compact convex subsets of the closed triangle $\Delta=\{(p_1,p_2,p_3)\ge0:p_1+p_2+p_3=\frac13\}$. By induction, $J_A^{(i)}$ has an $\mathcal L_A$-avoiding law; because no matching of $J_A^{(i)}$ takes the two edges at $b_1$ or at $b_2$, its boundary projection lies in $\mathcal F_A\cap\{p_i=0\}$. Thus both $\mathcal F_A$ and $\mathcal F_B$ meet all three closed edges of $\Delta$. If $\mathcal F_A\cap\mathcal F_B=\emptyset$, a strict separating affine functional $\ell$ on $\Delta$ satisfies $\ell>0$ on $\mathcal F_A$ and $\ell<0$ on $\mathcal F_B$; meeting every closed edge of $\Delta$ forces at least two vertices of $\Delta$ to have $\ell>0$ and at least two to have $\ell<0$, impossible in a triangle. Pick $p^*\in\mathcal F_A\cap\mathcal F_B$ and couple the corresponding laws on $A$ and $B$ conditionally on $P\cap C$.
+
+\emph{Polynomial-time construction.} To avoid exponential branching across three closures per shore, root the laminar family away from a fixed vertex and work bottom-up, storing at each nonroot shore three polynomial-support partial laws (one on each boundary face $p_i=0$). At a node (closing its exterior by the desired parent face, or omitting the closure at the root), collapse each maximal child shore $i$ into a $2$-vertex gadget in any pairing choice; each resulting central graph is bridgeless cubic and admits a deterministic basic $\frac13$-matching decomposition with boundary triples $p_i$. For any linear functional $(w_i)$ on the child triples, choosing at each child $i$ the central pairing zeroing a largest entry of $w_i$ (value at most $\operatorname{median}(w_i)/3$) and the stored child law zeroing a smallest entry of $w_i$ (value at least $\operatorname{median}(w_i)/3$) yields a central-minus-child difference $d$ with $w\cdot d\le0$. This gives a separation oracle for the infeasible system $w\cdot d\ge1$; the column-generation ellipsoid method~\cite{GLS} therefore extracts polynomially many central and child laws whose convex hulls meet. Glue one child at a time by greedy mass transport inside each boundary state, and before storing the result recompute a basic solution on its partial matchings enforcing uniform $\frac13$ marginals, total mass $1$, and the prescribed zero face, keeping support and bit length polynomial independently of depth.
+\end{proof}
+
+\begin{corollary}\label{cor:pent34}
+Let $x\in\SEP(n)$ be a polygon point with rational $c\ge0$. A connected spanning even multigraph of cost at most $\frac43\,c\cdot x$ is found in deterministic polynomial time in each of the following cases:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $x$ has arbitrarily many triangles and at most $3$ pentagons, and $J$ has no $2$-corner cut separating two pentagons from one;
+\item $x$ has arbitrarily many triangles, arbitrarily many squares and at most $3$ pentagons (or triangles and at most $4$ pentagons), and $J$ has no $2$-corner cut (or only $(3,0)$ $2$-corner cuts) and laminar nontrivial $4$-corner cuts;
+\item $x$ has arbitrarily many triangles, arbitrarily many squares and at most $4$ pentagons, assuming a polynomially supplied common $\frac13$-law avoiding saturation of every nontrivial pure $4$-corner cut and every pure $5$-corner cut (in particular, when $J$ has no $2$-corner cut, laminar nontrivial $4$-corner cuts, and no nontrivial pure $5$-corner cut).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Part (i) follows from \cref{lem:miss-cap} as above. For (ii), first peel all pentagon-free shores of pure $2$-corner cuts by the strong virtual-corner law of \cref{lem:trilaw}, lifting child splits to inherit compatibility (each child pure cut lifts by placing the discarded shore on the common endpoint side if the virtual edge does not cross and on either side otherwise, preserving cut sizes, shore connectivity, and laminarity). Apply \cref{thm:laminar4} on the remaining piece, discarding two-vertex shores by matching degree; because no pure $2$-corner cut remains, every nontrivial pure $4$-corner cut has connected shores, so $W$ is $5$-edge-connected. With $3$ pentagons (at most $6$ risks), balancing one-risk paths yields $|F|\le3$ collisions per orientation, and $\lceil5k/2\rceil-3\ge2(k-1)$ for all $k\ge2$; for $C_3+\le4\,C_5$ apply \cref{lem:miss-cap}. In (iii), avoiding saturation of all nontrivial pure $4$- and $5$-corner cuts makes every nontrivial cut of $W$ have size at least $6$, and $|F|\le4$ gives $3k-4\ge2(k-1)$ for all $k\ge2$.
+\end{proof}
+Without excluding saturated $5$-corner cuts, $|F|=4$ can already fail at $k=2$ on a $5$-cut (as certified on a $30$-port $4\,C_5+C_4+2\,C_3$ instance and on a $28$-port $(3,1)$-split witness), and unlike laminar $4$-edge cuts, $5$-edge cuts cannot always be avoided in $\frac13\ind$ (on the Petersen graph, the unique representation of $\frac13\ind$ places weight $\frac16$ on the $5$-spoke matching).
 
 \subsection{Star prescriptions fail on odd rings of hexagons}\label{sec:star}
 For a hexagon there is a natural analogue of the truncation: the hexagon becomes a star with three legs. No version of this rule can work, even on rings of hexagons, where the bound $\frac43$ is true by \cref{thm:rings}. In a \emph{star prescription} each hexagon is given an alternate triple of its edges, whose three port pairs become the ends of a star with three legs. A perfect matching of the resulting cubic graph contains, at each hexagon, one leg and one corner at each of the two other ends, and the corners of the matching are doubled. Each other corner is single, and the output must be connected, spanning and even. So exactly two of the six corners at each hexagon are doubled. We allow any law on such matchings, any choice of alternate triples, random or not, and any rule for the polygon edges that may depend on everything else.
@@ -159,17 +191,7 @@ The proof of (a) is an induction along the ring. A row is connected if its parts
 
 A polygon is \emph{consecutive} if its incoming ports form an interval in the cyclic order; then so do the outgoing ones. A polygon with a side of width $1$ is consecutive. For other polygons we may name the ports so that the arbitrary permutations at the seams are absorbed into the cyclic word of incoming and outgoing labels, except for one permutation where the ring closes.
 
-At a consecutive polygon we may cut the polygon itself at the two edges that separate incoming from outgoing ports, and prescribe the multiplicities of these two edges in the three rows:
-\begin{center}\small
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Boundary choice & Row 0 & Row 1 & Row 2\\\midrule
-normal $01$ & $1,0$ & $0,1$ & $1,1$\\
-normal $10$ & $0,1$ & $1,0$ & $1,1$\\
-gap & $1,0$ & $1,0$ & $0,0$\\
-\bottomrule
-\end{tabular}
-\end{center}
+At a consecutive polygon we may cut the polygon itself at the two edges that separate incoming from outgoing ports, and prescribe the multiplicities of these two edges in the three rows as in \cref{tab:boundary}.
 In each case each of the two edges is used at most twice in total.
 
 \begin{finitelemma}\label{fl:rings}
@@ -198,7 +220,29 @@ The certificate is a directed graph whose nodes are pairs of parameters (the cur
 (b) In a ring of polygons of size $z$ consecutive widths add up to $z$, so they alternate between $a$ and $z-a$. For squares, pentagons and hexagons all widths are at most $3$ and (a) applies, except for the alternations $1,4$ of pentagons and $1,5$ and $2,4$ of hexagons. In these three cases group the polygons into pairs along the wider seams. For $1,4$ and $1,5$ the ring is a cycle of the two-terminal pieces of \cref{lem:twoterm}. For $2,4$ it is a network as in \cref{thm:pairs}, whose underlying $4$-regular multigraph is a cycle with doubled edges.
 \end{proof}
 
-\subsection{Networks of polygon pairs}\label{sec:networks}
+\subsection{Class-1 cubic \texorpdfstring{$C_4+C_6$}{C4 + C6} networks and generalized four-terminal modules}\label{sec:networks}
+
+We establish two further classes of hexagon and square-hexagon networks beyond rings: an explicit, computer-free $3$-row construction for all $3$-edge-colorable cubic planar-seam $C_4+C_6$ networks (of arbitrary treewidth and genus), and an extension of $4$-regular networks to single opposite-chord hexagons and mixed $C_4+C_6$ modules.
+
+\begin{theorem}[Class-1 cubic planar-seam $C_4+C_6$ networks]\label{thm:class1-c4c6}
+Let $H=(V,M_0\sqcup M_1\sqcup M_2)$ be any connected $3$-edge-colorable cubic multigraph (parallel edges and $2$-edge cuts allowed; in particular, every bridgeless planar cubic graph by Tait's theorem and the Four Color Theorem). Replace each vertex $v\in V(H)$ by a single hexagon $Q_v$ with cyclic ports $0,1,2,3,4,5$ partitioned into consecutive $2$-port seams $S_0=(0,1)$, $S_1=(2,3)$, $S_2=(4,5)$, using the prescribed color order so each edge $e\in M_r$ attaches to seam $S_r$ at both ends by a planar (non-crossing) $2$-corner seam joining $(u:a,u:b)$ to $(v:b,v:a)$, and subdivide each edge $e\in E(H)$ in series by any $k_e\ge0$ squares $C_4$ (cyclic ports $0,1,2,3$, incoming at $(1,0)$ and outgoing at $(2,3)$ in parallel order $1$--$2$ and $0$--$3$). Then the resulting support $K$ is simple and subtour feasible, and admits an explicit $3$-row good law (corner mean $\frac43$, every polygon edge mean $\frac23$) constructed in time linear in the expanded size given $(M_0,M_1,M_2)$, without search.
+\end{theorem}
+\begin{proof}
+\emph{Feasibility.} Use the prescribed color order at every hexagon. Any two color classes form a spanning union of alternating cycles (allowing digons), so every edge lies on a cycle and the skeleton $H$ has no bridge. Deleting any vertex leaves $H$ connected, since two components would require at least four incident edges; deleting any single edge also preserves connectivity. Every corner links distinct polygons and every port carries one corner, so $K$ is simple. A cut crossing at least two corners has value at least $2$; a cut crossing one corner splits a polygon and pays at least $1+2\cdot\frac12=2$; and a cut with zero corners cannot split a single hexagon or square across two half-edges because $H-v$ and $H-e$ remain connected. Thus $x_{K,M}\in\SEP(n)$.
+
+\emph{Split-seam coloring and $8$-orientation table.} Choose an arbitrary orientation $u\to v$ of every edge $e\in E(H)$, and for $e=(u\to v)\in M_r$ set $b_r(u)=1$ and $b_r(v)=0$. At each hexagon $Q_w$ with bit-triple $(a,b,c)=(b_0,b_1,b_2)\in\{0,1\}^3$, assign the seam $S_r=(p,q)$ the complementary color pair $\{(r+1)\bmod3,(r+2)\bmod3\}$: put $((r+1)\bmod3,(r+2)\bmod3)$ on $(p,q)$ if $b_r=0$, and $((r+2)\bmod3,(r+1)\bmod3)$ if $b_r=1$. Along $e=(u\to v)\in M_r$, $u:p$ and $v:q$ both receive color $c_a=(r+2)\bmod3$, and $u:q$ and $v:p$ both receive $c_b=(r+1)\bmod3$; color the entire top strand $c_a$ and the bottom strand $c_b$. Each subdivision square along $e$ receives port colors $(c_b,c_a,c_a,c_b)$ on $(0,1,2,3)$, and we assign its edges $(01,12,23,30)$ the multiplicities $(0,1,0,1)$ in row $r$ (two parallel rails $\{1,2\},\{0,3\}$), $(1,0,1,1)$ in row $c_b$ (connected), and $(1,1,1,0)$ in row $c_a$ (connected), summing to $(2,2,2,2)$.
+
+For every hexagon $Q_w$ with bits $(a,b,c)=(b_0,b_1,b_2)$, index edges by their initial port $(01,12,23,34,45,50)$ and set Row~$0$ explicitly to
+\[
+(2-2a,\ 1,\ b,\ 0,\ c,\ 1),
+\]
+and Row~$j$ ($j\in\{1,2\}$) to the same formula on $(b_j,b_{j+1},b_{j+2})$ shifted forward by $2j$ ports (indices modulo $3$). Up to $3$-fold cyclic rotation $(b_0,b_1,b_2)\mapsto(b_2,b_0,b_1)$ (shifting ports by $+2\bmod6$ and row indices by $+1\bmod3$), the $8$ bit-triples fall into four classes listed in \cref{tab:seams}.
+Every even-index edge sums to $(2-2b_i)+b_i+b_i=2$ and every odd-index edge sums to $1+0+1=2$; adding corner multiplicities $(1,1,1+b,2-b,2-c,1+c)$ in Row~$0$ yields positive even degrees $(4-2a,4-2a,2+2b,2,2,2+2c)$ (and symmetrically in Rows~$1,2$). Directly from $(2-2a,1,b,0,c,1)$, in Row~$0$ edges $12$ and $50$ are present, $34$ is absent, $23$ and $45$ occur iff $b=1$ and $c=1$, and $01$ joins the two paths iff $a=0$. Thus port $3$ is isolated (in the polygon support) iff $b_1=0$, port $4$ iff $b_2=0$, and no port on $S_0$ is isolated: when $b_0=1$ we have $A_0\supseteq\{1,2\}$ and $B_0\supseteq\{0,5\}$, and when $b_0=0$ one component $M_0\supseteq\{0,1,2,5\}$.
+
+\emph{Global connectivity.} By $3$-fold cyclic symmetry it suffices to check Row~$0$. First, every isolated port lies on $S_r$ ($r\in\{1,2\}$) at a vertex $v$ with $b_r(v)=0$, whose planar partner $u$ along $e=(u\to v)\in M_r$ has $b_r(u)=1$ and therefore no isolated port on $S_r$ (and any squares on $e$ are internally connected in Row~$0$); thus every isolated port attaches to a non-isolated component. Second, along every $e=(u\to v)\in M_0$, $b_0(u)=1$ and $b_0(v)=0$; the parallel rails connect $u:0\in B_0(u)$ to $v:1\in M_0(v)$ and $u:1\in A_0(u)$ to $v:0\in M_0(v)$, merging $A_0(u)$, $B_0(u)$ and $M_0(v)$ into one component. Since $M_0$ is a perfect matching, every vertex $w\in V(H)$ has all its non-isolated ports in a single component $C(w)$. Third, every $e=(u\to v)\in M_1$ joins non-isolated $u:3\in C(u)$ to $v:2\in C(v)$, and every $e=(u\to v)\in M_2$ joins non-isolated $u:4\in C(u)$ to $v:5\in C(v)$, merging $C(u)$ and $C(v)$ (together with all squares on $e$). Because $H$ is connected, Row~$0$ is connected.
+\end{proof}
+The Petersen hexagon network with the seam order in \src{mixed.py} also has a good law, certified by $62$ tours with rational weights (\src{petersen\_C6\_exact\_cert.json}).
+
 \begin{theorem}\label{thm:pairs}
 Let $R$ be a connected $4$-regular multigraph, where loops are allowed and count twice. Replace each vertex $v$ by two polygons of the same size $z_v\in\{3,4,5,6\}$, choose two ports on each of them as \emph{terminals}, match the remaining $z_v-2$ ports of the first polygon with those of the second by any bijection, and connect the terminals according to the edges of $R$. If the resulting point is subtour feasible, it has a good law, and hence gap at most $\frac43$ for all lengths of the unit paths.
 \end{theorem}
@@ -217,6 +261,18 @@ Up to rotations and reflections of the polygons there are $249$ configurations, 
 \emph{Coupling.} By Edmonds' theorem~\cite{EdmondsPM} the cubic graph has a random perfect matching with marginals $\frac13$. Double the corners that correspond to its edges of $R$. At a vertex $v$ either the link is chosen, with probability $\frac13$, and no terminal is doubled, or exactly one terminal at each of the two nodes. Let $\pi_{ij}$ be the unconditional probability that the link is not chosen and that the $i$-th terminal of the first node and the $j$-th of the second are chosen; the four numbers add up to $\frac23$. All rows and columns of this $2\times2$ table sum to $\frac13$, so $\pi_{11}=\pi_{22}$ and $\pi_{12}=\pi_{21}$. Hence the law of the doubled terminals at $v$ is a mixture of two experiments. Each fixes a pairing of the terminals across the two nodes and doubles the first pair, the second pair or nothing, with probability $\frac13$ each. This is the law of the doubled terminals in the three rows of \cref{fl:modules} for a coloring that gives the two pairs the colors $0$ and $1$. If the nodes are the original ones, each pair has one terminal on each polygon. If they were regrouped, both kinds of coloring can occur, and they are allowed because the terminals are not adjacent. Given the matching, sample the experiment and the row at each vertex according to their conditional probabilities, and use the filling with the designated terminal chosen above. Averaged over the matching this gives the unconditional means of \cref{fl:modules} at each vertex, and the multiplicities of the corners agree at both ends.
 
 \emph{Connectivity.} At each vertex the component containing the undesignated terminals is joined to those of the other vertices along the arborescence. Any other component contains the designated terminal, and the corner there leads to an undesignated terminal, since no edge is designated at both ends. So every outcome is connected.
+\end{proof}
+
+\begin{theorem}[Single opposite-chord hexagons and mixed $C_4+C_6$ modules, computer-assisted]\label{thm:hex-modules}
+The conclusion of \cref{thm:pairs} remains valid when each vertex of the connected $4$-regular multigraph $R$ is replaced independently by any of the following $4$-terminal modules (freely mixed with the equal-polygon pairs of \cref{thm:pairs}):
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item a single hexagon with an opposite chord ($C_6+(0,3)$, terminals $\{1,2,4,5\}$ grouped as $\{1,2\}$ and $\{4,5\}$);
+\item a mixed $C_4+C_6$ pair with $1$ terminal on $C_4$, $3$ terminals on $C_6$, and $3$ cross-corners (all $6$ bijections for alternating terminals $(4,6,8)$, and all $6$ for $(4,5,7)$);
+\item a mixed $C_4+C_6$ pair with $2$ terminals on $C_4$, $2$ on $C_6$, $2$ cross-corners and $1$ hexagon chord: all $28$ feasible configurations with at least one adjacent terminal pair on its polygon, all $12$ non-adjacent configurations passing all three pairings, and the remaining $4$ feasible non-adjacent configurations whenever the vertex split link is not a bridge of $R$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The proof of \cref{thm:pairs} uses only the local filling property of \cref{fl:modules} (with adjacent terminals on a polygon preventing the split link from being a bridge by subtour feasibility). \Cref{tab:modules} summarizes the additional cases. The file \src{hex\_4term\_modules\_cert.json} gives $528$ explicit triples ($8$ for $C_6+(0,3)$, $120$ for $(1,3)$, and $400$ for $(2,2)$) satisfying all conditions of \cref{fl:modules}.
 \end{proof}
 
 \subsection{Series insertion}\label{sec:series}
@@ -244,9 +300,9 @@ A sequence of insertions is thus found in polynomial time. In the terminal case 
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:main-poly}]
-Part (a) is \cref{thm:short}, part (b) is \cref{cor:series}, parts (c) and (d) are \cref{thm:rings}, and part (e) is \cref{thm:pairs}.
+Part (a) is \cref{thm:short} and \cref{cor:pent34}, part (b) is \cref{cor:series}, parts (c) and (d) are \cref{thm:rings}, part (e) is \cref{thm:pairs,thm:hex-modules}, and part (f) is \cref{thm:class1-c4c6}.
 \end{proof}
 
-\paragraph{Related work on longer half-cycles.} Roberts~\cite{Roberts} reports Lean proofs of $\frac43$ for two polygons of equal size with all ports matched, for expansions of highly connected regular graphs in which every site becomes a pentagon or hexagon, and for expansions of cubic graphs by bundles of paths, and a written proof for rings in which the paths to each neighbor occupy an interval of ports and have equal or reversed orders. He also gives sufficient conditions in terms of contractions of cyclic words that cover some of our rings and networks; we have not determined the exact overlap. In our rings the paths to the two neighbors may interleave and the wiring is arbitrary, and our networks need no connectivity beyond feasibility. We did not find these statements in this generality in the literature or in that library.
+\paragraph{Related work on longer half-cycles.} Roberts~\cite{Roberts} reports Lean proofs of $\frac43$ for two polygons of equal size with all ports matched, for expansions of highly connected regular graphs in which every site becomes a pentagon or hexagon, and for expansions of cubic graphs by bundles of paths, and a written proof for rings in which the paths to each neighbor occupy an interval of ports and have equal or reversed orders. He also gives sufficient conditions in terms of contractions of cyclic words that cover some of our rings and networks; we have not determined the exact overlap. In our rings the paths to the two neighbors may interleave and the wiring is arbitrary, our $4$-regular networks need no connectivity beyond feasibility, and \cref{thm:class1-c4c6} settles all Class-$1$ cubic planar-seam $C_4+C_6$ networks without search. We did not find these statements in this generality in the literature or in that library.
 
-General networks of hexagons, or of three or more pentagons with squares, are not covered by our results: an arbitrary matching of polygon ports has no interface of bounded size.
+General arbitrary-wiring networks of hexagons (including arbitrary-twist Class-$2$ cubic networks), crossing $4$-corner cuts with three or more pentagons and squares, and arbitrary networks of four or more pentagons remain open.

@@ -1,0 +1,80 @@
+\section{Atoms at cyclic connectivity twelve and short cycles}\label{app:lambda12}
+This appendix proves \cref{thm:lambda12-51,thm:no-adj-hex} in the notation of \cref{sec:layer1,app:kappa}.
+
+\subsection{Atoms with \texorpdfstring{$\lambda\ge12$}{lambda at least 12} and \texorpdfstring{$n\le51$}{n at most 51}}\label{app:lambda12-51}
+
+\begin{finitelemma}\label{fl:ex6}
+No graph of girth at least $6$ on $m$ vertices with $1\le m\le13$ satisfies $2e\ge3m-2$. Consequently, in a $4$-regular graph $H$ of girth at least $6$, every nonempty subset $S\subset V(H)$ with $|\delta(S)|\le|S|+2$ satisfies $|S|\ge14$.
+\end{finitelemma}
+\begin{proof}[How the finite check proves this]
+For $m\le3$ the edge bound is immediate. For $4\le m\le13$, \src{ex6.py} uses \src{geng} to enumerate triangle-free, square-free graphs with $2e\ge3m-2$ and rejects every candidate by finding a pentagon. Now use $|\delta(S)|=4|S|-2e(S)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:lambda12-51}]
+Atoms with $n\le17$ are covered by \cref{fl:k5,thm:census}, so assume $18\le n\le51$. By the girth argument in the proof of \cref{lem:count}, $2g\ge\lambda(H)\ge12$, hence $H$ has girth at least $6$.
+
+\emph{Step 1: terminals and middle vertices.} Start from the ideal-rate matching law $N'=N_0\cup N'^\circ$ of \cref{thm:layer1}, with $\Pr[e\in N'^\circ]=\frac14$ for all $e\in U$. Fix an outcome $N'$. Call an edge of $N'$ other than $t$ a \emph{link}; links are pairwise vertex-disjoint. Let the \emph{blocks} be the components of $\hat G-N'$ after deleting its bridges, so blocks and bridges form a forest. A \emph{terminal} is either a leaf block, or a bridgeless component of $\hat G-N'$ when $\hat G-N'$ has a bridge elsewhere (a \emph{closed} component). A vertex of $H$ is \emph{full} in a set $Q$ of copies if both its copies lie in $Q$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{At least $9$ links leave any set $Q$ of copies left by exactly one edge of $\hat G-N'$.} \Cref{lem:bridgecost} with $\lambda\ge12$ gives $|N'\cap\delta(Q)|\ge10$, and at most one edge of $N'$ is $t$.
+\item \emph{Every terminal $Q$ has at least $14$ full vertices.} Let $S$ be the set of full vertices of $Q$. If $Q$ is a leaf whose bridge is not a spoke, $Q$ consists of both copies of $S$ and every edge of $\delta(S)$ except the bridge lies in $N'$, so $|\delta(S)|\le|S|+1$. If $Q$ is a leaf whose bridge is the spoke of $v$, every edge of $\delta(S)$ not incident to $v'$ lies in $N'$ and $v'$ has two $H$-edges, so $|\delta(S)|\le|S|+2$. If $Q$ is closed, $\delta(S)\subseteq N'$ and $|\delta(S)|\le|S|$. Moreover $S\ne\emptyset$: otherwise $Q$ would be a single copy $v'$ left only by its spoke in $\hat G-N'$, forcing both $H$-edges at $v'$ into the matching $N'$. \Cref{fl:ex6} gives $|S|\ge14$.
+\item \emph{At least $9$ links leave every terminal.} For leaves this is (a). For a closed component $Q$, every component $S_1$ of $H[S]$ and $H-S$ satisfies $|\delta(S_1)|\le|S_1|<2|S_1|$, hence is bicyclic by~\eqref{eq:rank}, giving $|\delta(S)|\ge\kappa(H)\ge\lambda(H)\ge12$ and at least $11$ leaving links.
+\item \emph{At most $3$ terminals.} Full sets of distinct terminals are pairwise disjoint, so $14k\le n\le51$ gives $k\le3$. Call vertices of $H$ that are full in no terminal \emph{middle} vertices; there are at most $n-14k$ of them. Note that a vertex $v\in V(H)$ split by a spoke bridge (either at a terminal or at an internal bridge) is not full in any terminal, hence counts as a middle vertex, and because $N'$ is a matching of $H$, the pair $\{v',v''\}$ carries at most one link end.
+\end{enumerate}
+
+\emph{Step 2: three disjoint repairs of size at most $2$.} Suppose $\hat G-N'$ has a bridge. We construct three pairwise disjoint sets $R_1,R_2,R_3$ of one or two links such that $\hat G-(N'\setminus R_i)$ is bridgeless for each $i=1,2,3$. Adding edges to a graph creates no new bridge; a link inside one tree component of the block-bridge forest puts every bridge on the tree path between its ends (and itself) on a cycle, and two links from a closed component to blocks $B,B'$ of one tree do the same for the $B$--$B'$ path. Since a bridge exists, some tree has at least two leaves, so the $k\le3$ terminals are: two leaves of a path; two leaves of a path and one closed component; or three leaves of one tree (which has a unique branch block $B_0$ of degree $3$).
+
+\emph{Case 1: two terminals $L,L'$.} The forest is one path of bridges $b_1,\dots,b_m$ from $L$ to $L'$. If at least three direct links join $L$ and $L'$, take three as singletons. Otherwise there are $d\le2$ direct links. Order the links at $L$ by decreasing reach along the path, and those at $L'$ likewise, placing the $d$ direct links first in the same order. Let $\ell_i,\ell'_i$ be the $i$-th links ($i=1,2,3$). If $\ell_3$ and $\ell'_3$ together cover every bridge, so do $R_i=\{\ell_i,\ell'_i\}$ for $i=1,2,3$ (singletons for $i\le d$), which are pairwise disjoint. Otherwise some bridge $b_s$ is crossed by neither $\ell_3$ nor $\ell'_3$. Then at most two links at $L$ and two at $L'$ cross $b_s$, so at least $7$ links from $L$ end at middle vertices before $b_s$, at least $7$ from $L'$ end at middle vertices after $b_s$, and by (a) at least $9-4=5$ middle-to-middle links cross $b_s$. This requires $7+7+10=24$ distinct middle vertices and $n\ge28+24=52>51$, a contradiction.
+
+\emph{Case 2: three terminals $T_1,T_2,T_3$.} There are at most $51-42=9$ middle vertices. Let $x_{ij}$ be the number of links between $T_i$ and $T_j$, $o_i=x_{ij}+x_{ik}$, and $m_i$ the number of links from $T_i$ to middle vertices. By (c) and (d), $o_i+m_i\ge9$ and $m_1+m_2+m_3\le9$.
+\begin{itemize}
+\item If all $o_i\ge3$, then $x=x_{12}+x_{13}+x_{23}$ satisfies $2x\ge27-9=18$, so $x\ge9$, and $\max x_{ij}=x-\min o_k\le x-3$. Hence the links between terminals contain three disjoint pairs of two links of different types. For three leaves, each pair covers all bridges of the tree; if $T_3$ is closed and $T_1,T_2$ are leaves, a $\{13,23\}$ pair covers the path via $T_3$, and any pair containing a $12$-link reduces to that singleton link.
+\item If some $o_i\le2$, then $m_i\ge7$, so $T_j,T_k$ have together at most $2$ links to middle vertices and at most $2$ to $T_i$, giving $x_{jk}\ge9-4=5$. If $T_i$ is closed, take three $jk$-links as singletons. If $T_k$ is closed and $T_i,T_j$ are leaves, $Q=T_j\cup T_k$ is left by one edge of $\hat G-N'$ but by at most $4$ links, contradicting (a). If all three are leaves, let $b$ be the bridge nearest $B_0$ on the $T_i$-leg and $Q$ the $T_i$-side of $b$. By (a), at least $9$ links leave $Q$. At most $9-7=2$ middle link ends do not touch $T_i$, so at least $7$ of these $9$ links start in $T_i$; at most $o_i\le2$ end in $T_j\cup T_k$, leaving at least $5$ links from $T_i$ across $b$ to middle vertices on the $T_j$--$T_k$ path. Pairing three of them with three of the $x_{jk}\ge5$ links between $T_j$ and $T_k$ gives three disjoint $2$-link repairs.
+\end{itemize}
+
+\emph{Step 3: non-uniform law and constant slack.} Put $N=N'$ if $N'$ is good, and otherwise $N=N'\setminus R_\alpha$ with $\alpha\in\{1,2,3\}$ uniform. Draw $M$ from Edmonds' law on $G_N$ and form $X$ as in \cref{sec:layer1}. Put $l_e=\Pr[e\in N'\setminus N]$ and $a_e=\Pr[e\in N]=\frac14-l_e\ge0$ for $e\in U$. The proof of \cref{lem:states} conditions on $N$ and uses only convexity, so all state laws remain valid, with $\Pr[e\in X]=\frac23(1-a_e)$ on $U$ and $\frac23$ on inner edges outside $U$. The separation proof of \cref{lem:connector} holds verbatim with edge-dependent budgets $\frac{a_e}3$ on $U$, so a node law exists provided
+\begin{equation}\label{eq:nonunif}
+\E[c_P(J)-1]\le\sum_{e\in U\cap\delta P}\frac{a_e}3\qquad\text{for every partition }P\text{ of }V(H)\setminus r.
+\end{equation}
+
+Fix $P$ and let $y^*=|\{e\in U\cap\delta P:e\notin X\}|$. When $c=c_P(J)\ge2$, \cref{lem:count} with $\lambda\ge12$ and $z\le1$ gives $c-1\le\frac{2y^*+2z+4}{12}-1\le\frac{y^*}6-\frac12$; for $c=1$ the left side is $0$. Thus deterministically $c-1\le\frac{y^*}6-\frac16\min(y^*,3)$. Using $\Pr[e\notin X]=\frac{1+2a_e}3$,
+\[\sum_{e\in U\cap\delta P}\frac{a_e}3-\frac{\E[y^*]}6=\sum_{e\in U\cap\delta P}\frac{4a_e-1}{18}=-\frac29\,\E[k],\qquad k=|(N'\setminus N)\cap\delta P|.\]
+Hence~\eqref{eq:nonunif} follows if $\E[\min(y^*,3)\mid N']\ge\frac43\E[k\mid N']$ for every $N'$. If $N'$ is good, $k=0$. Otherwise put $i=|(R_1\cup R_2\cup R_3)\cap\delta P|$. Every edge of $N$ avoids $X$, so $y^*\ge i-k$; each link is deleted with probability $\frac13$, so $\E[k\mid N']=\frac i3$, and $k\le2$. If $i\ge5$, then $y^*\ge3$ and $\frac43k\le\frac83<3$; if $i=4$, then $\min(y^*,3)\ge2>\frac{16}9=\frac43\E[k\mid N']$; if $i\le3$, then $\E[\min(y^*,3)\mid N']\ge i-\E[k\mid N']=\frac{2i}3\ge\frac{4i}9=\frac43\E[k\mid N']$. This proves~\eqref{eq:nonunif} and hence \cref{thm:lambda12-51}.
+\end{proof}
+
+\subsection{No adjacent hexagons below \texorpdfstring{$\kappa=20$}{kappa equal to 20}}\label{app:no-adj-hex}
+
+\begin{lemma}[Path-repair matching law]\label{lem:pathrepair}
+Let $H$ be a $4$-edge-colorable atom and $6\le b\le\kappa(H)$ a finite integer. Put $\ell=b-3$ for $\TT$ and $\ell=b-2$ for $\side$. A rate-$a$ matching law exists for every $0<a\le(\ell-2)/(4(\ell-1))$.
+\end{lemma}
+\begin{proof}
+Choose one of the four color classes $M$ uniformly. Deleting $M$ from the split graph leaves a subdivision of $H-M$, bridgeless since any two remaining colors form cycles. Put $N'=N_0\cup(M\cap U)$. In passing to $\hat G-N'$, a side demand restores one edge, creating at most one bridge. For $\TT$ nothing changes if $t\in M$. Otherwise pair $t$ with the edge of $M$ at each of its ends. This choice is immaterial after deletion of $t$, since suppressing the degree-two half recovers the same cubic vertex. Removing $t$ creates bridges only between its ends, hence on a path of blocks. Restoring the two matching edges at these ends shortens the path or attaches a component at an end. The remaining bridges therefore form one path after contraction of the bridgeless blocks.
+
+Retain every block as a node, including isolated nodes. If the path is nonempty, number it $0,\ldots,h$, direct its edges backwards with capacity $\ell$, and bidirect each link in $M\cap U$ with unit capacity. A cut from $0$ to $h$ with no outgoing path edge consists of a prefix and any set of isolated nodes. It has at least $\ell$ outgoing links by \cref{lem:bridgecost}. Integral flow, after cancellation of opposite uses, supplies $\ell$ paths with disjoint link sets. Restoring the links of any one path removes all bridges, since it closes a directed walk with the backwards path. If there are no bridges restore nothing.
+
+For signed prices on $U$ write $P,Q$ for the sums of positive prices and absolute negative prices respectively. Restoring a cheapest path for positive costs and averaging over $M$ retains free weight at least $((1-1/\ell)P-Q)/4$. Repairing only the positive part as in \cref{thm:layer1} gives $(1-2/\ell)P/4$. Mixing with weights $(\ell-2)/(\ell-1)$ and $1/(\ell-1)$ gives $(\ell-2)(P-Q)/(4(\ell-1))$. Separation proves the endpoint, and mixing with $N_0$ gives all smaller rates.
+\end{proof}
+Note that \cref{lem:probs}(1) ($\Pr[Z\text{ isolated}]\le\bar p=\frac{1-2a}3$ for cycles of length at least $4$) uses only the unconditional marginal $a$ and needs no coupling $(N',N)$.
+
+\begin{proof}[Proof of \cref{thm:no-adj-hex}]
+We use the triangle-free part of \cref{app:kappa} with $B\in\{14,16,18\}$, $L=B/2-1$, $n\ge B+2$ and $\kappa\ge B$. Here are the changes to the counts. In \cref{lem:smallsets} the bound is $L+q$ by the same rank calculation. For (F1) sharing an edge or vertex requires length sum at least $B/2+3$ or $B/2+2$, respectively. In (F2) and (F3) use $B/2+i$ and $B/2+1$. The six slot bounds of Step~4 are $B/2+(1,1,0,0,-1,1)$ in the same order, and a cycle touching both ends of $t$ has length $L$. The three side bounds are $B/2+(2,1,0)$. For $\beta\ge2$ or $\beta=0$ the slack bounds are $1-(2z+4)/B$ and $1-2z/B$. For one big component and adjacent short components the proof gives $E_{\rm big}\ge B-4+2z$ (use $|C|\ge L$ in the split-port case), hence slack at least $(B-4)/B$. Otherwise the cycle-by-cycle inequalities hold for $j\ge4$, with $j=L$ in the last one. The exact comparisons below are checked in \src{check\_noadjhex.py}. Put $g_j=1/(2j)-1/B$, $\Lambda=(1+2a)/3$, $\bar p=(1-2a)/3$ and $\sigma=a/3-2\Lambda/B$.
+
+\emph{Part (a) (bipartite, $\kappa\ge16$).} Atoms with $n\le16$ are covered by \cref{thm:census}; since $H$ is bipartite and $4$-regular, $n$ is even, so assume $n\ge18=B+2$ with $B=16$, $L=7$. All cycles are even, so the only short cycles have lengths $4$ and $6$ (no special triangles). Apply \cref{lem:pathrepair} with $\ell=13$ ($\TT$) and $\ell=14$ ($\side$). Because $H$ is bipartite and no two hexagons share an edge, no two short cycles share an edge: a square sharing an edge with either would give a bicyclic set on at most eight vertices, contrary to the bound $L+2=9$. Thus $H_4=\bar p g_4$ and $H_6=\bar p g_6$. By (F3), $l+l'\ge9$, leaving $(4,6)$ and $(6,6)$.
+\begin{itemize}
+\item Demand $\TT$: $\varepsilon=\frac1{12}$, $a=\frac{11}{48}$, $\Lambda=\frac{35}{72}$, $\bar p=\frac{13}{72}$, $\sigma=\frac1{64}$. Then $H_4/\sigma=\frac{13}{18}$, $H_6/\sigma=\frac{13}{54}$, so $(H_4+H_6)/\sigma=\frac{26}{27}<1$ and $2H_6/\sigma=\frac{13}{27}<1$, with root excess at most $\frac12\le\frac58$.
+\item Demand $\side$: $\varepsilon=\frac1{13}$, $a=\frac3{13}$, $\Lambda=\frac{19}{39}$, $\bar p=\frac7{39}$, $\sigma=\frac5{312}$. Then $H_4/\sigma=\frac7{10}$, $H_6/\sigma=\frac7{30}$, so $(H_4+H_6)/\sigma=\frac{14}{15}<1$ and $2H_6/\sigma=\frac7{15}<1$, with root excess at most $\frac5{12}\le\frac34$.
+\end{itemize}
+
+
+\emph{Part (b) ($4$-edge-colorable, $\lambda\ge12$, $\kappa\ge14$).} For $n\le16$ use \cref{thm:census}; for $n\ge17$, $\lambda\ge12$ gives girth at least $6$ and $n\ge26\ge B+2$ with $B=14$, $L=6$. The only short cycles are hexagons, and no two share an edge, so $H_6=\bar pg_6$ with $g_6=\frac1{12}-\frac1{14}=\frac1{84}$. Apply \cref{lem:pathrepair} with $\ell=11$ ($\TT$) and $\ell=12$ ($\side$):
+\begin{itemize}
+\item Demand $\TT$: $\varepsilon=\frac1{10}$, $a=\frac9{40}$, $\Lambda=\frac{29}{60}$, $\bar p=\frac{11}{60}$, $\sigma=\frac1{168}$, giving $2H_6/\sigma=\frac{11}{15}<1$ and root excess at most $\frac5{14}\le\frac47$.
+\item Demand $\side$: $\varepsilon=\frac1{11}$, $a=\frac5{22}$, $\Lambda=\frac{16}{33}$, $\bar p=\frac2{11}$, $\sigma=\frac1{154}$, giving $2H_6/\sigma=\frac23<1$ and root excess at most $\frac13\le\frac57$.
+\end{itemize}
+
+\emph{Part (c) (general, $\lambda\ge12$, $\kappa\ge18$, no $C_6$ sharing an edge with $C_6$ or $C_7$).} After the census cases, the girth bound again gives $n\ge26\ge B+2$ with $B=18$, $L=8$, so girth is at least $6$ (no triangles, squares, or pentagons). Apply \cref{thm:layer1} directly.
+\begin{itemize}
+\item Demand $\side$ ($\ell=16$, $\varepsilon=\frac18$, $a=\frac7{32}$, $\Lambda=\frac{23}{48}$, $\bar p=\frac3{16}$, $\sigma=\frac{17}{864}$): even if a $6$-cycle shares an edge with a $7$-cycle, $H_6=\bar pg_6+(\Lambda-\bar p)g_7=\frac{17}{1728}=\frac12\sigma$ and $H_7=\Lambda g_7<\frac12\sigma$, so every pair in $\{6,7,8\}^2$ has sum at most $\sigma$, with root excess at most $\frac13\le\frac79$.
+\item Demand $\TT$ ($\ell=15$, $\varepsilon=\frac2{15}$, $a=\frac{13}{60}$, $\Lambda=\frac{43}{90}$, $\bar p=\frac{17}{90}$, $\sigma=\frac{31}{1620}$): since no $6$-cycle shares an edge with a $6$- or $7$-cycle, any second short cycle through $v$ avoiding $e$ alongside a $6$-cycle has length $8$, giving $H_6=\bar pg_6+(\Lambda-\bar p)g_8=\frac{47}{6480}$, while $\sigma=\frac{124}{6480}$ and $H_7=\Lambda g_7=\frac{86}{217}\sigma$. Thus $2H_6/\sigma=\frac{47}{62}<1$, $(H_6+H_7)/\sigma=\frac{673}{868}<1$, and $2H_7/\sigma=\frac{172}{217}<1$, with root excess at most $\frac7{18}\le\frac23$.
+\end{itemize}
+In all three parts no charge is moved, and \cref{lem:connector} yields property $\PP$.
+\end{proof}

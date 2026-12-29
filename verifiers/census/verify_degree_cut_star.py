@@ -53,15 +53,15 @@ def accept(l, h, d, e):
 def d1():
     need(5 * CAP ** 2 > Fr(27, 50) ** 2 + Fr(23, 50) ** 2, "the cap on one coordinate")
     need(Fr(1, 27) < BOUND, "the cases settled first")
-    count, todo = Counter(), [(Fr(1, 2), Fr(1), Fr(0), Fr(1, 2), 0)]
-    while todo:
-        l, h, d, e, k = todo.pop()
+    count, unprocessed = Counter(), [(Fr(1, 2), Fr(1), Fr(0), Fr(1, 2), 0)]
+    while unprocessed:
+        l, h, d, e, k = unprocessed.pop()
         if accept(l, h, d, e):
             count[k] += 1
             continue
         need(k < 16, "depth")
         x, y = (l + h) / 2, (d + e) / 2
-        todo += [(a, b, c, g, k + 1) for a, b in ((l, x), (x, h)) for c, g in ((d, y), (y, e))]
+        unprocessed += [(a, b, c, g, k + 1) for a, b in ((l, x), (x, h)) for c, g in ((d, y), (y, e))]
     need(dict(count) == DEPTHS, "numbers of boxes")
     need(sum(Fr(c, 4 ** k) for k, c in count.items()) == 1, "the boxes fill the domain")
     print("D1  F < 11/250: %d boxes, depth at most %d" % (sum(count.values()), max(count)))
@@ -92,19 +92,19 @@ def accept2(l, h, d, e):
 
 
 def d2():
-    todo, area, count = [(Fr(1, 2), Fr(1), Fr(0), Fr(1, 2))], Fr(0), 0
-    while todo:
-        l, h, d, e = todo.pop()
+    unprocessed, area, count = [(Fr(1, 2), Fr(1), Fr(0), Fr(1, 2))], Fr(0), 0
+    while unprocessed:
+        l, h, d, e = unprocessed.pop()
         if accept2(l, h, d, e):
             area += (h - l) * (e - d)
             count += 1
         elif h - l >= 2 * (e - d):
             x = (l + h) / 2
-            todo += [(l, x, d, e), (x, h, d, e)]
+            unprocessed += [(l, x, d, e), (x, h, d, e)]
         else:
             need(e - d > Fr(1, 10 ** 6), "depth")
             y = (d + e) / 2
-            todo += [(l, h, d, y), (l, h, y, e)]
+            unprocessed += [(l, h, d, y), (l, h, y, e)]
     need(area == Fr(1, 4), "the rectangles fill the domain")
     print("D2  second subdivision: %d rectangles" % count)
 

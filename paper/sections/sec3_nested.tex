@@ -34,6 +34,23 @@ The law in $\side(p)$ is not prescribed and may depend on $r$, $\mu$ and $p$. Fo
 \text{$\TT_t$ for all $t$, together with $\ZZ_b$ and $\ZZ_c$ for two pairings $b\ne c$, satisfy all seven demands.}
 \end{equation}
 
+\begin{proposition}[Symmetric port laws on doubled cycles]\label{prop:triangle}
+For $k\ge3$ let $C_k^{(2)}$ be the doubled cycle on a root $r$ and children $A_1,\dots,A_{k-1}$, in this order. Call a nonempty family of laws on states, invariant under all permutations of the four edges, \emph{closed} under $C_k^{(2)}$ if every law in it is the root law of random triples $(s,J,D)$ as in \cref{def:nodelaw} for which all child laws are in the family.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the root law is invariant under all permutations, with masses $p_0,p_4$ on the empty and the full state, then the loads of the two edges between $A_i$ and $A_{i+1}$ add up to at least $\frac43+\frac23(p_0+p_4)$.
+\item If $k$ is odd, in particular for the doubled triangle $K_3^{(2)}$, no family is closed.
+\item If $k$ is even, the uniform law $\mathsf U$ on the six pairs is closed by itself, with all loads equal to $\frac23$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $j,d$ be the numbers of edges of $J$ and $D$ between $A_i$ and $A_{i+1}$. With probability $\frac23(1-p_0-p_4)$ the state $s$ has one port at $A_1$ and one at $A_{k-1}$, and then $j=1$ by parity. Otherwise $j$ is even, and connectivity off $r$ forces $j+2d\ge2$. Take expectations.
+
+(b) Mixing node laws shows that the convex hull of a closed family is closed. It contains the average of any member over the permutations. The loads are at most $\frac23$, so $p_0=p_4=0$ for this average by (a), and hence for every member. So $\mathsf U$ is in the hull, and all child states are pairs. With probability $\frac16$ the root state under $\mathsf U$ consists of both ports at $A_1$. Then $J$ contains alternately none and both of the two edges between consecutive children, beginning with none after $A_1$ and ending with both before $A_{k-1}$. There are $k-2$ such places, so $k$ is even.
+
+(c) If the root state has a port at each end, let $J$ contain one of the two edges at each place, chosen by independent fair coins, and let $D=\emptyset$. If it consists of both ports at one end, let $J$ alternate as in (b), and double one edge, chosen by a fair coin, at each place where $J$ has none. Every child has law $\mathsf U$, and every load is $\frac23\cdot\frac12+\frac16\cdot1+\frac16\cdot\frac12\cdot2=\frac23$.
+\end{proof}
+Part (b) concerns families in which every member must extend. It does not say that markings are the only remedy. Property $\PP$ asks for some law in a prescribed side and leaves the choice to the child, and \cref{lem:cycle} closes this weaker demand on all doubled cycles.
+
 \paragraph{The hierarchy.} Put $G=G_x$ and fix a vertex $r$ of $G$. As before, a set $S\subseteq V(G)\setminus r$ is \emph{tight} if $|\delta(S)|=4$, and we call it \emph{critical} if it is tight and no tight set crosses it (this is unrelated to the critical even sets of \cref{sec:colorings}). Two sets that avoid $r$ and do not cross are nested or disjoint, so the critical sets form a laminar family; it contains the singletons and $V(G)\setminus r$. For a critical $S$ with $|S|\ge2$ the maximal critical proper subsets partition $S$; contracting each of them, and $V(G)\setminus S$, gives the \emph{quotient} at $S$. Every quotient is a doubled cycle, that is, a cycle with every edge doubled, or an atom, see~\cite[Definitions~3--6 and Fact~4]{JKW} and~\cite[Lemma~2.5]{WuPengA}. We include the short argument.
 
 Let $Q$ be the quotient at $S$, a loopless $4$-regular $4$-edge-connected multigraph on at least three vertices. A nontrivial tight set of $Q$ that avoids the outside vertex is a union of at least two children and not all of $S$, so it is not critical. A tight set that crosses it can be chosen to avoid $r$. It crosses neither $S$ nor a child, so it is a union of children as well. Hence every nontrivial tight set of $Q$ is crossed by a tight set of $Q$. If there is no nontrivial tight set, $Q$ is a doubled triangle or an atom, since on at least four vertices the two ends of a pair of parallel edges would form a nontrivial tight set. Otherwise \cref{lem:splitorder}(a) gives a partition of $V(Q)$ into $k\ge4$ tight sets which, when contracted, form a doubled cycle. Take $k$ maximal and suppose that some part $A$ has at least two vertices. It is crossed by a tight set $T$. By \cref{lem:splitorder}(a) two edges join $A\cap T$ to $A\setminus T$, two join $A\cap T$ to $T\setminus A$, two join $A\setminus T$ to the complement of $A\cup T$, and only two join $T\setminus A$ to that complement. If $A\cap T$ sent one edge to each of the two parts next to $A$, then so would $A\setminus T$, and $T$ would divide both of these parts. A tight set divided into two nonempty sets has at least two edges between them, so at least four edges would join $T\setminus A$ to the complement of $A\cup T$, a contradiction. So $A\cap T$ is joined to one part next to $A$ and $A\setminus T$ to the other, and replacing $A$ by these two sets gives a longer doubled cycle, against the choice of $k$. Therefore all parts are single vertices and $Q$ is a doubled cycle.
@@ -190,6 +207,39 @@ Every atom with $\lambda(H)\ge14$ has property $\PP$.
 The only atom with fewer than six vertices is $K_5$, which has no cyclic cut, so $\lambda=\infty$; it is covered by \cref{fl:k5}. Let $n\ge6$. Then $\lambda<\infty$ by the girth estimate in the proof of \cref{lem:count}, and $\kappa\ge\lambda\ge14$. Use \cref{thm:layer1} with $a=\frac{\lambda-5}{4(\lambda-3)}$ for $\TT$ and $a=\frac{\lambda-4}{4(\lambda-2)}$ for $\side$, which is allowed because $\kappa\ge\lambda$. Then $4+\frac2a\le\lambda$ is equivalent to $\lambda^2-17\lambda+44\ge0$ for $\TT$ and $\lambda^2-16\lambda+32\ge0$ for $\side$, and both hold for $\lambda\ge14$. Apply \cref{thm:obliv,lem:connector}.
 \end{proof}
 
+At $\lambda=12$ the law-oblivious bound of \cref{thm:obliv} holds only at the ideal rate $a=\frac14$, which leaves no uniform repair loss for \cref{thm:layer1}. Two mechanisms nonetheless cross $\lambda=12$: for bounded orders the constant additive slack of \cref{lem:count} pays for up to two matching deletions per outcome, and for edge-transitive atoms a single $3$-edge-connected cubic complement supplies a mark-independent rate-$\frac14$ matching law directly.
+
+\begin{theorem}\label{thm:lambda12-51}
+Every atom $H$ with $\lambda(H)\ge12$ and at most $51$ vertices has property $\PP$.
+\end{theorem}
+The proof is given in \cref{app:lambda12}; it uses one certified finite check for girth-$6$ subgraphs on at most $13$ vertices (\src{ex6.py}), together with an elementary three-terminal repair lemma and the constant slack of \cref{lem:count}.
+
+\begin{theorem}\label{thm:edgetrans}
+Let $H$ be an edge-transitive atom on $n\ge10$ vertices with $\lambda(H)\ge12$. If $H$ admits a single perfect matching $M$ whose cubic complement $K=H-M$ is $3$-edge-connected, then $H$ has a mark-independent rate-$\frac14$ good matching law for every root, demand and marking, and therefore has property $\PP$.
+\end{theorem}
+\begin{proof}
+Both $K$ and $K-t$ for any edge $t$ are bridgeless and connected by $3$-edge-connectivity. Hence both are $2$-vertex-connected, since a cut vertex of degree at most three would be incident with a bridge. For any automorphism $g\in\mathrm{Aut}(H)$, set $N_g=g(M)\setminus\delta(r)$ for demand $\side$, and $N_g=(g(M)\cap U)\cup\{t\}$ for demand $\TT$ with $t=ru$. Then $H-N_g$ contains $H-g(M)$ (or $(H-g(M))-t$ if $t\notin g(M)$), which is $2$-vertex-connected; a bridge in $\hat G-N_g$ other than a spoke would survive contraction of the spokes, and a bridging spoke would give a cut vertex of $H-N_g$, since each half retains a real edge. Thus $N_g$ is good for every marking. Drawing $g\in\mathrm{Aut}(H)$ uniformly gives $\Pr[e\in g(M)]=|M|/|E(H)|=\frac14$ for every $e\in U$ by edge-transitivity. Apply \cref{lem:states,thm:obliv,lem:connector} at $a=\frac14$.
+\end{proof}
+
+\paragraph{Coxeter quotients.}
+Let $W(K_4)$ be generated by the four integral reflections
+$s_i(x)=x+(\sum_{j\ne i}x_j-2x_i)e_i$, $0\le i\le3$.
+Write $H_m$ for the Cayley graph of their images modulo $m$, with these four generators. We have $s_i^2=(s_i s_j)^3=1$ for $i\ne j$.
+
+Fix $k\ge1$. Translations and coordinate permutations make $H_{2k}$ edge-transitive. Reduction to $H_2$ is a covering. The base is bipartite of girth six, with $120$ vertices, and every alternating two-color hexagon lifts closed by the relations. For $A=(s_0s_1s_2)^2=I+B$, multiplication gives $B^3=0$, $B_{00}=3$, $(B^2)_{00}=0$ and $A^2\equiv I\pmod2$. Thus $(A^{2h})_{00}=1+6h$, giving at least $k/\gcd(k,3)$ elements in the kernel.
+
+Among cuts with both shores of size at least seven choose $S$ minimizing $(|\delta(S)|,|S|)$ lexicographically. Suppose $|\delta(S)|\le12$. The distinct automorphic images of $S$ cannot be pairwise disjoint, since their partition would distinguish internal from crossing edges. For an overlapping image $T\ne S$, both $S\cap T$ and $S\setminus T$ have size at most six. Indeed $|\overline{S\cup T}|\ge|S\cap T|$, so an intersection of size at least seven would have larger boundary than $S$ and the union no smaller boundary, violating submodularity. Apply the same inequality to $S,\bar T$ for the differences. Thus $7\le|S|\le12$. The respective internal edge bounds are $7,9,10,12,14,16$, all forcing boundary at least $14$. To check them, in each part the sum of $\binom{d_v}2$ over internal degrees is minimized by balanced degrees and cannot exceed the number of pairs in the opposite part. A shore of size at most six is a forest or a hexagon. A forest on $m\ge2$ vertices has boundary at least $2m+2\ge6$, and a hexagon has boundary $12$ and a cyclic complement by~\eqref{eq:rank}. So $H_{2k}$ is an atom with $\lambda=12$.
+
+\begin{theorem}[Coxeter quotients, computer-assisted]\label{thm:tower}
+For every $k\ge1$, $H_{2k}=W(K_4)\bmod 2k$ is an atom with $\lambda=12$ and full property $\PP$. Its order is at least $120k/\gcd(k,3)$.
+\end{theorem}
+\begin{proof}
+List $H_2$ by breadth-first search from $I$, multiplying on the right by $s_0,s_1,s_2,s_3$ in order. Match each first unmatched vertex along the generator given by the next digit of
+\hfil\break
+\centerline{\small\texttt{0030210003 2332130033 0202223031 1332311300 0032130200 1011221001}}
+This gives a perfect matching $M$. Delete any two edges of $H_2-M$, then complete two-color hexagons whenever five edges are present. All $\binom{180}2=16{,}110$ starts reach all $240$ edges (\cref{tab:finite}). The lift of $M$ is a perfect matching in $H_{2k}$. If a proper nonempty shore had at most two crossing edges in its cubic complement, discard their projections, padding to two if necessary. No lift of a remaining edge crosses the cut. The rule preserves this fact, since the other five edges of each lifted hexagon join the ends of the sixth. Thus no edge crosses in $H_{2k}$, a contradiction. Apply \cref{thm:edgetrans}.
+\end{proof}
+
 \subsection{Short cycles allowed}\label{sec:kappa}
 A triangle has boundary $6$, so \cref{thm:lambda14} says nothing about graphs with a triangle for $n\ge6$. But an isolated short cycle can be paid for by its own boundary. The danger comes only from clusters of short cycles, and those are controlled by the bicyclic connectivity $\kappa$.
 
@@ -197,6 +247,18 @@ A triangle has boundary $6$, so \cref{thm:lambda14} says nothing about graphs wi
 Every atom $H$ with $n\ge22$ vertices and $\kappa(H)\ge20$ has property $\PP$.
 \end{theorem}
 The first layer is the same as before. In the second layer every isolated short cycle sends a charge to the edges that leave it, and the proof shows that no edge is overcharged. It is given in \cref{app:kappa}.
+
+Excluding hexagons with a common edge gives three further classes.
+
+\begin{theorem}\label{thm:no-adj-hex}
+An atom $H$ with no two hexagons sharing an edge has property $\PP$ in each of the following cases:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $H$ is bipartite and $\kappa(H)\ge16$;
+\item $H$ is $4$-edge-colorable, $\lambda(H)\ge12$ and $\kappa(H)\ge14$;
+\item $\lambda(H)\ge12$, $\kappa(H)\ge18$, and no $6$-cycle shares an edge with a $7$-cycle.
+\end{enumerate}
+\end{theorem}
+The proof is given in \cref{app:lambda12}. Parts (a) and (b) combine \cref{app:kappa}'s charging with a path-repair matching law of rate $\frac{\ell-2}{4(\ell-1)}$ available on every $4$-edge-colorable atom; part (c) uses pure Jain repair (\cref{thm:layer1}).
 
 \subsection{Line graphs}\label{sec:line}
 \begin{theorem}\label{thm:line}
@@ -212,13 +274,13 @@ This includes all connected $4$-regular circulant graphs, in particular $C_n(1,2
 
 \subsection{Finite classes}\label{sec:finite}
 \begin{theorem}[Census, computer-assisted]\label{thm:census}
-Every atom on at most $16$ vertices has property $\PP$.
+Every atom on at most $17$ vertices has property $\PP$.
 \end{theorem}
-There are $8{,}484{,}000$ such atoms. A \emph{case} is a triple of an atom (one representative of each isomorphism class), a root (any vertex of this representative) and one of the seven root laws $\TT_t$, $\ZZ_p$. It is \emph{closed} if a finite list of node laws with this root law is given such that every one of the $3^{n-1}$ markings is avoided by some law in the list. \Cref{tab:census} gives the numbers. All cases are closed, which is slightly more than property $\PP$ demands.
+There are $91{,}182{,}184$ such atoms. A \emph{case} is a triple of an atom (one representative of each isomorphism class), a root (any vertex of this representative) and one of the seven root laws $\TT_t$, $\ZZ_p$. It is \emph{closed} if a finite list of node laws with this root law is given such that every one of the $3^{n-1}$ markings is avoided by some law in the list. \Cref{tab:census} gives the numbers. All cases are closed, which is slightly more than property $\PP$ demands.
 
 \begin{table}[ht]
 \centering\small
-\caption{The census of atoms on at most $16$ vertices, with $7n$ cases for each atom.}\label{tab:census}
+\caption{The census of atoms on at most $17$ vertices, with $7n$ cases for each atom.}\label{tab:census}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
 $n$ & connected quartic graphs & atoms & cases & by colorings & by rational laws\\
@@ -231,25 +293,32 @@ $13$ & $10{,}778$ & $9{,}722$ & $884{,}702$ & $884{,}702$ & $0$\\
 $14$ & $88{,}168$ & $81{,}305$ & $7{,}967{,}890$ & $7{,}967{,}890$ & $0$\\
 $15$ & $805{,}491$ & $755{,}643$ & $79{,}342{,}515$ & $79{,}342{,}425$ & $90$\\
 $16$ & $8{,}037{,}418$ & $7{,}635{,}677$ & $855{,}195{,}824$ & $855{,}195{,}816$ & $8$\\
+$17$ & $86{,}221{,}634$ & $82{,}698{,}184$ & $9{,}841{,}083{,}896$ & $9{,}841{,}083{,}786$ & $110$\\
 \midrule
-total & & $8{,}484{,}000$ & $943{,}526{,}913$ & $943{,}526{,}815$ & $98$\\
+total & & $91{,}182{,}184$ & $10{,}784{,}610{,}809$ & $10{,}784{,}610{,}601$ & $208$\\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{proof}[How the finite check proves this]
-\emph{Graphs.} For $n\le9$ the graphs are generated by a short self-contained program. For $n\ge10$ we use \src{geng} from \src{nauty}~\cite{McKayPiperno} to list one representative of every connected simple $4$-regular graph, and select the atoms by testing all cuts. As a check, the numbers of labeled graphs $\sum n!/|\mathrm{Aut}|$ agree with an independent recursion.
+\emph{Graphs.} For $n\le9$ the graphs are generated by a short self-contained program. For $n\ge10$ we use \src{geng} from \src{nauty}~\cite{McKayPiperno} to list one representative of every connected simple $4$-regular graph, and exclude graphs with a nontrivial cut of size at most four (at $n=17$, across $1{,}200$ residue classes). As a check, the numbers of labeled graphs $\sum n!/|\mathrm{Aut}|$ agree with an independent recurrence; at $n=17$ the exact total is $28{,}797{,}215{,}441{,}570{,}535{,}960{,}000$ ($27{,}905{,}529{,}590{,}818{,}503{,}624{,}000$ labeled atoms).
 
-\emph{Colorings.} A certificate is an edge coloring as in \cref{def:cert}, with at most two vertices at which the law is not universal. The certificates are found by a randomized search that is not trusted. The verifier expands each of them into its three outcomes and tests the definition of a node law in integer arithmetic: parity, connectivity off the root, loads, and the states at all vertices. It then recomputes, for every case, whether each marking is avoided by a \emph{single} certificate of the list. A driver compares the graphs in the certificate stream with the list of atoms and keeps every case that the verifier does not name as covered.
+\emph{Colorings.} A certificate is an edge coloring as in \cref{def:cert}, with at most two vertices at which the law is not universal (at $n=17$, an optimized first pass with at most one nonroot lift closed $9{,}841{,}064{,}023$ cases and a two-lift fallback closed $19{,}763$ more). The certificates are found by a randomized search that is not trusted. The verifier expands each of them into its three outcomes and tests the definition of a node law in integer arithmetic: parity, connectivity off the root, loads, and the states at all vertices. It then recomputes, for every case, whether each marking is avoided by a \emph{single} certificate of the list. A driver compares the graphs in the certificate stream with the list of atoms and keeps every case that the verifier does not name as covered.
 
-\emph{The remaining $98$ cases.} They belong to the line graph of the Petersen graph ($90$ cases) and to six graphs of order $16$ obtained from it by deleting two disjoint edges and joining a new vertex to their ends ($8$ cases). They are closed by $39$ explicit rational node laws, checked by a separate program.
+\emph{The remaining $208$ cases.} For $n\le16$, the $98$ residual cases belong to the line graph of the Petersen graph ($90$ cases) and to six graphs of order $16$ obtained from it by deleting two disjoint edges and joining a new vertex to their ends ($8$ cases), closed by $39$ explicit rational node laws. At $n=17$, the $110$ residual cases belong to five atoms ($104,2,2,1,1$ cases respectively) and are closed by explicit universal rational node laws totaling $3{,}517$ weighted outcomes (\src{laws\_n17\_exceptions.json}), verified in exact rational arithmetic.
 \end{proof}
 What was recomputed for this paper, and what relies on archived output, is stated in \cref{sec:verify}.
 
 \begin{finitelemma}\label{fl:named}
-Robertson's graph, the $(4,5)$-cage on $19$ vertices, and the incidence graph of points and lines of $\mathrm{PG}(2,3)$, on $26$ vertices with $\lambda=12$, are atoms with property $\PP$.
+Each of the following is an atom with property $\PP$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Robertson's graph, the $(4,5)$-cage on $19$ vertices ($\lambda=10$), and the incidence graph of points and lines of $\mathrm{PG}(2,3)$, on $26$ vertices ($\lambda=12$);
+\item the $300$-vertex antipodal quotient $Q$ of the $120$-cell ($\lambda=10$, \cref{thm:120}).
+\end{enumerate}
 \end{finitelemma}
 \begin{proof}[How the finite check proves this]
-The same verifier, and a second one that computes with the probabilities of the blocks, accept $209$ and $260$ certificates that close all $133$ and $182$ cases.
+For (a), the census verifier and an independent probability checker accept $209$ and $260$ certificates closing all $133$ and $182$ cases.
+
+For (b), the verifier checks three explicit three-outcome node laws at root $0$ (with doubled-edge counts $(0,1,2)$, $(2,2,2)$ and $(1,2,7)$): the first has root law $\TT_0$ and universal triangle laws at every other vertex (avoiding all markings); the other two have root law $\ZZ_2$, universal laws at every vertex other than $24$, and $\ZZ_2$ respectively $\ZZ_1$ at vertex $24$, so for every marking at least one avoids $\mu(24)$. Transporting these three base laws by $300$ verified automorphisms mapping $0$ to each vertex and $24$ verified automorphisms stabilizing $0$ and realizing all permutations of its four ports supplies every $\TT_t$ and every $\ZZ_p$ at every root and marking, hence full property $\PP$ by~\eqref{eq:six}.
 \end{proof}
 
 \paragraph{Chains of six-sums.} An atom with a bicyclic $6$-edge cut has $\kappa=6$. Some of these atoms can be built from small pieces.
@@ -263,7 +332,7 @@ The certificate for \cref{fl:chains} contains $2{,}400{,}913$ exact laws. The li
 
 \subsection{Conclusions}\label{sec:proofM}
 \begin{proof}[Proof of \cref{thm:M}]
-By \cref{thm:reduction} it suffices that every atom in the hierarchy has property $\PP$. The seven items are \cref{thm:census,thm:line,thm:cayley,thm:lambda14,thm:kappa20,thm:chains,fl:named}. Property $\PP$ is a property of one atom at a time, so atoms of different classes may occur at different places of the same hierarchy.
+By \cref{thm:reduction} it suffices that every atom in the hierarchy has property $\PP$. The seven items are \cref{thm:census,thm:line,thm:cayley,thm:lambda14,thm:lambda12-51,thm:edgetrans,thm:tower,thm:kappa20,thm:no-adj-hex,thm:chains,fl:named}. Property $\PP$ is a property of one atom at a time, so atoms of different classes may occur at different places of the same hierarchy.
 \end{proof}
 
 For the corollary we need one more fact about claw-free graphs. It is a variant of a theorem of Kang, Wang and Shan~\cite{KWS}, and we include a direct proof.
@@ -280,7 +349,7 @@ Otherwise all components of $D$ are triangles. Call them \emph{central} and cons
 \end{proof}
 
 \begin{proof}[Proof of \cref{cor:universal}]
-Fix a root. If every atom in the hierarchy satisfied one of the conditions in \cref{thm:M}, then $x$ would have gap at most $\frac43$. So some atom $H$ violates all of them. It has at least $17$ vertices and is neither an abelian Cayley graph nor a certified chain. Since all cuts of a $4$-regular graph are even, $\lambda(H)\le12$, and $\kappa(H)\le18$ if $|V(H)|\ge22$. It contains an induced claw, because otherwise \cref{lem:clawfree} would make it a line graph of a simple graph or some $C_k(1,2)$, which is a Cayley graph of $\mathbb Z_k$.
+Fix a root. If every atom in the hierarchy satisfied one of the conditions in \cref{thm:M}, then $x$ would have gap at most $\frac43$. So some atom $H$ violates all of them. It has at least $18$ vertices and is neither an abelian Cayley graph nor a certified chain. Since all cuts of a $4$-regular graph are even, $\lambda(H)\le12$; by \cref{thm:lambda12-51}, either $\lambda(H)\le10$ or $|V(H)|\ge52$. Moreover $\kappa(H)\le18$ if $|V(H)|\ge22$. It contains an induced claw, because otherwise \cref{lem:clawfree} would make it a line graph of a simple graph or some $C_k(1,2)$, which is a Cayley graph of $\mathbb Z_k$.
 \end{proof}
 The corollary uses no minimality of the counterexample, and it makes no assertion about the support of $x$ itself, only about a quotient. The bad atom may depend on the root.
 
