@@ -19,7 +19,7 @@ This work studies answers in which every road is used fully, half or not at all.
 | What if the half-edges form short cycles? | Factor 4/3 for rings and networks of polygons with 3 to 6 sides, under stated conditions | Theorem 1.4 |
 | Where do these methods stop? | Explicit examples that defeat natural stronger statements, none of them a counterexample to 4/3 | Theorem 1.5 |
 
-The four-thirds conjecture itself remains open. Klein and Taziki proved the earlier factor 1.49776 for optimal half-integral solutions. Section 1.6 of the paper compares these results with other published and concurrent work, including the Lean library of Raymond Roberts.
+The four-thirds conjecture itself remains open. Subsequent cycle-space work ([`half-integral-cycle-space-tsp`](https://github.com/jameskurz-personal/half-integral-cycle-space-tsp), December 2026) improves the general half-integral bound to 1041/719 (about 1.448), proves 10/7 for planar supports and flat cubic-skeleton networks, and reaches 7/5 for bipartite-atom decompositions; a companion paper ([`cubic-uniform-tour-covers`](https://github.com/jameskurz-personal/cubic-uniform-tour-covers)) settles the 8/9-uniform tour cover (4/3 at 2/3-uniform points) conjecture for all simple 3-edge-connected cubic graphs. Klein and Taziki proved the earlier factor 1.49776 for optimal half-integral solutions. Section 1.6 of the paper compares these results with other published and concurrent work, including the Lean library of Raymond Roberts.
 
 ## What changed in Version 2
 
@@ -67,6 +67,8 @@ Table 4 of the paper matches each computation to its program and digest. The rou
 
 | Paper | Subject | Repository | Zenodo DOI |
 |---|---|---|---|
+| *Cycle-Space Couplings, Four-Cut Decompositions, and the Ten-Sevenths Barrier in Half-Integral TSP* | Follow-up cycle-space bounds: 1041/719 in general, 10/7 planar, 7/5 bipartite, 13/128 uniform slope | [`half-integral-cycle-space-tsp`](https://github.com/jameskurz-personal/half-integral-cycle-space-tsp) | Archival deposit pending |
+| *Random Even Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Points* | Companion paper: unconditional 8/9 cubic tour covers (4/3 at 2/3-uniform points) and 11/8 baselines | [`cubic-uniform-tour-covers`](https://github.com/jameskurz-personal/cubic-uniform-tour-covers) | Archival deposit pending |
 | *Half-Integral Points of the Subtour Polytope* (Version 2) | Tours from half-integral solutions (`hexagon:2612.10617v2`) | [`half-integral-tsp`](https://github.com/jameskurz-personal/half-integral-tsp) | [10.5281/zenodo.25736459](https://doi.org/10.5281/zenodo.25736459) (concept [25729512](https://doi.org/10.5281/zenodo.25729512)) |
 | *Below Three-Halves for Half-Integral Weighted 2-Edge-Connected Spanning Subgraphs* | Networks that survive the loss of any one link, with each link bought at most once | [`half-integral-2ecss`](https://github.com/jameskurz-personal/half-integral-2ecss) | [10.5281/zenodo.25736458](https://doi.org/10.5281/zenodo.25736458) |
 | *Explicit Rounding for Metric TSP on Subtour Points with a Cut Gap* | Tours from solutions with other fractions, when cuts are bounded away from the minimum | [`gapped-subtour-rounding`](https://github.com/jameskurz-personal/gapped-subtour-rounding) | [10.5281/zenodo.25736461](https://doi.org/10.5281/zenodo.25736461) |
